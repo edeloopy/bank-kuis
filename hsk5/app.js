@@ -612,7 +612,7 @@ function pageMenu() {
     h("label", null, "Kecepatan suara"), h("select", { onchange: e => { S.set.rate = +e.target.value; save(); } }, [[0.7, "Pelan"], [0.85, "Normal"], [1, "Cepat"]].map(([x, t]) => h("option", { value: x, selected: x === S.set.rate }, t))),
     tgl("autoAudio", "Putar suara otomatis di kartu & pop-up"), tgl("showEn", "Tampilkan juga arti bahasa Inggris di kartu"),
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "icon", onclick: () => speak("你好，我们一起学中文吧！") }, "🔊 Tes suara"), h("span", { class: "mut sm" }, ZHV ? "Suara: " + ZHV.name : "Belum ada suara Mandarin terdeteksi"))));
-  v.append(aiSettingsCard(), syncSettingsCard());
+  v.append(aiSettingsCard(), syncSettingsCard(), pairCard());
   const ta = h("textarea", { rows: 4, placeholder: "Tempel data cadangan di sini untuk memulihkan…" }), note = h("div", { class: "mut sm" });
   v.append(h("div", { class: "card" }, h("h2", null, "Cadangan & pindah perangkat"),
     h("div", { class: "mut sm" }, "Progres tersimpan di browser ini saja. Untuk pindah HP ↔ laptop: salin data di perangkat lama, lalu tempel di perangkat baru."),
@@ -624,7 +624,7 @@ function pageMenu() {
 }
 
 /* ---------- router ---------- */
-const ROUTES = { home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
+const ROUTES = { pair: pagePair, home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
 const TAB = { home: "home", review: "vocab", place: "vocab", vocab: "vocab", stories: "stories", story: "stories", tones: "tones" };
 async function route() {
   const [, page = "home", arg] = (location.hash || "#/home").split("/");
@@ -690,4 +690,42 @@ function syncSettingsCard() {
           catch (e) { syncDisconnect(); note.textContent = "❌ Gagal: " + (e.message || e); }
         } }, "Hubungkan"),
       c.gistId ? h("button", { onclick: () => { if (confirm("Putuskan sinkron di perangkat ini? Progres lokal tetap ada.")) { syncDisconnect(); pageMenu(); } } }, "Putuskan") : null), note);
+}
+
+/* ---------- pairing: copy AI key + sync token to another device by QR ---------- */
+const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+function loadScript(src) { return new Promise((res, rej) => { const e = document.createElement("script"); e.src = src; e.onload = res; e.onerror = () => rej(new Error("gagal memuat " + src)); document.head.append(e); }); }
+function pairCard() {
+  const a = aiCfg(), sc = syncCfg();
+  const box = h("div", { style: "margin-top:10px" }), note = h("div", { class: "sm", style: "margin-top:8px" });
+  const ready = a.key || sc.gistId;
+  return h("div", { class: "card" }, h("h2", null, "📱 Sambungkan HP dengan QR"),
+    h("div", { class: "mut sm" }, "Setelah AI dan sinkron tersambung di perangkat ini, tampilkan QR lalu pindai dengan kamera HP. HP langsung mendapat kunci AI dan sinkron yang sama, tanpa mengetik apa pun."),
+    ready ? h("button", { class: "pri", style: "margin-top:10px", onclick: async () => {
+      const payload = b64u(JSON.stringify({ s: sc.gistId ? { token: sc.token, gistId: sc.gistId } : null, a: a.key ? a : null }));
+      const url = location.origin + location.pathname + "#/pair/" + payload;
+      box.innerHTML = ""; note.textContent = "Membuat QR…";
+      try {
+        if (!window.qrcode) await loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js");
+        const qr = qrcode(0, "L"); qr.addData(url); qr.make();
+        box.append(h("div", { style: "background:#fff;padding:12px;border-radius:12px;width:fit-content", html: qr.createSvgTag({ cellSize: 5, margin: 2 }) }));
+        note.textContent = "Pindai dengan kamera HP, lalu buka tautannya. QR ini berisi kunci rahasiamu: jangan difoto atau dibagikan. Otomatis hilang dalam 2 menit.";
+        setTimeout(() => { box.innerHTML = ""; note.textContent = "QR disembunyikan."; }, 120000);
+      } catch (e) { note.textContent = "QR gagal dibuat: " + (e.message || e); }
+    } }, "Tampilkan QR") : h("div", { class: "note sm", style: "margin-top:8px" }, "Sambungkan AI atau sinkron di atas dulu."), box, note);
+}
+async function pagePair(arg) {
+  const v = V(); v.innerHTML = "";
+  try {
+    const x = JSON.parse(unb64u(arg || ""));
+    if (x.a && x.a.key) setAiCfg(x.a);
+    if (x.s && x.s.token) setSyncCfg({ token: x.s.token, gistId: x.s.gistId });
+    history.replaceState(null, "", location.pathname + "#/home");
+    toast("Perangkat tersambung ✓");
+    if (syncCfg().gistId) { setSyncBadge("☁"); await syncNow(); }
+    v.append(h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" }, h("h1", null, "Tersambung ✓"),
+      h("div", null, (x.a && x.a.key ? "AI aktif. " : "") + (x.s && x.s.token ? (syncErr ? "Sinkron gagal: " + syncErr : "Progres sudah disamakan.") : "")),
+      h("a", { class: "btn pri", style: "margin-top:10px", href: "#/home" }, "Ke beranda"))));
+  } catch (e) { history.replaceState(null, "", location.pathname + "#/home"); v.append(h("div", { class: "card note warn" }, "Tautan penyambung tidak valid. Tampilkan QR baru di perangkat asal.")); }
 }
