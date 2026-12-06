@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>第十二章 行气药 · 测验</title>
+<style>
+:root{
+--fg:var(--foreground,#0f172a);--mut:var(--muted-foreground,#64748b);--ln:var(--border,#e2e8f0);
+--cd:var(--card,#ffffff);--sub:var(--muted,#f1f5f9);--pri:var(--chart-1,#4f46e5);--pri2:#06b6d4;
+--ok:var(--success,#16a34a);--bad:var(--destructive,#dc2626);--warn:#d97706;--r:var(--radius,14px);
+--bg:var(--background,#f4f6fb);
+--sh:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 56px}
+.hero{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.band{height:6px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.hin{padding:20px 22px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 12px;font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--sub);color:var(--mut);border:1px solid var(--ln)}
+.instr{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;background:color-mix(in srgb,var(--pri) 7%,transparent);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
+.bar{position:sticky;top:8px;z-index:10;display:flex;gap:14px;align-items:center;padding:10px 10px 10px 16px;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.prog{flex:1;min-width:0}
+.ptxt{font-size:.8rem;color:var(--mut)}
+.ptxt b{color:var(--fg)}
+.track{height:6px;border-radius:99px;background:var(--sub);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);padding:8px 14px;transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{filter:brightness(1.1)}
+button.lg{padding:12px 34px;font-size:1rem;border-radius:12px}
+.srow-submit{display:flex;justify-content:center;margin:26px 0 8px}
+.warn{display:none;margin:6px 0;padding:10px 14px;border-radius:10px;font-size:.88rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.warn:not(:empty){display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 2px 4px}
+.sec h2{font-size:1.05rem;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--pri),var(--pri2))}
+.sm{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.hint{color:var(--mut);font-size:.83rem;margin:2px 2px 6px}
+.q{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.q.ok{box-shadow:inset 4px 0 0 var(--ok),var(--sh)}
+.q.bad{box-shadow:inset 4px 0 0 var(--bad),var(--sh)}
+.q.part,.q.rev{box-shadow:inset 4px 0 0 var(--warn),var(--sh)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.qt{flex:1;white-space:pre-wrap;padding-top:3px;font-weight:500}
+.pts{flex:none;font-size:.72rem;color:var(--mut);background:var(--sub);border-radius:99px;padding:2px 9px;margin-top:5px}
+.qb,.res{margin-left:42px}
+.qb{margin-top:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;margin:8px 0;border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;border:1.5px solid var(--ln);color:var(--mut);background:var(--cd);transition:all .15s}
+.opt.multi .ltr{border-radius:7px}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.opt input:checked~.ltr{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible~.ltr{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--ln)}
+.opt.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 9%,transparent)!important}
+.opt.right .ltr{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.chosen-wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.opt.chosen-wrong .ltr{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsrow .opt{margin:0}
+input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+textarea{resize:vertical;min-height:76px}
+textarea:disabled,input[type=text]:disabled,select:disabled{background:var(--sub);color:var(--fg);opacity:1}
+select{width:auto;min-width:78px;padding:6px 10px;cursor:pointer}
+select option{color:#111;background:#fff}
+.rlist{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sub);margin-bottom:8px}
+.rlist div{display:flex;gap:10px;align-items:center}
+.rlist .ltr{width:24px;height:24px;font-size:.75rem}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.mrow:last-child{border-bottom:none}
+.lft{flex:1}
+.mk{font-weight:700;font-size:.82rem;min-width:60px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.res{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:.92rem}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.b-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-part,.b-rev{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.rpts{font-size:.8rem;color:var(--mut)}
+.kv{margin:3px 0;white-space:pre-wrap}
+.kv b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:4px}
+.exp{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sub);white-space:pre-wrap;border-left:3px solid var(--pri)}
+.exp b{display:block;font-size:.76rem;letter-spacing:.03em;color:var(--pri);margin-bottom:2px}
+.src{color:var(--mut);font-size:.8rem;font-style:italic;margin-top:6px}
+.chks{margin-top:10px;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}
+.chks .kv{color:var(--mut);font-size:.84rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.chk input{margin-top:6px;accent-color:var(--pri);width:16px;height:16px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.kws b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:2px}
+.kw{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.kw.hit{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.kw.miss{color:var(--mut);background:transparent;border-style:dashed;border-color:var(--ln)}
+.qa{margin-top:10px;font-size:.8rem;padding:5px 12px;color:var(--pri)}
+#score{display:none;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#score .band{height:6px}
+.sin{padding:20px 22px}
+.sc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--pri);width:124px;height:124px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sub) 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-content:center;text-align:center}
+.num{font-size:2.1rem;font-weight:800;line-height:1}
+.of{font-size:.72rem;color:var(--mut);margin-top:2px}
+.sinfo{flex:1;min-width:200px}
+.sinfo .eyebrow{margin-bottom:2px}
+.grade{font-size:1.25rem;font-weight:750;margin:0 0 2px}
+.praw{color:var(--mut);font-size:.86rem}
+.secs{margin-top:18px;display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.85rem}
+.srow .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sbar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px;white-space:pre-wrap}
+.note textarea{margin-top:6px}
+#ai{display:none;margin:24px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 11%,transparent),transparent)}
+.aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
+.aib{padding:14px 18px}
+.aib select{width:100%;margin-bottom:10px}
+@media (max-width:560px){
+.wrap{padding:12px 10px 48px}
+.hin,.sin{padding:16px}
+h1{font-size:1.25rem}
+.q{padding:14px}
+.qb,.res{margin-left:0}
+.bar{top:4px}
+.ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"title":"第十二章 行气药 · 测验","subject":"中药学 · Materia Medica","level":"Bab 12 行气药（理气药）","instructions":"请回答所有题目，然后按“提交 Kirim”。病案题：先圈出关键词，再选药。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"},{"type":"istilah","title":"三、名词解释 · Definisi istilah"},{"type":"singkat","title":"四、简答题 · Jawaban singkat"},{"type":"uraian","title":"五、问答题 · Uraian"},{"type":"bingan","title":"六、病案分析题 · Analisis kasus"}],"questions":[{"n":1,"type":"pg","question":"凡具有疏理气机、治疗气滞或气逆证的药物，称为：","pts":1,"sec":0,"options":["消食药","化痰药","行气药","活血药","补气药"]},{"n":2,"type":"pg","question":"气滞的临床表现以什么为主？","pts":1,"sec":0,"options":["胀闷、疼痛","恶寒发热","咳嗽咯血","口渴多饮","心悸失眠"]},{"n":3,"type":"pg","question":"行气药的性味特点多为：","pts":1,"sec":0,"options":["甘、淡、平","苦、寒、沉降","酸、涩、收敛","辛、苦、温而芳香","咸、寒、软坚"]},{"n":4,"type":"pg","question":"行气药多归哪些经？","pts":1,"sec":0,"options":["心、小肠","脾、胃、肝、肺","肾、膀胱","肝、胆、心包","大肠、三焦"]},{"n":5,"type":"pg","question":"行气药多辛燥，易耗气伤阴，故哪类患者宜慎用？","pts":1,"sec":0,"options":["实热便秘者","食积腹胀者","痰湿壅盛者","外感风寒者","气虚、阴亏者"]},{"n":6,"type":"pg","question":"被称为“治湿痰、寒痰要药”的行气药是：","pts":1,"sec":0,"options":["青皮","香附","陈皮","木香","佛手"]},{"n":7,"type":"pg","question":"陈皮“以陈久者为佳”，其用药忌宜是：","pts":1,"sec":0,"options":["内有实热、舌赤少津慎用","孕妇慎服","气虚者慎服","不宜后下","授乳期妇女不宜用"]},{"n":8,"type":"pg","question":"青皮的药用部位是橘的：","pts":1,"sec":0,"options":["成熟果皮，陈久者佳","成熟种子","花蕾","幼果或未成熟果实的果皮","根茎"]},{"n":9,"type":"pg","question":"青皮色青性烈，具有较强的行气作用，谓其有：","pts":1,"sec":0,"options":["燥湿之功","破气之功","纳气之功","回乳之功","通阳之功"]},{"n":10,"type":"pg","question":"下列行气药中，药性微寒的是：","pts":1,"sec":0,"options":["陈皮","木香","乌药","沉香","枳实"]},{"n":11,"type":"pg","question":"“痞”是指：","pts":1,"sec":0,"options":["胸痛彻背","腹中有形肿块","胸腹间气机阻塞不舒的自觉症状","呃逆连声","喘促气短"]},{"n":12,"type":"pg","question":"除破气消积、化痰散痞外，还可治疗脏器下垂的药物是：","pts":1,"sec":0,"options":["枳实","青皮","香附","薤白","荔枝核"]},{"n":13,"type":"pg","question":"枳实的用药忌宜是：","pts":1,"sec":0,"options":["气虚者慎服","内有实热慎用","不宜过量持续服用","孕妇慎服","授乳期不宜用"]},{"n":14,"type":"pg","question":"佛手的药性特点是：","pts":1,"sec":0,"options":["性寒有毒","温而不燥","药性峻烈","沉降纳气","苦寒清热"]},{"n":15,"type":"pg","question":"《本草纲目》称为“气病之总司，女科之主帅”的药物是：","pts":1,"sec":0,"options":["木香","陈皮","沉香","乌药","香附"]},{"n":16,"type":"pg","question":"香附的常用量是：","pts":1,"sec":0,"options":["1–5克","3–6克","6–10克","10–15克","30–60克"]},{"n":17,"type":"pg","question":"为行气止痛之要药，也是治疗湿热泻痢里急后重之要药的是：","pts":1,"sec":0,"options":["木香","香附","川楝子","薤白","柿蒂"]},{"n":18,"type":"pg","question":"关于木香的炮制用法，正确的是：","pts":1,"sec":0,"options":["生用止泻效佳，煨用行气力强","宜后下","宜醋制减毒","生用行气力强，煨用止泻效佳","宜研末冲服"]},{"n":19,"type":"pg","question":"沉香的用法用量是：","pts":1,"sec":0,"options":["煎服 3–10克","煎服 1–5克，后下","煎服 6–10克","研末 1.5–3克","炒用 60克"]},{"n":20,"type":"pg","question":"沉香“纳气平喘”主要用于：","pts":1,"sec":0,"options":["实喘痰多","风寒咳喘","肺热咳喘","食积喘满","虚喘证"]},{"n":21,"type":"pg","question":"川楝子“疏肝泄热、行气止痛”，主治：","pts":1,"sec":0,"options":["寒凝气滞诸痛","寒疝腹痛","肝郁化火诸痛证","胃寒呕逆","胸痹心痛"]},{"n":22,"type":"pg","question":"乌药“温肾散寒”可治疗：","pts":1,"sec":0,"options":["肾阳不足之尿频、遗尿","肾不纳气之虚喘","热结便秘","肝郁胁痛","虫积腹痛"]},{"n":23,"type":"pg","question":"主治寒疝腹痛、睾丸肿痛的药物是：","pts":1,"sec":0,"options":["柿蒂","佛手","陈皮","荔枝核","枳实"]},{"n":24,"type":"pg","question":"通阳散结、行气导滞，为治胸痹之要药的是：","pts":1,"sec":0,"options":["沉香","薤白","青皮","乌药","柿蒂"]},{"n":25,"type":"pg","question":"善降胃气，为止呃要药的是：","pts":1,"sec":0,"options":["沉香","木香","佛手","香附","柿蒂"]},{"n":26,"type":"pgk","question":"行气药的功效包括：（多选）","pts":2,"sec":1,"options":["行气止痛","疏肝解郁","降逆止呕、止呃","清热解毒","活血化瘀"]},{"n":27,"type":"pgk","question":"陈皮的功效有：（多选）","pts":2,"sec":1,"options":["理气健脾","疏肝破气","燥湿化痰","消积化滞","降逆止呃"]},{"n":28,"type":"pgk","question":"下列具有“破气”作用的药物是：（多选）","pts":2,"sec":1,"options":["陈皮","青皮","枳实","佛手","香附"]},{"n":29,"type":"pgk","question":"枳实可用于治疗：（多选）","pts":2,"sec":1,"options":["饮食积滞","热结便秘","泻痢后重","胸痹心痛","肾阳不足之遗尿"]},{"n":30,"type":"pgk","question":"佛手的功效有：（多选）","pts":2,"sec":1,"options":["疏肝理气","和中止痛","燥湿化痰","温肾散寒","纳气平喘"]},{"n":31,"type":"pgk","question":"香附的功效有：（多选）","pts":2,"sec":1,"options":["疏肝解郁","理气宽中","调经止痛","杀虫疗癣","通阳散结"]},{"n":32,"type":"pgk","question":"下列可治“泻痢后重”的药物有：（多选）","pts":2,"sec":1,"options":["木香","枳实","薤白","柿蒂","乌药"]},{"n":33,"type":"pgk","question":"沉香的功效有：（多选）","pts":2,"sec":1,"options":["行气止痛","温中止呕","纳气平喘","疏肝泄热","消积化滞"]},{"n":34,"type":"pgk","question":"川楝子的功效主治包括：（多选）","pts":2,"sec":1,"options":["疏肝泄热","行气止痛","杀虫（虫积腹痛）","疗癣（头癣）","温肾散寒"]},{"n":35,"type":"pgk","question":"下列行气药中药性偏寒的是：（多选）","pts":2,"sec":1,"options":["枳实","川楝子","乌药","沉香","荔枝核"]},{"n":36,"type":"istilah","question":"行气药","pts":3,"sec":2,"lines":3},{"n":37,"type":"istilah","question":"气滞","pts":3,"sec":2,"lines":3},{"n":38,"type":"istilah","question":"痞","pts":3,"sec":2,"lines":3},{"n":39,"type":"istilah","question":"破气","pts":3,"sec":2,"lines":3},{"n":40,"type":"istilah","question":"气病之总司，女科之主帅","pts":3,"sec":2,"lines":3},{"n":41,"type":"singkat","question":"简述陈皮与青皮功效主治的异同。","pts":5,"sec":3,"lines":5},{"n":42,"type":"singkat","question":"简述木香与香附功效主治的异同。","pts":5,"sec":3,"lines":5},{"n":43,"type":"uraian","question":"论述行气药的定义、功效、适应证、性能特点及使用注意。","pts":8,"sec":4,"lines":8},{"n":44,"type":"uraian","question":"比较川楝子、乌药、荔枝核三药的功效主治，并说明临床如何区别选用。","pts":8,"sec":4,"lines":8},{"n":45,"type":"bingan","question":"病案：患者，女，32岁。情志不畅，两胁胀痛，经前乳房胀痛，月经不调，舌淡红，脉弦。\n问：首选药物是：","pts":2,"sec":5,"options":["木香","陈皮","香附","枳实","柿蒂"]},{"n":46,"type":"bingan","question":"病案：患者，男，45岁。腹痛泄泻，里急后重，肛门灼热，苔黄腻，脉滑数。\n问：最宜选用的行气药是：","pts":2,"sec":5,"options":["木香","香附","乌药","沉香","柿蒂"]},{"n":47,"type":"bingan","question":"病案：患者，男，60岁。咳嗽痰多，色白易咯，胸闷，脘腹胀满，食少，苔白腻，脉滑。\n问：首选药物是：","pts":2,"sec":5,"options":["青皮","川楝子","薤白","陈皮","荔枝核"]},{"n":48,"type":"bingan","question":"病案：患者，男，55岁。胸闷而痛，甚则胸痛彻背，喘息咳唾，苔白腻，脉弦滑。\n问：首选药物是：","pts":2,"sec":5,"options":["沉香","薤白","乌药","佛手","柿蒂"]},{"n":49,"type":"bingan","question":"病案：患者，男，72岁。久病喘促，呼多吸少，动则尤甚，腰膝酸冷，舌淡，脉沉细。\n问：首选药物是：","pts":2,"sec":5,"options":["陈皮","枳实","青皮","川楝子","沉香"]}]};
+const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
+const KEY = [{"explanation":"定义：疏理气机、治气滞或气逆证者为行气药，又叫理气药。Kata kuncinya 疏理气机 → 行气药 (理气药).","display":"C. 行气药","keywords":["疏理气机","气滞","气逆"],"answer":2},{"explanation":"气滞的临床表现以胀闷、疼痛为主。Ingat: qi macet = 胀 (kembung/penuh) + 痛 (nyeri).","display":"A. 胀闷、疼痛","keywords":["胀闷","疼痛"],"answer":0},{"explanation":"共性特点：性味多辛、苦、温而芳香。辛 menyebarkan, 苦 menurunkan, harum membuka qi.","display":"D. 辛、苦、温而芳香","keywords":["辛","苦","温","芳香"],"answer":3},{"explanation":"行气药多归脾、胃、肝、肺经，sesuai tiga lokasi qi macet: 脾胃、肝、肺。","display":"B. 脾、胃、肝、肺","keywords":["脾","胃","肝","肺"],"answer":1},{"explanation":"注意事项：本类药物多辛燥，易耗气伤阴，故气虚、阴亏者宜慎用。","display":"E. 气虚、阴亏者","keywords":["辛燥","耗气伤阴","气虚","阴亏"],"answer":4},{"explanation":"陈皮燥湿化痰，为治湿痰、寒痰要药。佛手 juga 燥湿化痰, tapi bukan 要药. 香附、木香、青皮 tidak untuk dahak.","display":"C. 陈皮","keywords":["陈皮","燥湿化痰","湿痰寒痰要药"],"answer":2},{"explanation":"陈皮辛温燥，内有实热、舌赤少津者慎用。孕妇慎服 adalah 枳实; 气虚慎服 adalah 青皮.","display":"A. 内有实热、舌赤少津慎用","keywords":["实热","舌赤少津"],"answer":0},{"explanation":"青皮为幼果或未成熟果实果皮，药性峻急；陈皮为已成熟果皮，药性缓和。Makin muda, makin galak.","display":"D. 幼果或未成熟果实的果皮","keywords":["幼果","未成熟果实果皮"],"answer":3},{"explanation":"青皮苦辛而温，行气作用较强，谓其有破气之功 → 疏肝破气。","display":"B. 破气之功","keywords":["青皮","破气之功","疏肝破气"],"answer":1},{"explanation":"小结：枳实破气消积，化痰散痞（药性微寒）。陈皮、木香、乌药、沉香 semuanya hangat.","display":"E. 枳实","keywords":["枳实","微寒"],"answer":4},{"explanation":"痞：指胸腹间气机阻塞不舒的一种自觉症状，有的仅有胀满的感觉，称“痞块”“痞积”。Bedakan dengan 痹 (胸痹 = nyeri dada).","display":"C. 胸腹间气机阻塞不舒的自觉症状","keywords":["痞","气机阻塞","自觉症状"],"answer":2},{"explanation":"枳实：此外，可治疗脏器下垂。Bonus khas 枳实.","display":"A. 枳实","keywords":["枳实","脏器下垂"],"answer":0},{"explanation":"枳实破气力强，孕妇慎服。气虚慎服 adalah 青皮; 不宜过量持续服用 adalah 川楝子.","display":"D. 孕妇慎服","keywords":["枳实","孕妇慎服"],"answer":3},{"explanation":"小结：佛手疏肝理气，和中止痛，燥湿化痰（温而不燥）。Tangan Buddha yang lembut.","display":"B. 温而不燥","keywords":["佛手","温而不燥"],"answer":1},{"explanation":"香附疏肝解郁、调经止痛，《本草纲目》称“气病之总司，女科之主帅”。","display":"E. 香附","keywords":["香附","气病之总司","女科之主帅"],"answer":4},{"explanation":"香附煎服 6–10 克。木香 3–6 克，沉香 1–5 克，陈皮、青皮、枳实 3–10 克。","display":"C. 6–10克","keywords":["香附","6–10克"],"answer":2},{"explanation":"木香行气止痛、健脾消食，为治湿热泻痢里急后重之要药。香附 untuk hati/haid, bukan usus.","display":"A. 木香","keywords":["木香","行气止痛","里急后重"],"answer":0},{"explanation":"木香：生用行气力强，煨用止泻效佳。后下 adalah 沉香.","display":"D. 生用行气力强，煨用止泻效佳","keywords":["生用行气","煨用止泻"],"answer":3},{"explanation":"沉香煎服 1–5 克，入煎剂后下。","display":"B. 煎服 1–5克，后下","keywords":["沉香","1–5克","后下"],"answer":1},{"explanation":"沉香纳气平喘——虚喘证。Sesak tipe lemah (呼多吸少), bukan sesak karena dahak/makanan.","display":"E. 虚喘证","keywords":["沉香","纳气平喘","虚喘"],"answer":4},{"explanation":"川楝子性寒，疏肝泄热、行气止痛，治肝郁化火诸痛证。Yang 寒凝/寒疝 adalah 乌药、荔枝核.","display":"C. 肝郁化火诸痛证","keywords":["川楝子","疏肝泄热","肝郁化火"],"answer":2},{"explanation":"乌药行气止痛（寒凝气滞诸痛），温肾散寒（肾阳不足之尿频、遗尿）。虚喘 adalah 沉香.","display":"A. 肾阳不足之尿频、遗尿","keywords":["乌药","温肾散寒","尿频遗尿"],"answer":0},{"explanation":"荔枝核行气散结：寒疝腹痛、睾丸肿痛；祛寒止痛：痛经、产后腹痛。","display":"D. 荔枝核","keywords":["荔枝核","行气散结","寒疝","睾丸肿痛"],"answer":3},{"explanation":"薤白通阳散结（胸痹心痛）、行气导滞（泻痢后重），为治胸痹之要药。","display":"B. 薤白","keywords":["薤白","通阳散结","胸痹要药"],"answer":1},{"explanation":"柿蒂降逆止呃，善降胃气，为止呃要药。沉香 menghentikan muntah (止呕), bukan cegukan.","display":"E. 柿蒂","keywords":["柿蒂","降逆止呃","呃逆"],"answer":4},{"explanation":"功效：行气止痛，消胀除痞，疏肝解郁，理气宽中，行气导滞，破气散结，降逆止呕、止呃，平喘。清热解毒、活血化瘀 bukan fungsi bab ini.","display":"A. 行气止痛\nB. 疏肝解郁\nC. 降逆止呕、止呃","keywords":["行气止痛","疏肝解郁","降逆止呃"],"answer":[0,1,2]},{"explanation":"陈皮：理气健脾（脾胃气滞），燥湿化痰（湿痰寒痰要药）。疏肝破气、消积化滞 adalah 青皮; 降逆止呃 adalah 柿蒂.","display":"A. 理气健脾\nC. 燥湿化痰","keywords":["理气健脾","燥湿化痰"],"answer":[0,2]},{"explanation":"破气 hanya dua jeruk muda: 青皮（疏肝破气）、枳实（破气消积）。陈皮、佛手、香附 lembut.","display":"B. 青皮\nC. 枳实","keywords":["青皮","枳实","破气"],"answer":[1,2]},{"explanation":"枳实破气消积：饮食积滞、热结便秘、泻痢后重；化痰散痞：胸脘痞满、胸痹心痛、痰热结胸。遗尿 adalah 乌药.","display":"A. 饮食积滞\nB. 热结便秘\nC. 泻痢后重\nD. 胸痹心痛","keywords":["破气消积","化痰散痞","胸痹"],"answer":[0,1,2,3]},{"explanation":"佛手：疏肝理气、和中止痛、燥湿化痰（温而不燥）。温肾散寒 adalah 乌药; 纳气平喘 adalah 沉香.","display":"A. 疏肝理气\nB. 和中止痛\nC. 燥湿化痰","keywords":["疏肝理气","和中止痛","燥湿化痰"],"answer":[0,1,2]},{"explanation":"香附：疏肝解郁、理气宽中、调经止痛。杀虫疗癣 adalah 川楝子; 通阳散结 adalah 薤白.","display":"A. 疏肝解郁\nB. 理气宽中\nC. 调经止痛","keywords":["疏肝解郁","理气宽中","调经止痛"],"answer":[0,1,2]},{"explanation":"木香（大肠气滞，泻痢后重）、枳实（破气消积）、薤白（行气导滞）都可治泻痢后重。柿蒂 cegukan, 乌药 dingin-ginjal.","display":"A. 木香\nB. 枳实\nC. 薤白","keywords":["泻痢后重","木香","枳实","薤白"],"answer":[0,1,2]},{"explanation":"沉香：行气止痛（寒凝气滞胸腹胀痛）、温中止呕（胃寒呕逆）、纳气平喘（虚喘）。疏肝泄热 adalah 川楝子.","display":"A. 行气止痛\nB. 温中止呕\nC. 纳气平喘","keywords":["行气止痛","温中止呕","纳气平喘"],"answer":[0,1,2]},{"explanation":"川楝子：疏肝泄热、行气止痛（肝郁化火诸痛）；杀虫（虫积腹痛）；疗癣（头癣）。Ia 性寒，tidak 温肾.","display":"A. 疏肝泄热\nB. 行气止痛\nC. 杀虫（虫积腹痛）\nD. 疗癣（头癣）","keywords":["疏肝泄热","杀虫","疗癣"],"answer":[0,1,2,3]},{"explanation":"Yang dingin hanya dua: 枳实（微寒）、川楝子（性寒，有毒）。乌药、沉香、荔枝核 semuanya hangat dan mengusir dingin.","display":"A. 枳实\nB. 川楝子","keywords":["枳实微寒","川楝子性寒"],"answer":[0,1]},{"explanation":"Definisi dari slide 定义.","display":"凡具有疏理气机、治疗气机失调之气滞或气逆证的药物，称为行气药，又叫理气药。","keywords":["疏理气机","气滞","气逆","理气药"],"points":["疏理气机","治气滞或气逆证","又叫理气药"]},{"explanation":"适应证：气滞的临床表现以胀闷、疼痛为主。","display":"气机不畅之病证，临床表现以胀闷、疼痛为主；由于气机阻滞部位不同，可表现为不同证候（脾胃、肝、肺）。","keywords":["气机不畅","胀闷","疼痛"],"points":["气机不畅","以胀闷、疼痛为主","部位不同证候不同"]},{"explanation":"Dari slide 枳实. 痞 (pǐ) ≠ 痹 (bì).","display":"指胸腹间气机阻塞不舒的一种自觉症状，有的仅有胀满的感觉，称“痞块”“痞积”。","keywords":["胸腹","气机阻塞","自觉症状"],"points":["胸腹间气机阻塞不舒","自觉症状","痞块、痞积"]},{"explanation":"青皮“谓其有破气之功”；枳实“破气消积”。","display":"指行气作用峻烈较强者，如青皮色青性烈、苦辛而温，谓其有破气之功；枳实亦能破气消积。","keywords":["行气力强","青皮","枳实"],"points":["行气作用较强、峻烈","代表药青皮、枳实"]},{"explanation":"香附 = panglima ginekologi.","display":"《本草纲目》对香附的评价：香附疏肝解郁、理气宽中、调经止痛，善治气病及妇科月经不调。","keywords":["香附","本草纲目","调经止痛"],"points":["出自《本草纲目》","指香附","疏肝解郁、调经止痛"]},{"explanation":"Slide 陈皮与青皮. Kakek kalem vs remaja galak.","display":"同：均来源于橘，皆能行气。异：陈皮为已成熟果皮，药性缓和，入肺脾经，长于理气健脾，多用于脾胃气滞证，又燥湿化痰（湿痰寒痰要药）；青皮为幼果或未成熟果皮，药性峻急，入肝胆经，长于疏肝破气，多用于肝气郁结证，又消积化滞。","keywords":["陈皮","青皮","理气健脾","疏肝破气","燥湿化痰"],"points":["同：均能行气","陈皮成熟、缓和、入肺脾，理气健脾、燥湿化痰","青皮未成熟、峻急、入肝胆，疏肝破气、消积化滞"]},{"explanation":"Perut-usus → 木香; hati-haid → 香附.","display":"同：均能行气止痛，用于脾胃气滞。异：木香行气止痛、健脾消食，善行脾胃大肠之滞气，为治湿热泻痢里急后重之要药，生用行气、煨用止泻；香附疏肝解郁、理气宽中、调经止痛，善治肝郁气滞及月经不调，为“气病之总司，女科之主帅”。","keywords":["木香","香附","里急后重","调经止痛"],"points":["同：行气止痛、治脾胃气滞","木香：大肠气滞、泻痢里急后重","香附：疏肝解郁、调经止痛"]},{"explanation":"Gabungan slide 定义、适应证、功效、共性特点、注意事项.","display":"定义：凡具有疏理气机、治疗气滞或气逆证的药物称行气药（理气药）。功效：行气止痛，消胀除痞，疏肝解郁，理气宽中，行气导滞，破气散结，降逆止呕、止呃，平喘。适应证：气机不畅之气滞、气逆病证，气滞以胀闷、疼痛为主，部位不同证候不同。性能：多辛、苦、温而芳香，多归脾、胃、肝、肺经。注意：多辛燥，易耗气伤阴，气虚、阴亏者慎用。","keywords":["疏理气机","辛苦温芳香","脾胃肝肺","耗气伤阴"],"points":["定义","功效","适应证：胀闷疼痛","性味归经","使用注意：耗气伤阴"]},{"explanation":"Ketiganya untuk nyeri; bedanya panas/dingin dan lokasi.","display":"三药均能行气止痛。川楝子性寒有小毒，疏肝泄热、行气止痛，治肝郁化火诸痛证，并能杀虫、疗癣，不宜过量或持续服用；乌药性温，行气止痛治寒凝气滞诸痛，又温肾散寒治肾阳不足之尿频、遗尿；荔枝核行气散结、祛寒止痛，治寒疝腹痛、睾丸肿痛及痛经、产后腹痛。选用：痛而有热（口苦、舌红、脉数）选川楝子；寒痛兼尿频遗尿选乌药；寒疝、睾丸肿痛选荔枝核。","keywords":["川楝子","乌药","荔枝核","肝郁化火","寒疝"],"points":["川楝子：寒、疏肝泄热、杀虫疗癣","乌药：温肾散寒、尿频遗尿","荔枝核：寒疝、睾丸肿痛","选用：热→川楝子，寒+尿→乌药，疝→荔枝核"]},{"explanation":"胁痛 + 乳房胀痛 + 月经不调 + 脉弦 → 肝郁气滞，妇科 → 香附（疏肝解郁、调经止痛，女科之主帅）。木香 untuk perut-usus, 陈皮 untuk dahak, 枳实 untuk 痞/sembelit, 柿蒂 untuk cegukan.","display":"C. 香附","keywords":["情志不畅","胁痛","月经不调","脉弦","香附"],"answer":2},{"explanation":"里急后重 = tanda tangan 木香（治湿热泻痢里急后重之要药）。香附 untuk hati, 乌药 untuk dingin-ginjal, 沉香 untuk sesak lemah, 柿蒂 untuk cegukan.","display":"A. 木香","keywords":["泻痢","里急后重","大肠气滞","木香"],"answer":0},{"explanation":"痰多色白 + 苔白腻 → 湿痰；脘腹胀满 → 脾胃气滞 → 陈皮（理气健脾、燥湿化痰）。青皮 tidak untuk dahak, 川楝子 dingin, 薤白 untuk nyeri dada, 荔枝核 untuk hernia.","display":"D. 陈皮","keywords":["痰多色白","脘腹胀满","苔白腻","陈皮"],"answer":3},{"explanation":"胸痛彻背 = 胸痹 → 薤白（通阳散结，治胸痹之要药）。沉香 untuk 虚喘/胃寒, 乌药 untuk dingin-ginjal, 佛手 lembut untuk hati-lambung, 柿蒂 untuk cegukan.","display":"B. 薤白","keywords":["胸痛彻背","胸痹","通阳散结","薤白"],"answer":1},{"explanation":"久病 + 呼多吸少 + 动则尤甚 → 虚喘 → 沉香（纳气平喘）。陈皮 untuk dahak (sesak 'penuh'), 枳实/青皮 破气 justru menguras qi, 川楝子 dingin untuk hati panas.","display":"E. 沉香","keywords":["呼多吸少","虚喘","纳气平喘","沉香"],"answer":4}];
+const LETTERS = "ABCDEFGHIJ";
+const OPEN = ["istilah", "singkat", "uraian"];
+function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
+// New random order of options on every attempt; values keep the original index.
+function shuffled(n) {
+const a = [...Array(n).keys()];
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
+}
+function shownLetter(q, orig) { return LETTERS[q._perm.indexOf(orig)]; }
+function rightLetter(q, orig) { return LETTERS[q._rperm.indexOf(orig)]; }
+function keyText(q, k) {
+if (isSingle(q)) return shownLetter(q, k.answer) + ". " + q.options[k.answer];
+if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) - q._perm.indexOf(y))
+.map(i => shownLetter(q, i) + ". " + q.options[i]).join("\n");
+if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
+return k.display;
+}
+let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
+const HKEY = "bankKuisHistory";
+// Save each attempt in this browser so the bank home page can draw daily progress.
+function saveHistory(t) {
+try {
+const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+const parts = location.pathname.split("/").filter(Boolean);
+const file = parts[parts.length - 1] || "";
+const subj = parts.length >= 2 ? parts[parts.length - 2] : "";
+let e = attemptId && h.find(x => x.id === attemptId);
+if (!e) {
+attemptId = Date.now();
+e = {id: attemptId, t: new Date().toISOString(), title: D.title, subj, file};
+h.push(e);
+}
+e.pct = Math.round(t.earned / t.max * 100); e.earned = fmt(t.earned); e.max = t.max;
+localStorage.setItem(HKEY, JSON.stringify(h.slice(-3000)));
+} catch (err) {}
+}
+function el(tag, cls, text) {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text != null) e.textContent = text;
+return e;
+}
+function norm(s) {
+return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
+}
+function fmt(x) { return Math.round(x * 10) / 10; }
+function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function render() {
+const app = document.getElementById("app");
+app.innerHTML = "";
+submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
+const hero = el("div", "hero");
+hero.appendChild(el("div", "band"));
+const hin = el("div", "hin");
+const eyebrow = [D.subject, D.level].filter(Boolean).join(" · ");
+if (eyebrow) hin.appendChild(el("div", "eyebrow", eyebrow));
+hin.appendChild(el("h1", null, D.title));
+const chips = el("div", "chips");
+const totalPts = D.questions.reduce((s, q) => s + q.pts, 0);
+chips.appendChild(el("span", "chip", L.count + ": " + D.questions.length));
+chips.appendChild(el("span", "chip", L.total + ": " + totalPts + " " + L.points_word));
+hin.appendChild(chips);
+if (D.instructions) {
+const ins = el("div", "instr");
+ins.appendChild(el("b", null, L.instructions + ": "));
+ins.appendChild(document.createTextNode(D.instructions));
+hin.appendChild(ins);
+}
+hero.appendChild(hin);
+app.appendChild(hero);
+const score = el("div"); score.id = "score"; app.appendChild(score);
+const bar = el("div", "bar");
+const prog = el("div", "prog");
+const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
+const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
+prog.appendChild(ptxt); prog.appendChild(track);
+const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
+bar.appendChild(prog); bar.appendChild(sub);
+app.appendChild(bar);
+const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
+let curSec = -1;
+for (const q of D.questions) {
+if (q.sec !== curSec) {
+curSec = q.sec;
+const s = D.sections[curSec];
+const qs = D.questions.filter(x => x.sec === curSec);
+const head = el("div", "sec");
+head.appendChild(el("h2", null, s.title));
+head.appendChild(el("span", "sm", fill(L.sec_summary, {n: qs.length, p: qs.reduce((a, x) => a + x.pts, 0)})));
+app.appendChild(head);
+const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
+if (hint) app.appendChild(el("div", "hint", hint));
+}
+app.appendChild(renderQ(q));
+}
+const bottom = el("div", "srow-submit");
+const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
+bottom.appendChild(sub2);
+app.appendChild(bottom);
+app.appendChild(renderAI());
+if (!app.dataset.bound) {
+app.addEventListener("input", updateProgress);
+app.addEventListener("change", updateProgress);
+app.dataset.bound = "1";
+}
+updateProgress();
+}
+function option(type, name, value, mark, text) {
+const lab = el("label", "opt" + (type === "pgk" ? " multi" : ""));
+const inp = el("input"); inp.type = type === "pgk" ? "checkbox" : "radio"; inp.name = name; inp.value = value;
+lab.appendChild(inp);
+lab.appendChild(el("span", "ltr", mark));
+lab.appendChild(el("span", null, text));
+return lab;
+}
+function renderQ(q) {
+const box = el("div", "q"); box.id = "q" + q.n;
+const qh = el("div", "qh");
+qh.appendChild(el("span", "qn", String(q.n)));
+qh.appendChild(el("div", "qt", q.question));
+qh.appendChild(el("span", "pts", q.pts + " " + L.points_word));
+box.appendChild(qh);
+const body = el("div", "qb");
+const name = "q" + q.n;
+if (isSingle(q) || q.type === "pgk") {
+q._perm = shuffled(q.options.length);
+q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
+} else if (q.type === "bs") {
+const row = el("div", "bsrow");
+row.appendChild(option("bs", name, "1", "✓", L.true));
+row.appendChild(option("bs", name, "0", "✗", L.false));
+body.appendChild(row);
+} else if (q.type === "isian") {
+const inp = el("input"); inp.type = "text"; inp.name = name;
+body.appendChild(inp);
+} else if (q.type === "jodoh") {
+q._rperm = shuffled(q.right.length);
+const rl = el("div", "rlist");
+q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
+body.appendChild(rl);
+q.left.forEach((lft, i) => {
+const row = el("div", "mrow");
+row.appendChild(el("span", "lft", (i + 1) + ". " + lft));
+const sel = el("select"); sel.name = name + "_" + i;
+sel.appendChild(el("option", null, "—")).value = "";
+q._rperm.forEach((orig, pos) => { const o = el("option", null, LETTERS[pos]); o.value = orig; sel.appendChild(o); });
+row.appendChild(sel);
+row.appendChild(el("span", "mk"));
+body.appendChild(row);
+});
+} else {
+const ta = el("textarea"); ta.name = name; ta.rows = q.lines || 4;
+body.appendChild(ta);
+}
+box.appendChild(body);
+const res = el("div", "res"); res.style.display = "none"; box.appendChild(res);
+return box;
+}
+function getAnswer(q) {
+const name = "q" + q.n;
+if (isSingle(q)) { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? +c.value : null; }
+if (q.type === "pgk") { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => +c.value); }
+if (q.type === "bs") { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value === "1" : null; }
+if (q.type === "jodoh") { return q.left.map((_, i) => { const v = document.querySelector(`select[name="${name}_${i}"]`).value; return v === "" ? null : +v; }); }
+return (document.querySelector(`[name="${name}"]`).value || "").trim();
+}
+function isAnswered(q, a) {
+if (a == null) return false;
+if (Array.isArray(a)) return q.type === "jodoh" ? a.every(x => x != null) : a.length > 0;
+return a !== "";
+}
+function answerText(q, a) {
+if (!isAnswered(q, a) && !(q.type === "jodoh" && a && a.some(x => x != null))) return L.not_answered;
+if (isSingle(q)) return shownLetter(q, a) + ". " + q.options[a];
+if (q.type === "pgk") return a.map(i => shownLetter(q, i)).sort().join("");
+if (q.type === "bs") return a ? L.true : L.false;
+if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?" : rightLetter(q, x))).join(", ");
+return a;
+}
+function updateProgress() {
+if (submitted) return;
+const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
+const p = document.getElementById("ptxt");
+p.innerHTML = "";
+p.appendChild(document.createTextNode(L.progress + " "));
+p.appendChild(el("b", null, done + " / " + D.questions.length));
+document.getElementById("pfill").style.width = (done / D.questions.length * 100) + "%";
+}
+function grade(q, a, k) {
+if (isSingle(q)) return a === k.answer ? q.pts : 0;
+if (q.type === "bs") return a === k.answer ? q.pts : 0;
+if (q.type === "isian") return a !== "" && k.accept.includes(norm(a)) ? q.pts : 0;
+if (q.type === "pgk") {
+if (!a.length || a.some(i => !k.answer.includes(i))) return 0;
+return a.length === k.answer.length ? q.pts : q.pts / 2;
+}
+if (q.type === "jodoh") return a.filter((x, i) => x === k.answer[i]).length * q.per;
+return 0;
+}
+function status(q, earned) {
+if (OPEN.includes(q.type)) return "rev";
+if (earned >= q.pts) return "ok";
+if (earned > 0) return "part";
+return "bad";
+}
+function onSubmit() {
+if (submitted) return;
+const empty = D.questions.filter(q => !isAnswered(q, getAnswer(q))).length;
+const warn = document.getElementById("warn");
+if (empty > 0 && !confirmPending) {
+confirmPending = true;
+warn.textContent = L.unanswered.replace(/\{n\}/g, empty);
+warn.scrollIntoView({block: "center", behavior: "smooth"});
+return;
+}
+warn.textContent = "";
+submitted = true;
+K = KEY;
+document.querySelectorAll("#app input, #app select, #app textarea").forEach(e => {
+if (!e.closest("#ai")) e.disabled = true;
+});
+document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
+document.querySelector(".bar").style.display = "none";
+document.getElementById("submitBtn2").parentElement.style.display = "none";
+results = D.questions.map((q, i) => {
+const a = getAnswer(q), k = K[i];
+const earned = grade(q, a, k);
+return {q, a, k, earned, self: 0, st: status(q, earned)};
+});
+results.forEach(showResult);
+document.getElementById("ai").style.display = "block";
+fillAISelect();
+renderScore();
+if (window.openbotPage && openbotPage.setContext) {
+try { openbotPage.setContext(contextSummary()); } catch (e) {}
+}
+document.getElementById("score").scrollIntoView({block: "start", behavior: "smooth"});
+}
+function showResult(r) {
+const {q, a, k} = r;
+const box = document.getElementById("q" + q.n);
+box.classList.remove("ok", "bad", "part", "rev");
+box.classList.add(r.st);
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+const icon = {ok: "✓", bad: "✗", part: "◐", rev: "✎"}[r.st];
+const badgeText = {ok: L.correct, bad: L.wrong, part: L.partial, rev: L.review}[r.st];
+const head = el("div", "rhead");
+head.appendChild(el("span", "badge b-" + r.st, icon + " " + badgeText));
+const rp = el("span", "rpts", fmt(r.st === "rev" ? r.self : r.earned) + " / " + q.pts + " " + L.points_word);
+head.appendChild(rp);
+res.appendChild(head);
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const correctSet = isSingle(q) ? [k.answer] : q.type === "pgk" ? k.answer : [k.answer ? 0 : 1];
+const chosen = isSingle(q) ? (a == null ? [] : [a]) : q.type === "pgk" ? a : (a == null ? [] : [a ? 0 : 1]);
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (correctSet.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+}
+if (q.type === "jodoh") {
+box.querySelectorAll(".mrow").forEach((row, i) => {
+const good = a[i] === k.answer[i];
+const m = row.querySelector(".mk");
+m.className = "mk " + (good ? "ok" : "bad");
+m.textContent = good ? "✓" : "✗ → " + rightLetter(q, k.answer[i]);
+});
+}
+const yours = el("div", "kv"); yours.appendChild(el("b", null, L.yours + ":")); yours.appendChild(document.createTextNode(answerText(q, a)));
+res.appendChild(yours);
+const isOpen = OPEN.includes(q.type);
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (k.keywords && k.keywords.length) {
+// For written answers, mark which keywords the student already wrote.
+const kws = el("div", "kws");
+kws.appendChild(el("b", null, L.keywords + ":"));
+const said = isOpen ? norm(a) : "";
+k.keywords.forEach(w => {
+const hit = isOpen && said && said.includes(norm(w));
+kws.appendChild(el("span", "kw" + (isOpen ? (hit ? " hit" : " miss") : ""), (isOpen ? (hit ? "✓ " : "○ ") : "") + w));
+});
+res.appendChild(kws);
+}
+if (isOpen && k.points && k.points.length) {
+const chks = el("div", "chks");
+chks.appendChild(el("div", "kv", L.selfcheck));
+k.points.forEach(p => {
+const lab = el("label", "chk");
+const c = el("input"); c.type = "checkbox";
+c.onchange = () => {
+const n = chks.querySelectorAll("input:checked").length;
+r.self = q.pts * n / k.points.length;
+rp.textContent = fmt(r.self) + " / " + q.pts + " " + L.points_word;
+renderScore();
+};
+lab.appendChild(c); lab.appendChild(el("span", null, p));
+chks.appendChild(lab);
+});
+res.appendChild(chks);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+const ask = el("button", "qa", "✦ " + L.ask_ai);
+ask.onclick = () => {
+document.getElementById("aiSel").value = String(q.n);
+const t = document.getElementById("aiText");
+t.scrollIntoView({block: "center", behavior: "smooth"}); t.focus({preventScroll: true});
+};
+res.appendChild(ask);
+}
+function totals() {
+let earned = 0, max = 0;
+const bySec = D.sections.map(s => ({title: s.title, n: 0, ok: 0, e: 0, m: 0, open: OPEN.includes(s.type)}));
+for (const r of results) {
+const e = r.st === "rev" ? r.self : r.earned;
+earned += e; max += r.q.pts;
+const s = bySec[r.q.sec];
+s.n++; s.e += e; s.m += r.q.pts; if (r.st === "ok") s.ok++;
+}
+return {earned, max, bySec};
+}
+function renderScore() {
+const t = totals();
+saveHistory(t);
+const pct = Math.round(t.earned / t.max * 100);
+const g = pct >= 85 ? ["grade_a", "var(--ok)"] : pct >= 70 ? ["grade_b", "var(--pri)"] : pct >= 60 ? ["grade_c", "var(--warn)"] : ["grade_d", "var(--bad)"];
+const box = document.getElementById("score");
+box.style.display = "block"; box.innerHTML = "";
+box.appendChild(el("div", "band"));
+const sin = el("div", "sin");
+const sc = el("div", "sc");
+const ring = el("div", "ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", g[1]);
+const inner = el("div");
+inner.appendChild(el("div", "num", String(pct)));
+inner.appendChild(el("div", "of", "/ 100"));
+ring.appendChild(inner);
+sc.appendChild(ring);
+const info = el("div", "sinfo");
+info.appendChild(el("div", "eyebrow", L.score_title));
+const gr = el("div", "grade", L[g[0]]); gr.style.color = g[1];
+info.appendChild(gr);
+info.appendChild(el("div", "praw", fmt(t.earned) + " / " + t.max + " " + L.points_word));
+sc.appendChild(info);
+sin.appendChild(sc);
+const secs = el("div", "secs");
+t.bySec.forEach(s => {
+const row = el("div", "srow");
+row.appendChild(el("span", null, s.title));
+row.appendChild(el("span", "v", (s.open ? "✎ " : "✓ " + s.ok + "/" + s.n + "  ·  ") + fmt(s.e) + " / " + s.m));
+const b = el("div", "sbar"); const i = el("i"); i.style.width = (s.m ? s.e / s.m * 100 : 0) + "%"; b.appendChild(i);
+row.appendChild(b);
+secs.appendChild(row);
+});
+sin.appendChild(secs);
+const acts = el("div", "actions");
+if (results.some(r => r.st === "rev")) {
+const gb = el("button", "pri", "✦ " + L.grade_open); gb.onclick = askGradeOpen; acts.appendChild(gb);
+}
+const ai = el("button", null, L.ai_title); ai.onclick = () => document.getElementById("aiText").scrollIntoView({block: "center", behavior: "smooth"});
+const rt = el("button", null, "↻ " + L.retry); rt.onclick = () => { render(); window.scrollTo(0, 0); };
+acts.appendChild(ai); acts.appendChild(rt);
+sin.appendChild(acts);
+const note = el("div", "note"); note.id = "gradeNote"; sin.appendChild(note);
+box.appendChild(sin);
+}
+function contextSummary() {
+const t = totals();
+const wrong = results.filter(r => r.st === "bad" || r.st === "part").map(r => r.q.n);
+const s = `[Kuis: ${D.title}] Nilai ${Math.round(t.earned / t.max * 100)}/100 (${fmt(t.earned)}/${t.max}). ` +
+`Salah/sebagian: ${wrong.join(", ") || "-"}.`;
+return s.slice(0, 1900);
+}
+function deliver(text, noteEl) {
+if (window.openbotPage && openbotPage.sendMessage) {
+openbotPage.sendMessage(text);
+noteEl.textContent = L.ai_sent;
+return;
+}
+const manual = () => {
+noteEl.textContent = L.ai_manual;
+const ta = el("textarea"); ta.rows = 6; ta.value = text; ta.readOnly = true;
+noteEl.appendChild(ta); ta.select();
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => { noteEl.textContent = L.ai_copied; }, manual);
+} else manual();
+}
+function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+function askGradeOpen() {
+const parts = results.filter(r => r.st === "rev").map(r =>
+`Soal ${r.q.n} (${r.q.pts} poin): ${cut(r.q.question, 300)}\n` +
+`Poin penilaian: ${(r.k.points || []).join("; ") || "-"}\n` +
+`Jawabanku: ${cut(r.a, 700) || "(kosong)"}`);
+const text = `[Kuis: ${D.title}] Tolong nilai jawaban uraianku. Beri skor per soal dan masukan singkat (中文 + Bahasa Indonesia).\n\n` + parts.join("\n\n");
+deliver(text, document.getElementById("gradeNote"));
+}
+function renderAI() {
+const box = el("div"); box.id = "ai";
+const h = el("div", "aih");
+h.appendChild(el("span", "aii", "✦"));
+h.appendChild(el("span", null, L.ai_title));
+box.appendChild(h);
+const b = el("div", "aib");
+const sel = el("select"); sel.id = "aiSel";
+b.appendChild(sel);
+const ta = el("textarea"); ta.id = "aiText"; ta.rows = 3; ta.placeholder = L.ai_placeholder;
+b.appendChild(ta);
+const acts = el("div", "actions");
+const send = el("button", "pri", L.ai_send);
+const note = el("div", "note"); note.id = "aiNote";
+send.onclick = () => {
+const question = ta.value.trim();
+if (!question) { ta.focus(); return; }
+const n = sel.value;
+let text = `[Kuis: ${D.title}] ${contextSummary().replace(/^\[Kuis: [^\]]*\] /, "")}\n`;
+if (n) {
+const r = results.find(x => String(x.q.n) === n);
+text += `Soal ${n}: ${cut(r.q.question, 400)}\n`;
+if (r.q.options) text += r.q._perm.map((o, i) => LETTERS[i] + ". " + r.q.options[o]).join(" | ") + "\n";
+if (r.q.left) text += "Kiri: " + r.q.left.map((x, i) => (i + 1) + ". " + x).join(" | ") + "\nKanan: " + r.q._rperm.map((o, i) => LETTERS[i] + ". " + r.q.right[o]).join(" | ") + "\n";
+text += `Jawabanku: ${cut(answerText(r.q, r.a), 500)}\nKunci: ${cut(keyText(r.q, r.k), 400)}\n`;
+if (r.k.keywords) text += `Kata kunci: ${r.k.keywords.join(", ")}\n`;
+}
+text += `Pertanyaanku: ${question}`;
+deliver(text, note);
+};
+acts.appendChild(send);
+b.appendChild(acts);
+b.appendChild(note);
+box.appendChild(b);
+return box;
+}
+function fillAISelect() {
+const sel = document.getElementById("aiSel");
+sel.innerHTML = "";
+const g = el("option", null, L.ai_general); g.value = ""; sel.appendChild(g);
+for (const r of results) {
+const o = el("option", null, (r.st === "ok" ? "✓ " : r.st === "rev" ? "✎ " : "✗ ") + r.q.n + ". " + cut(r.q.question, 34));
+o.value = String(r.q.n); sel.appendChild(o);
+}
+}
+render();
+</script>
+</body>
+</html>
