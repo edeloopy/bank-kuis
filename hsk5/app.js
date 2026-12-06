@@ -40,6 +40,7 @@ function grade(w, g) {
     else { c.iv = c.iv ? Math.round(c.iv * c.ef * 1.3) + 1 : 4; c.ef = Math.min(3.2, c.ef + 0.15); }
     c.due = T + c.iv; c.reps++;
   }
+  c.at = Date.now();
   L.r++; if (g >= 1) L.ok++; L.act = 1; save();
 }
 function counts() {
@@ -159,7 +160,7 @@ async function pageReview() {
     if (S.set.autoAudio) speak(it.w);
     if (it.learn) {
       // first exposure: create card, then test it a few cards later
-      if (!S.cards[it.w]) { S.cards[it.w] = { iv: 0, ef: 2.5, reps: 0, lapses: 0, due: TODAY() }; logDay().n++; markActive(); }
+      if (!S.cards[it.w]) { S.cards[it.w] = { iv: 0, ef: 2.5, reps: 0, lapses: 0, due: TODAY(), at: Date.now() }; logDay().n++; markActive(); }
       stage.append(h("button", { class: "pri big", onclick: () => { q.splice(Math.min(3, q.length), 0, { w: it.w, again: true }); next(); } }, "Oke, sudah kubaca →"),
         h("div", { class: "mut xs", style: "text-align:center;margin-top:6px" }, "Kata ini akan ditanyakan lagi sebentar lagi."));
       return;
@@ -209,7 +210,7 @@ async function pagePlace() {
   const cnt = h("span", { class: "chip ok" }, "0 dipilih");
   const commit = () => {
     const T = TODAY();
-    for (const w of known) S.cards[w] = { iv: 4 + Math.floor(Math.random() * 9), ef: 2.5, reps: 1, lapses: 0, due: T + 1 + Math.floor(Math.random() * 14), known: 1 };
+    for (const w of known) S.cards[w] = { iv: 4 + Math.floor(Math.random() * 9), ef: 2.5, reps: 1, lapses: 0, due: T + 1 + Math.floor(Math.random() * 14), known: 1, at: Date.now() };
     S.place.pos = i; logDay().act = 1; save();
   };
   v.append(h("div", { class: "card" }, h("div", { class: "row sp", style: "margin-bottom:10px" }, h("b", null, "Kenal?"), cnt), grid,
@@ -251,7 +252,7 @@ async function pageVocab() {
     const cd = S.cards[w];
     ml.append(h("div", { class: "li" }, h("span", { class: "grow", style: "cursor:pointer", onclick: () => wordPopup(w, x.src) }, h("b", { class: "zh", style: "font-size:1.1rem" }, w), " ", h("span", { class: "mut sm" }, x.p), h("div", { class: "sm" }, x.m)),
       h("span", { class: "chip " + (cd && cd.reps ? "ok" : "") }, cd ? (cd.reps ? "interval " + cd.iv + " hr" : "dipelajari") : "antre"),
-      h("button", { class: "icon ghost", title: "Hapus", onclick: () => { if (!confirm("Hapus 「" + w + "」 dari daftar tambahan?")) return; delete S.words[w]; if (S.cards[w] && !VMAP.has(w)) delete S.cards[w]; save(); pageVocab(); } }, "🗑")));
+      h("button", { class: "icon ghost", title: "Hapus", onclick: () => { if (!confirm("Hapus 「" + w + "」 dari daftar tambahan?")) return; delete S.words[w]; S.del[w] = Date.now(); if (S.cards[w] && !VMAP.has(w)) delete S.cards[w]; save(); pageVocab(); } }, "🗑")));
   }
   v.append(h("div", { class: "card" }, h("h2", null, "Kata tambahanku"), h("div", { class: "mut sm" }, "Kata yang kamu tambahkan dari cerita, bacaan, atau pencarian. Kata ini didahulukan sebagai kata baru di sesi berikutnya."), mine.length ? ml : h("div", { class: "mut sm", style: "margin-top:8px" }, "Belum ada. Ketuk atau sorot kata di cerita, lalu tekan “+ Tambahkan ke hafalanku”.")));
 }
@@ -414,9 +415,9 @@ async function pageStory(id) {
       s.n && s.n.length ? h("details", null, h("summary", null, "Tokoh & istilah"), h("table", null, s.n.map(n => h("tr", null, h("td", { class: "zh", style: "white-space:nowrap" }, n[0]), h("td", { class: "sm" }, n[1]), h("td", { class: "sm" }, n[2]))))) : null,
       h("button", { style: "margin-top:6px", onclick: e => { s.g.forEach(g => { if (!inLearning(g[0])) S.words[g[0]] = { p: g[1], m: g[2], src: s.t, at: Date.now() }; }); save(); toast("Semua kosakata cerita masuk hafalan"); e.currentTarget.disabled = true; } }, "+ Tambahkan semua ke hafalan")));
   v.append(aiBox("复述 · Ceritakan kembali (bahasa Indonesia)", t => {
-    st.done = dateKey(); st.retell = t; markActive();
+    st.done = dateKey(); st.retell = t; st.rat = Date.now(); markActive();
     return `[HSK5 · Cerita] Nilai pemahamanku atas cerita 「${s.t}」. Bandingkan ceritaku dengan teks asli. Jawab dalam bahasa Indonesia: 1) skor pemahaman 0–100, 2) bagian yang sudah benar, 3) bagian yang terlewat atau salah paham — kutip kalimat 中文 aslinya + pinyin + artinya, 4) 3–5 kata kunci yang sebaiknya kuhafal.\n\nTeks asli:\n${s.text}\n\nCeritaku:\n${t}`;
-  }, "Tulis ulang isi cerita dengan kata-katamu sendiri: siapa tokohnya, apa yang terjadi, bagaimana akhirnya…", "✨ Minta AI menilai pemahamanku", st.retell, t => { st.retell = t; save(); }));
+  }, "Tulis ulang isi cerita dengan kata-katamu sendiri: siapa tokohnya, apa yang terjadi, bagaimana akhirnya…", "✨ Minta AI menilai pemahamanku", st.retell, t => { st.retell = t; st.rat = Date.now(); save(); }));
 }
 
 /* ---------- TRANSLATE ---------- */
@@ -430,7 +431,7 @@ async function pageTranslate() {
   v.append(h("div", { class: "card" }, h("h2", null, "Simpan ke buku frasa"), zi, h("div", { style: "height:8px" }), zz, pv,
     h("button", { class: "pri", style: "margin-top:8px", onclick: () => { if (!zz.value.trim()) { toast("Isi kalimat 中文"); return; } S.phrases.unshift({ id: zi.value.trim(), zh: zz.value.trim(), at: Date.now() }); CORPUS = null; markActive(); pageTranslate(); } }, "Simpan")));
   const list = h("div");
-  S.phrases.forEach((p, k) => list.append(h("div", { class: "ex" }, h("div", { class: "row sp", style: "flex-wrap:nowrap;align-items:flex-start" }, reader(p.zh), h("div", { class: "row", style: "flex-wrap:nowrap" }, audioBtn(p.zh), h("button", { class: "icon ghost", onclick: () => { if (confirm("Hapus frasa ini?")) { S.phrases.splice(k, 1); save(); pageTranslate(); } } }, "🗑"))),
+  S.phrases.forEach((p, k) => list.append(h("div", { class: "ex" }, h("div", { class: "row sp", style: "flex-wrap:nowrap;align-items:flex-start" }, reader(p.zh), h("div", { class: "row", style: "flex-wrap:nowrap" }, audioBtn(p.zh), h("button", { class: "icon ghost", onclick: () => { if (confirm("Hapus frasa ini?")) { S.delP[p.at] = 1; S.phrases.splice(k, 1); save(); pageTranslate(); } } }, "🗑"))),
     h("div", { class: "sm", style: "color:var(--pri)" }, pinyinOf(p.zh)), h("div", { class: "mut sm" }, p.id))));
   v.append(h("div", { class: "card" }, h("h2", null, `Buku frasaku (${S.phrases.length})`), S.phrases.length ? list : h("div", { class: "mut sm" }, "Belum ada frasa tersimpan.")));
 }
@@ -611,6 +612,7 @@ function pageMenu() {
     h("label", null, "Kecepatan suara"), h("select", { onchange: e => { S.set.rate = +e.target.value; save(); } }, [[0.7, "Pelan"], [0.85, "Normal"], [1, "Cepat"]].map(([x, t]) => h("option", { value: x, selected: x === S.set.rate }, t))),
     tgl("autoAudio", "Putar suara otomatis di kartu & pop-up"), tgl("showEn", "Tampilkan juga arti bahasa Inggris di kartu"),
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "icon", onclick: () => speak("你好，我们一起学中文吧！") }, "🔊 Tes suara"), h("span", { class: "mut sm" }, ZHV ? "Suara: " + ZHV.name : "Belum ada suara Mandarin terdeteksi"))));
+  v.append(aiSettingsCard(), syncSettingsCard());
   const ta = h("textarea", { rows: 4, placeholder: "Tempel data cadangan di sini untuk memulihkan…" }), note = h("div", { class: "mut sm" });
   v.append(h("div", { class: "card" }, h("h2", null, "Cadangan & pindah perangkat"),
     h("div", { class: "mut sm" }, "Progres tersimpan di browser ini saja. Untuk pindah HP ↔ laptop: salin data di perangkat lama, lalu tempel di perangkat baru."),
@@ -636,4 +638,56 @@ async function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
-route();
+function onSynced() { const page = (location.hash.split("/")[1]) || "home"; if (["home", "vocab", "stories", "grammar", "read"].includes(page) && $("#sheet").hidden && !document.activeElement.matches("input,textarea")) route(); else $("#streak").textContent = "🔥 " + streak(); }
+route().then(() => { if (syncCfg().gistId) { setSyncBadge("☁"); syncNow(); } });
+
+/* ---------- settings cards: AI + sync ---------- */
+function aiSettingsCard() {
+  const c = aiCfg();
+  const prov = h("select", null, h("option", { value: "gemini", selected: c.prov !== "claude" }, "Google Gemini (ada versi gratis)"), h("option", { value: "claude", selected: c.prov === "claude" }, "Claude (Anthropic, berbayar)"));
+  const key = h("input", { type: "password", placeholder: c.key ? "•••••• (tersimpan) — isi untuk mengganti" : "Tempel kunci API di sini", autocomplete: "off" });
+  const model = h("input", { placeholder: "otomatis", value: c.model || "" });
+  const note = h("div", { class: "sm", style: "margin-top:8px" });
+  const help = h("div", { class: "mut sm" });
+  const setHelp = () => { help.innerHTML = ""; help.append(prov.value === "claude" ? h("span", null, "Buat kunci di ", h("a", { href: "https://console.anthropic.com/settings/keys", target: "_blank", rel: "noopener" }, "console.anthropic.com"), " (perlu saldo).") : h("span", null, "Buat kunci gratis di ", h("a", { href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener" }, "aistudio.google.com/apikey"), " (login akun Google → Create API key). Versi gratis punya batas harian, dan Google boleh memakai isi percakapan versi gratis untuk melatih modelnya.")); };
+  prov.onchange = setHelp; setHelp();
+  return h("div", { class: "card" }, h("h2", null, "🤖 AI langsung di aplikasi"),
+    h("div", { class: "mut sm" }, "Dengan kunci API, jawaban AI (nilai cerita, terjemah, menulis, contoh kata) langsung muncul di aplikasi, tidak perlu salin ke chat. Kunci hanya disimpan di browser perangkat ini dan tidak ikut sinkron — isi sekali di HP dan sekali di laptop."),
+    h("label", null, "Penyedia"), prov, help, h("label", null, "Kunci API"), key, h("label", null, "Model (boleh dikosongkan)"), model,
+    h("div", { class: "row", style: "margin-top:10px" },
+      h("button", { class: "pri", onclick: async () => {
+        const k = key.value.trim() || c.key; if (!k) { note.textContent = "Isi kunci API dulu."; return; }
+        const cfg = { prov: prov.value, key: k, model: model.value.trim() };
+        note.textContent = "Mengetes…";
+        try {
+          if (cfg.prov === "gemini" && !cfg.model) cfg.model = await geminiPickModel(k);
+          setAiCfg(cfg);
+          const ans = await aiCall([{ role: "user", text: "Balas singkat: 你好 dalam pinyin." }]);
+          model.value = cfg.model || ""; key.value = ""; key.placeholder = "•••••• (tersimpan) — isi untuk mengganti";
+          note.textContent = "✅ AI tersambung (" + (cfg.model || "default") + "): " + ans.slice(0, 80);
+        } catch (e) { setAiCfg({}); note.textContent = "❌ Gagal: " + (e.message || e); }
+      } }, "Simpan & tes"),
+      h("button", { onclick: () => { setAiCfg({}); key.value = ""; model.value = ""; key.placeholder = "Tempel kunci API di sini"; note.textContent = "Kunci dihapus dari perangkat ini."; } }, "Hapus kunci")), note);
+}
+function syncSettingsCard() {
+  const c = syncCfg();
+  const tok = h("input", { type: "password", placeholder: "Tempel token GitHub (ghp_… / github_pat_…)", autocomplete: "off" });
+  const note = h("div", { class: "sm", style: "margin-top:8px" });
+  const status = h("div", { class: "sm" }, c.gistId ? (syncErr ? "⚠ Terhubung, tapi sinkron terakhir gagal: " + syncErr : "✅ Terhubung. Sinkron terakhir: " + (c.last ? new Date(c.last).toLocaleString() : "—")) : "Belum terhubung — progres hanya ada di perangkat ini.");
+  return h("div", { class: "card" }, h("h2", null, "☁ Sinkron HP ↔ laptop"),
+    h("div", { class: "mut sm" }, "Progres disimpan di gist rahasia (secret) di akun GitHub-mu, lalu otomatis disamakan setiap kali kamu belajar atau membuka aplikasi. Lakukan sekali di setiap perangkat."),
+    h("ol", { class: "sm", style: "padding-left:18px;margin:8px 0" },
+      h("li", null, "Buka ", h("a", { href: "https://github.com/settings/tokens/new?scopes=gist&description=HSK5%20sync", target: "_blank", rel: "noopener" }, "pembuat token GitHub"), " (login GitHub dulu). Centang hanya ", h("b", null, "gist"), ", atur Expiration ke No expiration atau 1 tahun, lalu Generate token."),
+      h("li", null, "Salin token, tempel di bawah, lalu tekan Hubungkan."),
+      h("li", null, "Di perangkat kedua, ulangi langkah ini (boleh token baru). Aplikasi menemukan gist yang sama dan menggabungkan progresnya.")),
+    status, c.gistId ? null : tok,
+    h("div", { class: "row", style: "margin-top:10px" },
+      c.gistId ? h("button", { class: "pri", onclick: async () => { note.textContent = "Menyinkronkan…"; await syncNow(); note.textContent = syncErr ? "❌ " + syncErr : "✅ Tersinkron."; } }, "Sinkron sekarang")
+        : h("button", { class: "pri", onclick: async () => {
+          const t = tok.value.trim(); if (!t) { note.textContent = "Tempel token dulu."; return; }
+          note.textContent = "Menghubungkan…";
+          try { await syncConnect(t); note.textContent = "✅ Terhubung dan tersinkron."; setTimeout(pageMenu, 800); }
+          catch (e) { syncDisconnect(); note.textContent = "❌ Gagal: " + (e.message || e); }
+        } }, "Hubungkan"),
+      c.gistId ? h("button", { onclick: () => { if (confirm("Putuskan sinkron di perangkat ini? Progres lokal tetap ada.")) { syncDisconnect(); pageMenu(); } } }, "Putuskan") : null), note);
+}

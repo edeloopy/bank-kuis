@@ -27,9 +27,14 @@ const TODAY = () => dayNum();
 
 /* ---- state ---- */
 const KEY = "hsk5App";
-const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [] };
+const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [], del: {}, delP: {}, setAt: 0 };
 let S = (() => { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v) return Object.assign(structuredClone(DEF), x, { set: Object.assign({}, DEF.set, x.set) }); } catch (e) {} return structuredClone(DEF); })();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Penyimpanan penuh"); } }
+let _setSig = JSON.stringify(S.set);
+function save() {
+  const sig = JSON.stringify(S.set); if (sig !== _setSig) { _setSig = sig; S.setAt = Date.now(); }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Penyimpanan penuh"); }
+  if (typeof scheduleSync === "function") scheduleSync();
+}
 function logDay() { const k = dateKey(); return S.log[k] || (S.log[k] = { n: 0, r: 0, ok: 0, x: 0, act: 0 }); }
 function markActive() { logDay().act = 1; save(); }
 function streak() {
@@ -281,14 +286,146 @@ function exampleEl(z, i) {
   return h("div", { class: "ex" }, h("div", { class: "row sp", style: "flex-wrap:nowrap;align-items:flex-start" }, r, audioBtn(z)), i ? h("div", { class: "mut sm" }, i) : null);
 }
 
-/* ---- AI bridge: in OpenBot sends to chat, elsewhere copies ---- */
+/* ---- in-app AI: the API key stays only in this browser (never in the synced data) ---- */
+const AIK = "hsk5AI";
+function aiCfg() { try { return JSON.parse(localStorage.getItem(AIK)) || {}; } catch (e) { return {}; } }
+function setAiCfg(c) { localStorage.setItem(AIK, JSON.stringify(c)); }
+const AI_SYS = "Kamu tutor bahasa Mandarin yang sabar untuk pelajar Indonesia level HSK 5. Jawab dalam bahasa Indonesia yang santai dan jelas. Tulis kalimat Mandarin dalam 汉字 dan beri pinyin bila membantu. Ringkas, tanpa basa-basi.";
+async function aiCall(msgs) {
+  const c = aiCfg(); if (!c.key) throw new Error("kunci AI belum diisi");
+  if (c.prov === "claude") {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model: c.model || "claude-haiku-5-5", max_tokens: 1500, system: AI_SYS, messages: msgs.map(m => ({ role: m.role, content: m.text })) }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || "HTTP " + r.status);
+    return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n");
+  }
+  const model = c.model || "gemini-2.5-flash";
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": c.key },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: AI_SYS }] }, contents: msgs.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })), generationConfig: { maxOutputTokens: 4096 } }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || "HTTP " + r.status);
+  const cand = (j.candidates || [])[0];
+  return cand && cand.content ? cand.content.parts.map(p => p.text || "").join("") : "(AI tidak memberi jawaban — coba tanya lagi)";
+}
+// choose the newest "flash" model this key can use
+async function geminiPickModel(key) {
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || "HTTP " + r.status);
+  const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => m.name.replace(/^models\//, ""))
+    .filter(n => /^gemini-[\d.]+-flash$/.test(n) || /^gemini-flash-latest$/.test(n));
+  const ver = n => parseFloat((n.match(/gemini-([\d.]+)/) || [0, 0])[1]);
+  ok.sort((a, b) => ver(b) - ver(a));
+  return ok.find(n => n !== "gemini-flash-latest") || ok[0] || "gemini-2.5-flash";
+}
+function aiAnswerEl(text) {
+  const box = h("div");
+  for (const line of String(text).split("\n")) {
+    const l = line.replace(/^#+\s*/, "").replace(/\*\*|__|`/g, "").replace(/^\s*[-*]\s+/, "• ");
+    if (!l.trim()) { box.append(h("div", { style: "height:6px" })); continue; }
+    const r = reader(l); r.classList.add("ai-line"); box.append(r);
+  }
+  return box;
+}
+async function aiChat(first, noteEl) {
+  await dict();
+  const hist = [{ role: "user", text: first }];
+  noteEl.innerHTML = ""; noteEl.classList.add("ai-wrap");
+  const thread = h("div");
+  const inp = h("input", { placeholder: "Tanya lanjutan…" }), send = h("button", { class: "pri" }, "Kirim");
+  const ask = async () => {
+    const wait = h("div", { class: "mut sm" }, "✨ AI sedang menjawab…"); thread.append(wait); send.disabled = true;
+    try { const ans = await aiCall(hist); hist.push({ role: "assistant", text: ans }); wait.replaceWith(h("div", { class: "ai-bubble" }, aiAnswerEl(ans))); }
+    catch (e) { hist.pop(); wait.replaceWith(h("div", { class: "note warn sm" }, "AI gagal menjawab: " + (e.message || e) + ". Cek kunci AI di Menu → Pengaturan.")); }
+    send.disabled = false;
+  };
+  send.onclick = async () => { const q = inp.value.trim(); if (!q) return; inp.value = ""; hist.push({ role: "user", text: q }); thread.append(h("div", { class: "me-bubble" }, q)); await ask(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") send.click(); });
+  noteEl.append(thread, h("div", { class: "row", style: "flex-wrap:nowrap;margin-top:8px" }, inp, send));
+  await ask();
+}
+
+/* ---- AI bridge: in-app AI if a key is set; else OpenBot chat; else copy ---- */
 function deliver(text, noteEl) {
+  if (aiCfg().key && noteEl) { aiChat(text, noteEl); return; }
   if (window.openbotPage && openbotPage.sendMessage) { openbotPage.sendMessage(text); if (noteEl) noteEl.textContent = "Terkirim ke chat OpenBot."; return; }
   const manual = () => {
     if (!noteEl) return;
     noteEl.textContent = "Salin teks ini lalu tempel di chat OpenBot:";
     const ta = h("textarea", { rows: 5, readonly: true }); ta.value = text; noteEl.append(ta); ta.select();
   };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { if (noteEl) noteEl.textContent = "✓ Tersalin. Buka chat OpenBot lalu tempel (paste) — AI akan menjawab di sana."; toast("Tersalin — tempel di chat OpenBot"); }, manual);
+  const tip = " Tip: pasang AI di Menu → Pengaturan supaya jawabannya langsung muncul di sini.";
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { if (noteEl) noteEl.textContent = "✓ Tersalin. Tempel di chat OpenBot." + tip; toast("Tersalin — tempel di chat OpenBot"); }, manual);
   else manual();
+}
+
+/* ---- sync between devices via a secret GitHub gist (token stays in this browser) ---- */
+const SYK = "hsk5Sync", GFILE = "hsk5-progress.json";
+function syncCfg() { try { return JSON.parse(localStorage.getItem(SYK)) || {}; } catch (e) { return {}; } }
+function setSyncCfg(c) { localStorage.setItem(SYK, JSON.stringify(c)); }
+let syncTimer = null, syncBusy = false, syncAgain = false, syncErr = "";
+function setSyncBadge(t, title) { const b = $("#sync"); if (b) { b.textContent = t; b.title = title || ""; b.hidden = !syncCfg().gistId; } }
+async function gh(path, opt = {}) {
+  const r = await fetch("https://api.github.com" + path, Object.assign({}, opt, { cache: "no-store", headers: { Authorization: "Bearer " + syncCfg().token, Accept: "application/vnd.github+json", "Content-Type": "application/json" } }));
+  if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error(r.status === 401 ? "token GitHub tidak valid atau kedaluwarsa" : "GitHub " + r.status + " " + t.slice(0, 100)); }
+  return r.json();
+}
+async function syncConnect(token) {
+  setSyncCfg({ token });
+  let id = null;
+  for (let page = 1; page <= 10 && !id; page++) {
+    const list = await gh("/gists?per_page=100&page=" + page);
+    const g = list.find(x => x.files && x.files[GFILE]); if (g) id = g.id;
+    if (list.length < 100) break;
+  }
+  if (!id) id = (await gh("/gists", { method: "POST", body: JSON.stringify({ description: "HSK5 app progress (sync)", public: false, files: { [GFILE]: { content: JSON.stringify(S) } } }) })).id;
+  setSyncCfg({ token, gistId: id });
+  await syncNow();
+  if (syncErr) throw new Error(syncErr);
+}
+function syncDisconnect() { localStorage.removeItem(SYK); setSyncBadge(""); }
+async function pullRemote() {
+  const g = await gh("/gists/" + syncCfg().gistId); const f = g.files && g.files[GFILE]; if (!f) return null;
+  let txt = f.content; if (f.truncated) txt = await (await fetch(f.raw_url, { cache: "no-store" })).text();
+  try { return JSON.parse(txt); } catch (e) { return null; }
+}
+async function syncNow() {
+  const c = syncCfg(); if (!c.token || !c.gistId) return;
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true; setSyncBadge("☁ ⟳", "Menyinkronkan…");
+  try {
+    const remote = await pullRemote();
+    const before = JSON.stringify(S);
+    if (remote) mergeInto(S, remote);
+    const merged = JSON.stringify(S);
+    localStorage.setItem(KEY, merged);
+    if (!remote || JSON.stringify(remote) !== merged) await gh("/gists/" + c.gistId, { method: "PATCH", body: JSON.stringify({ files: { [GFILE]: { content: merged } } }) });
+    c.last = Date.now(); setSyncCfg(c); syncErr = "";
+    setSyncBadge("☁ ✓", "Tersinkron " + new Date().toLocaleTimeString());
+    if (before !== merged && typeof onSynced === "function") onSynced();
+  } catch (e) { syncErr = e.message || String(e); setSyncBadge("☁ ⚠", "Sinkron gagal: " + syncErr); }
+  finally { syncBusy = false; if (syncAgain) { syncAgain = false; scheduleSync(1500); } }
+}
+function scheduleSync(ms = 4000) { if (!syncCfg().gistId) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, ms); }
+document.addEventListener("visibilitychange", () => { if (syncCfg().gistId) { clearTimeout(syncTimer); syncNow(); } });
+// merge remote progress into local state, in place (newest card review wins; counters take the max)
+function mergeInto(L, R) {
+  if (!R || !R.v) return;
+  for (const [w, rc] of Object.entries(R.cards || {})) { const lc = L.cards[w]; if (!lc || (rc.at || 0) > (lc.at || 0) || (!lc.at && !rc.at && (rc.reps || 0) > (lc.reps || 0))) L.cards[w] = rc; }
+  L.del = Object.assign({}, R.del || {}, L.del || {});
+  for (const [w, x] of Object.entries(R.words || {})) if (!L.words[w] && !(L.del[w] >= x.at)) L.words[w] = x;
+  for (const [w, t] of Object.entries(L.del)) if (L.words[w] && L.words[w].at <= t) delete L.words[w];
+  for (const [d, rl] of Object.entries(R.log || {})) { const ll = L.log[d] || (L.log[d] = {}); for (const k of Object.keys(rl)) ll[k] = Math.max(ll[k] || 0, rl[k] || 0); }
+  const rp = R.place || {}; L.place.pos = Math.max(L.place.pos || 0, rp.pos || 0); L.place.done = !!(L.place.done || rp.done);
+  for (const sec of ["gram", "tone"]) for (const [k, r] of Object.entries(R[sec] || {})) { const l = L[sec][k]; if (!l || (r.n || 0) > (l.n || 0)) L[sec][k] = r; }
+  for (const [k, r] of Object.entries(R.read || {})) { const l = L.read[k] || (L.read[k] = {}); l.best = Math.max(l.best || 0, r.best || 0); l.at = Math.max(l.at || 0, r.at || 0); }
+  for (const [k, r] of Object.entries(R.story || {})) { const l = L.story[k] || (L.story[k] = {}); if (!l.done && r.done) l.done = r.done; if (r.retell && (r.rat || 0) > (l.rat || 0)) { l.retell = r.retell; l.rat = r.rat; } }
+  L.delP = Object.assign({}, R.delP || {}, L.delP || {});
+  const seen = new Set(L.phrases.map(p => p.at + "|" + p.zh));
+  for (const p of R.phrases || []) if (!seen.has(p.at + "|" + p.zh)) L.phrases.push(p);
+  L.phrases = L.phrases.filter(p => !L.delP[p.at]).sort((a, b) => b.at - a.at);
+  const ws = new Set(L.writing.map(x => x.at)); for (const x of R.writing || []) if (!ws.has(x.at)) L.writing.push(x);
+  L.writing = L.writing.sort((a, b) => b.at - a.at).slice(0, 20);
+  if ((R.setAt || 0) > (L.setAt || 0)) { L.set = Object.assign({}, L.set, R.set); L.setAt = R.setAt; _setSig = JSON.stringify(L.set); }
 }
