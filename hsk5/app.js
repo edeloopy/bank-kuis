@@ -100,9 +100,11 @@ async function pageHome() {
     h("div", { class: "eyebrow" }, "今天 · Hari ini"),
     h("h1", null, total ? `${p.dueAll} ulangan · ${p.newLeft} kata baru` : "Target hari ini selesai 🎉"),
     h("div", { class: "mut sm" }, `Target: ${S.set.newPerDay} kata baru/hari · sudah dikerjakan hari ini: ${L.r} ulangan, ${L.n} kata baru`),
+    (() => { const lv = levelOf(totalXP()); return h("a", { href: "#/game", class: "row", style: "align-items:center;gap:8px;margin-top:8px;text-decoration:none;color:inherit" }, h("span", { class: "chip pri" }, "⭐ Level " + lv.lv), h("div", { class: "track grow" }, h("div", { class: "fill", style: `width:${Math.round(lv.cur / lv.need * 100)}%` })), h("span", { class: "xs mut" }, "+" + (L.xp || 0) + " XP hari ini")); })(),
     p.reason ? h("div", { class: "note warn sm", style: "margin-top:10px" }, "⚖️ ", p.reason) : null,
     h("div", { class: "row", style: "margin-top:12px" },
       h("a", { class: "btn pri", href: "#/review" }, total ? "▶ Mulai belajar" : "▶ Ulangi / tambah kata"),
+      h("a", { class: "btn", href: "#/game" }, "🎮 Arena"),
       h("a", { class: "btn", href: "#/stories" }, "📖 Baca cerita"))));
   v.append(hero);
   if (!S.place.done && Object.keys(S.cards).length < 40) v.append(h("div", { class: "card note" }, h("b", null, "Tes penempatan"), h("div", { class: "sm" }, "Kamu sudah tahu sebagian kosakata HSK 5. Tandai kata yang sudah kamu kenal, supaya kata itu langsung masuk ke ulangan, bukan dipelajari ulang sebagai kata baru."), h("a", { class: "btn pri", style: "margin-top:8px", href: "#/place" }, "Mulai tes penempatan")));
@@ -114,7 +116,7 @@ async function pageHome() {
   v.append(h("h2", { style: "margin:18px 2px 8px" }, "Modul"), modules());
 }
 function modules() {
-  const M = [["#/vocab", "词", "Kosakata", "Kartu hafalan & cari kata"], ["#/chengyu", "成", "Chengyu", "Peribahasa empat karakter"], ["#/slang", "潮", "Kata gaul", "Bahasa anak muda Tiongkok"], ["#/paste", "贴", "Tempel teks", "Baca teks sendiri, ketuk kata"], ["#/grammar", "法", "Tata bahasa", "37 pola HSK 5"], ["#/read", "读", "Baca & dengar", "Teks + soal pemahaman"], ["#/write", "写", "Menulis", "Susun kalimat & paragraf"], ["#/stories", "书", "Cerita", "Mitos, legenda, 四大名著"], ["#/translate", "译", "Terjemah santai", "Cara bilang sehari-hari"], ["#/tones", "声", "Nada", "Dengar, rekam, grafik nada"], ["#/menu", "⚙", "Pengaturan", "Target, data, cadangan"]];
+  const M = [["#/game", "🎮", "Arena", "Game kilat, cocokkan, level"], ["#/vocab", "词", "Kosakata", "Kartu hafalan & cari kata"], ["#/chengyu", "成", "Chengyu", "Peribahasa empat karakter"], ["#/slang", "潮", "Kata gaul", "Bahasa anak muda Tiongkok"], ["#/paste", "贴", "Tempel teks", "Baca teks sendiri, ketuk kata"], ["#/grammar", "法", "Tata bahasa", "37 pola HSK 5"], ["#/read", "读", "Baca & dengar", "Teks + soal pemahaman"], ["#/write", "写", "Menulis", "Susun kalimat & paragraf"], ["#/stories", "书", "Cerita", "Mitos, legenda, 四大名著"], ["#/translate", "译", "Terjemah santai", "Cara bilang sehari-hari"], ["#/tones", "声", "Nada", "Dengar, rekam, grafik nada"], ["#/menu", "⚙", "Pengaturan", "Target, data, cadangan"]];
   return h("div", { class: "grid" }, M.map(([href, ic, t, d]) => h("a", { class: "tile", href }, h("span", { class: "ic" }, ic), h("b", null, t), h("span", null, d))));
 }
 
@@ -137,10 +139,11 @@ async function pageReview() {
       h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "pri", onclick: () => { logDay().x = (logDay().x || 0) + 5; save(); pageReview(); } }, "+ 5 kata baru"), h("a", { class: "btn", href: "#/home" }, "Beranda")))));
     return;
   }
-  let done = 0, ok = 0; const total0 = q.length;
-  const bar = h("div", { class: "fill", style: "width:0" }), info = h("span", { class: "sm mut" });
+  let done = 0, ok = 0, combo = 0, bestCombo = 0, xp = 0; const total0 = q.length;
+  const bar = h("div", { class: "fill", style: "width:0" }), info = h("span", { class: "sm mut" }), H = hud();
   const stage = h("div");
-  v.append(h("div", { class: "row sp" }, back("#/home", "Beranda"), info), h("div", { class: "track", style: "margin:8px 0" }, bar), stage);
+  v.append(h("div", { class: "row sp" }, back("#/home", "Beranda"), H, info), h("div", { class: "track", style: "margin:8px 0" }, bar), stage);
+  H.set(0, 0);
   const upd = () => { const tot = done + q.length; bar.style.width = (tot ? done / tot * 100 : 100) + "%"; info.textContent = `${done} selesai · ${q.length} tersisa`; };
   const next = () => {
     upd();
@@ -165,13 +168,29 @@ async function pageReview() {
         h("div", { class: "mut xs", style: "text-align:center;margin-top:6px" }, "Kata ini akan ditanyakan lagi sebentar lagi."));
       return;
     }
+    const mode = pickMode(it);
+    if (mode !== "flip") {
+      stage.innerHTML = "";
+      const qc = quizCard(it.w, mode, (good, ms, qcard) => {
+        const c = S.cards[it.w];
+        const g = !good ? 0 : (ms < 4000 && c && c.iv >= 7 ? 3 : 2);
+        grade(it.w, g); done++;
+        if (good) { ok++; combo++; bestCombo = Math.max(bestCombo, combo); const gx = 10 + 2 * Math.min(combo, 10); xp += gx; addXP(gx); save(); }
+        else { combo = 0; q.splice(Math.min(3, q.length), 0, { w: it.w, again: true }); }
+        H.set(combo, xp);
+        if (good) { setTimeout(next, 650); return; }
+        qc.append(qc._info(), h("button", { class: "pri big", style: "margin-top:8px", onclick: next }, "Lanjut →"));
+      });
+      stage.append(qc);
+      return;
+    }
     const reveal = h("button", { class: "pri big" }, "Lihat jawaban");
     const grades = h("div", { class: "grades hide" },
       [["Lupa", "ulang", 0, "g0"], ["Sulit", "", 1, ""], ["Ingat", "", 2, ""], ["Mudah", "", 3, "g3"]].map(([t, s, g, cls]) => {
         const c = S.cards[it.w] || { iv: 0, ef: 2.5 };
         const iv = g === 0 ? 0 : g === 1 ? (c.iv ? Math.max(1, Math.round(c.iv * 1.2)) : 1) : g === 2 ? (c.iv ? Math.max(c.iv + 1, Math.round(c.iv * c.ef)) : 1) : (c.iv ? Math.round(c.iv * c.ef * 1.3) + 1 : 4);
         return h("button", { class: cls, onclick: () => {
-          grade(it.w, g); done++; if (g >= 1) ok++;
+          grade(it.w, g); done++; if (g >= 1) { ok++; combo++; bestCombo = Math.max(bestCombo, combo); const gx = 8 + Math.min(combo, 10); xp += gx; addXP(gx); save(); } else combo = 0; H.set(combo, xp);
           if (g === 0) q.splice(Math.min(3, q.length), 0, { w: it.w, again: true });
           next();
         } }, t, h("small", null, g === 0 ? "lagi nanti" : iv + " hari"));
@@ -181,14 +200,15 @@ async function pageReview() {
     stage.append(reveal, grades);
   };
   const finish = () => {
-    stage.innerHTML = ""; upd(); markActive();
-    const pl = todayPlan();
+    stage.innerHTML = ""; upd(); markActive(); if (done >= 5 && ok / done >= .8) burst();
+    const pl = todayPlan(), lv = levelOf(totalXP());
     stage.append(h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" },
-      h("h1", null, "Sesi selesai 👏"), h("div", null, `${done} kartu dinilai · ${done ? Math.round(ok / done * 100) : 0}% ingat`),
+      h("h1", null, "Sesi selesai 👏"), h("div", null, `${done} kartu dinilai · ${done ? Math.round(ok / done * 100) : 0}% ingat · combo terbaik ${bestCombo}`),
+      h("div", { class: "row", style: "align-items:center;gap:10px;margin-top:8px" }, h("span", { class: "chip pri" }, "+" + xp + " XP · Level " + lv.lv), h("div", { class: "track grow" }, h("div", { class: "fill", style: `width:${Math.round(lv.cur / lv.need * 100)}%` }))),
       h("div", { class: "mut sm" }, pl.dueAll ? `Masih ada ${pl.dueAll} ulangan.` : "Tidak ada ulangan tersisa hari ini."),
       h("div", { class: "row", style: "margin-top:10px" },
         h("button", { class: "pri", onclick: () => { logDay().x = (logDay().x || 0) + 5; save(); pageReview(); } }, "+ 5 kata baru lagi"),
-        h("a", { class: "btn", href: "#/home" }, "Beranda")))));
+        h("a", { class: "btn", href: "#/game" }, "🎮 Arena"), h("a", { class: "btn", href: "#/home" }, "Beranda")))));
   };
   next();
 }
@@ -624,8 +644,8 @@ function pageMenu() {
 }
 
 /* ---------- router ---------- */
-const ROUTES = { chengyu: pageChengyu, slang: pageSlang, paste: pagePaste, pair: pagePair, home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
-const TAB = { home: "home", review: "vocab", place: "vocab", vocab: "vocab", stories: "stories", story: "stories", tones: "tones" };
+const ROUTES = { game: pageGame, chengyu: pageChengyu, slang: pageSlang, paste: pagePaste, pair: pagePair, home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
+const TAB = { game: "vocab", home: "home", review: "vocab", place: "vocab", vocab: "vocab", stories: "stories", story: "stories", tones: "tones" };
 async function route() {
   const [, page = "home", arg] = (location.hash || "#/home").split("/");
   const fn = ROUTES[page] || pageHome;
@@ -823,4 +843,202 @@ function ttsCard() {
     h("label", null, "Sumber suara"), eng,
     S.set.tts === "gemini" ? h("div", null, h("label", null, "Suara AI"), gv) : h("div", null, h("label", null, "Suara bawaan"), bv),
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "icon", onclick: () => { note.textContent = ""; speak("你好，我们一起学中文吧！", 0.85, null); } }, "🔊 Tes suara")), note);
+}
+
+/* ---------- GAME LAYER: mixed question types, combo, XP, arena ---------- */
+const MODES = { flip: "Kartu balik (nilai sendiri)", mean: "Hanzi → pilih arti", hanzi: "Arti → pilih hanzi", listen: "Dengar → pilih hanzi", tone: "Pilih pinyin + nada yang benar", type: "Ketik pinyin" };
+const TV = { a: "aāáǎà", e: "eēéěè", i: "iīíǐì", o: "oōóǒò", u: "uūúǔù", "ü": "üǖǘǚǜ" };
+function sylMark(s) { for (let i = 0; i < s.length; i++) for (const [b, row] of Object.entries(TV)) { const t = row.indexOf(s[i]); if (t > 0) return { i, b, t }; } return null; }
+function setTone(s, t) {
+  const x = sylMark(s);
+  if (x) return s.slice(0, x.i) + (t ? TV[x.b][t] : x.b) + s.slice(x.i + 1);
+  let i = s.search(/[ae]/i); if (i < 0) i = s.indexOf("ou"); if (i < 0) { const m = [...s.matchAll(/[iouü]/gi)]; i = m.length ? m[m.length - 1].index : -1; }
+  if (i < 0 || !t) return s;
+  const ch = s[i].toLowerCase(); return TV[ch] ? s.slice(0, i) + TV[ch][t] + s.slice(i + 1) : s;
+}
+function toneVariants(p, n = 3) {
+  const toks = p.split(/(\s+)/).map(t => { if (!t.trim()) return [t]; const sy = splitPinyin(t); return sy.join("") === t ? sy : [t]; });
+  const slots = []; toks.forEach((sy, a) => sy.forEach((s, b) => { if (/[a-zü]/i.test(s) && s.trim()) slots.push([a, b]); }));
+  if (!slots.length) return [];
+  const out = new Set();
+  for (let k = 0; k < 60 && out.size < n; k++) {
+    const t2 = toks.map(x => x.slice()); const ch = pickN(slots, Math.min(slots.length, 1 + (Math.random() < .35 ? 1 : 0)));
+    for (const [a, b] of ch) { const cur = (sylMark(t2[a][b]) || { t: 0 }).t; const opts = [1, 2, 3, 4].filter(x => x !== cur); t2[a][b] = setTone(t2[a][b], opts[Math.floor(Math.random() * opts.length)]); }
+    const v = t2.map(x => x.join("")).join(""); if (v !== p) out.add(v);
+  }
+  return [...out];
+}
+const normPy = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/v/g, "u").replace(/[^a-z]/g, "");
+function distractors(w, field, n = 3) {
+  const e = entry(w), pool = [];
+  const same = VOC.filter(v => v[0] !== w && v[0].length === w.length && v[2]);
+  if (field === "w") { // prefer look-alike words sharing a character
+    const share = same.filter(v => [...w].some(c => v[0].includes(c)));
+    pool.push(...pickN(share, 2));
+  }
+  for (const v of shuffle(same)) { if (pool.length >= n * 3) break; pool.push(v); }
+  const seen = new Set([field === "w" ? w : e.m]), out = [];
+  for (const v of pool) { const val = field === "w" ? v[0] : v[2]; if (!val || seen.has(val)) continue; seen.add(val); out.push(val); if (out.length >= n) break; }
+  return out;
+}
+let _ac = null;
+function sfx(ok) {
+  if (navigator.vibrate) navigator.vibrate(ok ? 12 : [30, 40, 30]);
+  if (!S.set.sfx) return;
+  try {
+    _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 990] : [220, 160];
+    notes.forEach((f, i) => { const o = _ac.createOscillator(), g = _ac.createGain(); o.type = ok ? "sine" : "square"; o.frequency.value = f; const t = _ac.currentTime + i * .09; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(ok ? .18 : .06, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(g).connect(_ac.destination); o.start(t); o.stop(t + .18); });
+  } catch (e) {}
+}
+function burst(n = 26) {
+  const box = h("div", { class: "burst" });
+  for (let i = 0; i < n; i++) box.append(h("i", { style: `left:${Math.random() * 100}%;animation-delay:${Math.random() * .4}s;background:hsl(${Math.random() * 360} 80% 60%)` }));
+  document.body.append(box); setTimeout(() => box.remove(), 2200);
+}
+function totalXP() { return Object.values(S.log).reduce((a, l) => a + (l.xp || 0), 0); }
+function levelOf(xp) { let lv = 1, need = 200; while (xp >= need) { xp -= need; lv++; need = Math.round(need * 1.15); } return { lv, cur: xp, need }; }
+function addXP(n) { const L = logDay(); L.xp = (L.xp || 0) + n; }
+function pickMode(it, allow) {
+  const e = entry(it.w); let ms = (allow || S.set.modes || ["flip"]).filter(m => MODES[m]);
+  if (!e.m) ms = ms.filter(m => m === "flip" || m === "tone" || m === "type");
+  if (!e.p) ms = ms.filter(m => m !== "tone" && m !== "type");
+  if (it.again) ms = ms.filter(m => m !== "flip"); // check a just-learned word with a quiz
+  if (!ms.length) ms = e.m ? ["mean"] : ["flip"];
+  return ms[Math.floor(Math.random() * ms.length)];
+}
+/* One quiz question. onAnswer(ok, ms) is called once; the caller decides what comes next. */
+function quizCard(w, mode, onAnswer, opts = {}) {
+  const e = entry(w), t0 = Date.now();
+  const card = h("div", { class: "card fc qz" }), wrap = h("div", null, card);
+  const info = () => h("div", { class: "qinfo" }, h("span", { class: "zh hz2" }, w), " ", tonedPinyin(e.p), h("div", { class: "sm" }, e.m || e.en || ""));
+  let answered = false;
+  const finish = (ok, btn) => {
+    if (answered) return; answered = true;
+    sfx(ok); card.classList.add(ok ? "good" : "shake");
+    if (mode !== "listen") speak(w);
+    onAnswer(ok, Date.now() - t0, card);
+  };
+  const choice = (label, vals, right, cls) => {
+    const box = h("div", { class: "opts q4" });
+    shuffle([right, ...vals]).forEach(val => box.append(h("button", { class: "opt " + (cls || ""), onclick: ev => {
+      if (answered) return;
+      const ok = val === right; ev.currentTarget.classList.add(ok ? "ok" : "bad");
+      [...box.children].forEach(b => { if (b.dataset.v === right) b.classList.add("ok"); b.disabled = true; });
+      finish(ok);
+    }, "data-v": val }, cls === "py" ? tonedPinyin(val) : val)));
+    return box;
+  };
+  if (mode === "mean") {
+    card.append(h("div", { class: "qlabel" }, "Apa artinya?"), h("div", { class: "hz" }, w), audioBtn(w));
+    wrap.append(choice("", distractors(w, "m"), e.m));
+  } else if (mode === "hanzi") {
+    card.append(h("div", { class: "qlabel" }, "Hanzi mana yang artinya…"), h("div", { class: "mn big2" }, e.m));
+    wrap.append(choice("", distractors(w, "w"), w, "zh hzopt"));
+  } else if (mode === "listen") {
+    card.append(h("div", { class: "qlabel" }, "Dengarkan, lalu pilih hanzinya"), h("button", { class: "pri playbig", onclick: () => speak(w, 0.8) }, "🔊"));
+    wrap.append(choice("", distractors(w, "w"), w, "zh hzopt"));
+    setTimeout(() => speak(w, 0.8), 250);
+  } else if (mode === "tone") {
+    const vs = toneVariants(e.p);
+    if (vs.length < 2) return quizCard(w, "mean", onAnswer, opts);
+    card.append(h("div", { class: "qlabel" }, "Pinyin & nada yang benar?"), h("div", { class: "hz" }, w), h("div", { class: "sm mut" }, e.m));
+    wrap.append(choice("", vs, e.p, "py"));
+  } else if (mode === "type") {
+    const inp = h("input", { placeholder: "ketik pinyin (tanpa nada, mis. jinliang)", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+    const go = () => { if (answered) return; const ok = normPy(inp.value) === normPy(e.p) && !!inp.value.trim(); inp.disabled = true; inp.classList.add(ok ? "okin" : "badin"); finish(ok); };
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") go(); });
+    card.append(h("div", { class: "qlabel" }, "Tulis pinyin-nya"), h("div", { class: "hz" }, w), h("div", { class: "sm mut" }, e.m));
+    wrap.append(inp, h("button", { class: "pri big", style: "margin-top:8px", onclick: go }, "Cek"));
+    setTimeout(() => inp.focus(), 50);
+  }
+  wrap._info = info;
+  return wrap;
+}
+function hud() { const el = h("span", { class: "hud" }); el.set = (combo, xp) => { el.innerHTML = ""; el.append(h("span", { class: "combo" + (combo >= 3 ? " hot" : "") }, "🔥×" + combo), h("span", null, "⭐ " + xp)); }; return el; }
+
+/* ---------- ARENA ---------- */
+function arenaPool() {
+  const mine = Object.entries(S.cards).filter(([w, c]) => c.reps > 0 && entry(w).m).map(([w]) => w);
+  return mine.length >= 12 ? { words: mine, src: "kata yang sudah kamu pelajari" } : { words: VOC.slice(0, 400).map(v => v[0]), src: "400 kata HSK 5 tersering (hafalanmu belum cukup)" };
+}
+async function pageGame(arg) {
+  await vocab(); await dict();
+  const v = V(); v.innerHTML = "";
+  if (arg === "kilat") return gameKilat(v);
+  if (arg === "cocok") return gameMatch(v);
+  const b = S.best || {}, lv = levelOf(totalXP());
+  v.append(back("#/home", "Beranda"), h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" },
+    h("div", { class: "eyebrow" }, "竞技场 · Arena"), h("h1", null, "Main sambil menghafal"),
+    h("div", { class: "row", style: "align-items:center;gap:10px" }, h("span", { class: "chip pri" }, "Level " + lv.lv), h("div", { class: "track grow" }, h("div", { class: "fill", style: `width:${Math.round(lv.cur / lv.need * 100)}%` })), h("span", { class: "sm mut" }, lv.cur + "/" + lv.need + " XP")),
+    h("div", { class: "sm mut", style: "margin-top:6px" }, "XP didapat dari sesi belajar & game. Kata yang salah di game otomatis masuk ulangan hari ini."))));
+  const tile = (href, ic, t, d, best) => h("a", { class: "tile game", href }, h("span", { class: "ic" }, ic), h("b", null, t), h("span", null, d), best ? h("span", { class: "chip ok", style: "align-self:flex-start;margin-top:4px" }, best) : null);
+  v.append(h("div", { class: "grid" },
+    tile("#/game/kilat", "⚡", "Kilat 60 detik", "Jawab secepatnya. Combo = poin ganda, salah = −3 detik.", b.kilat ? "Rekor " + b.kilat + " poin" : null),
+    tile("#/game/cocok", "🧩", "Cocokkan pasangan", "Pasangkan hanzi dengan artinya secepat mungkin.", b.cocokT ? "Rekor " + b.cocokT + " detik" : null),
+    tile("#/review", "🃏", "Sesi hafalan", "Ulangan harian dengan soal campuran + combo."),
+    tile("#/tones", "🎵", "Latihan nada", "Tebak nada & rekam suaramu.")));
+  v.append(h("div", { class: "card" }, h("h2", null, "Jenis soal di sesi hafalan"), h("div", { class: "sm mut" }, "Pilih yang mau dicampur. Satu kartu = satu jenis soal acak."),
+    h("div", { class: "modes" }, Object.entries(MODES).map(([k, t]) => h("label", null, h("input", { type: "checkbox", checked: (S.set.modes || []).includes(k), onchange: ev => { const s = new Set(S.set.modes || []); ev.target.checked ? s.add(k) : s.delete(k); if (!s.size) { s.add("mean"); toast("Minimal satu jenis soal"); } S.set.modes = [...s]; save(); } }), t))),
+    h("label", { style: "display:flex;gap:8px;align-items:center;color:var(--fg);margin-top:8px" }, h("input", { type: "checkbox", style: "width:auto", checked: S.set.sfx, onchange: ev => { S.set.sfx = ev.target.checked; save(); } }), "Efek suara benar/salah")));
+}
+function gameKilat(v) {
+  const pool = arenaPool(); let score = 0, combo = 0, best = 0, n = 0, ok = 0, left = 60, run = true; const missed = new Set();
+  const timeBar = h("div", { class: "fill", style: "width:100%" }), tl = h("b"), H = hud(), stage = h("div");
+  v.append(h("div", { class: "row sp" }, back("#/game", "Arena"), H), h("div", { class: "row", style: "align-items:center;gap:8px;margin:8px 0" }, h("div", { class: "track grow" }, timeBar), tl), h("div", { class: "mut xs" }, "Sumber: " + pool.src), stage);
+  const tick = setInterval(() => { if (!run) return; left = Math.max(0, left - 0.1); timeBar.style.width = left / 60 * 100 + "%"; tl.textContent = Math.ceil(left) + "s"; timeBar.classList.toggle("low", left < 10); if (left <= 0 || !document.body.contains(stage)) end(); }, 100);
+  const nextQ = () => {
+    const w = pool.words[Math.floor(Math.random() * pool.words.length)];
+    const mode = pickMode({ w }, ["mean", "hanzi", "tone", "listen"].filter(m => m !== "listen" || Math.random() < .5));
+    stage.innerHTML = ""; n++;
+    stage.append(quizCard(w, mode, (good) => {
+      if (good) { ok++; combo++; best = Math.max(best, combo); score += combo >= 5 ? 3 : combo >= 3 ? 2 : 1; }
+      else { combo = 0; left = Math.max(0, left - 3); missed.add(w); }
+      H.set(combo, score); setTimeout(() => run && nextQ(), good ? 380 : 1100);
+    }));
+  };
+  const end = () => {
+    if (!run) return; run = false; clearInterval(tick);
+    if (!document.body.contains(stage)) return;
+    const T = TODAY(); for (const w of missed) if (S.cards[w]) S.cards[w].due = Math.min(S.cards[w].due, T);
+    S.best = S.best || {}; const rec = score > (S.best.kilat || 0); if (rec) S.best.kilat = score;
+    addXP(score * 2); markActive(); if (rec || score >= 15) burst();
+    stage.innerHTML = "";
+    stage.append(h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" },
+      h("h1", null, rec ? "🏆 Rekor baru: " + score + " poin!" : "Waktu habis! " + score + " poin"),
+      h("div", null, `${ok}/${n} benar · combo terbaik ${best} · +${score * 2} XP`),
+      missed.size ? h("div", { class: "sm", style: "margin-top:8px" }, "Perlu diulang: ", [...missed].map(w => h("a", { href: "javascript:void 0", class: "zh", style: "margin-right:8px", onclick: () => wordPopup(w) }, w))) : null,
+      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "pri", onclick: () => pageGame("kilat") }, "Main lagi"), h("a", { class: "btn", href: "#/game" }, "Arena")))));
+  };
+  H.set(0, 0); nextQ();
+}
+function gameMatch(v) {
+  const pool = arenaPool(); const ROUNDS = 3; let round = 0, miss = 0; const t0 = Date.now(); const missed = new Set();
+  const clock = h("b"), stage = h("div");
+  v.append(h("div", { class: "row sp" }, back("#/game", "Arena"), clock), h("div", { class: "mut xs", style: "margin:6px 0" }, "Ketuk hanzi lalu artinya. 3 ronde × 6 pasangan. Sumber: " + pool.src), stage);
+  const tick = setInterval(() => { if (!document.body.contains(stage)) return clearInterval(tick); clock.textContent = "⏱ " + ((Date.now() - t0) / 1000).toFixed(1) + "s"; }, 100);
+  const play = () => {
+    round++; stage.innerHTML = "";
+    const ws = []; for (const w of shuffle(pool.words)) { const m = entry(w).m; if (m && !ws.some(x => entry(x).m === m)) ws.push(w); if (ws.length === 6) break; }
+    let sel = null, left = ws.length;
+    const mk = (w, side) => h("button", { class: "mt " + side, "data-w": w, onclick: ev => {
+      const b = ev.currentTarget; if (b.classList.contains("gone")) return;
+      if (!sel || sel.classList.contains(side)) { if (sel) sel.classList.remove("on"); sel = b; b.classList.add("on"); if (side === "l") speak(w); return; }
+      if (sel.dataset.w === w) { [sel, b].forEach(x => { x.classList.remove("on"); x.classList.add("gone"); }); sfx(true); sel = null; if (--left === 0) setTimeout(round < ROUNDS ? play : end, 350); }
+      else { miss++; missed.add(w); missed.add(sel.dataset.w); sfx(false); [sel, b].forEach(x => { x.classList.add("shake"); setTimeout(() => x.classList.remove("shake", "on"), 400); }); sel = null; }
+    } }, side === "l" ? w : entry(w).m);
+    stage.append(h("div", { class: "sm mut" }, `Ronde ${round}/${ROUNDS}`), h("div", { class: "match" }, h("div", null, shuffle(ws).map(w => mk(w, "l"))), h("div", null, shuffle(ws).map(w => mk(w, "r")))));
+  };
+  const end = () => {
+    clearInterval(tick);
+    const sec = Math.round((Date.now() - t0) / 100) / 10 + miss * 2;
+    const T = TODAY(); for (const w of missed) if (S.cards[w]) S.cards[w].due = Math.min(S.cards[w].due, T);
+    S.best = S.best || {}; const rec = !S.best.cocokT || sec < S.best.cocokT; if (rec) S.best.cocokT = sec;
+    const xp = Math.max(10, Math.round(90 - sec)); addXP(xp); markActive(); if (rec) burst();
+    stage.innerHTML = "";
+    stage.append(h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" },
+      h("h1", null, (rec ? "🏆 Rekor baru: " : "Selesai: ") + sec + " detik"), h("div", null, `${miss} salah (+2 detik/salah) · +${xp} XP`),
+      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "pri", onclick: () => pageGame("cocok") }, "Main lagi"), h("a", { class: "btn", href: "#/game" }, "Arena")))));
+  };
+  play();
 }

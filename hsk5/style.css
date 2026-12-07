@@ -133,3 +133,36 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:6px 8px
 .ai-bubble{margin-top:8px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--pri) 6%,var(--cd));border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
 .ai-line{font-size:1rem!important;line-height:1.75!important;letter-spacing:0}
 .me-bubble{margin:8px 0 0 auto;max-width:85%;width:fit-content;padding:8px 12px;border-radius:12px;background:var(--pri);color:#fff;font-size:.92rem}
+/* game layer */
+.hud{display:flex;gap:10px;align-items:center;font-weight:700;font-size:.9rem}
+.hud .combo{padding:2px 9px;border-radius:99px;background:var(--sub);transition:transform .2s}
+.hud .combo.hot{background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;transform:scale(1.08)}
+.qz .qlabel{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.qz .big2{font-size:1.25rem;font-weight:600}
+.q4{grid-template-columns:1fr 1fr}
+.q4 .opt{justify-content:center;text-align:center;min-height:54px}
+.opt.hzopt{font:600 1.5rem var(--zh)}
+.opt.py{font-size:1.1rem}
+.playbig{font-size:2rem;width:84px;height:84px;border-radius:50%;align-self:center;justify-content:center}
+.fc.good{animation:pop .35s;border-color:var(--ok)}
+.shake{animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.okin{border-color:var(--ok)!important}.badin{border-color:var(--bad)!important}
+.qinfo{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--sub);text-align:center}
+.qinfo .hz2{font:600 1.5rem var(--zh)}
+.fill.low{background:var(--bad)!important}
+.tile.game .ic{font-size:1.6rem}
+.modes{display:grid;gap:6px;margin-top:8px}
+.modes label{display:flex;gap:8px;align-items:center;color:var(--fg)}
+.modes input{width:auto}
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:8px}
+.match>div{display:grid;gap:8px;align-content:start}
+.mt{min-height:52px;justify-content:center;text-align:center;transition:opacity .25s,transform .25s}
+.mt.l{font:600 1.35rem var(--zh)}
+.mt.r{font-size:.85rem;line-height:1.3}
+.mt.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.mt.gone{opacity:0;transform:scale(.9);pointer-events:none}
+.burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.burst i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}

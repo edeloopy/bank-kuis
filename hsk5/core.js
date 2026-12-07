@@ -2,6 +2,8 @@
 /* ===== Core: state, data, dictionary, TTS, word popup, AI bridge ===== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// append() must skip null/false like h() does (otherwise "null" shows up as text)
+{ const ap = Element.prototype.append; Element.prototype.append = function (...k) { return ap.apply(this, k.flat(9).filter(x => x != null && x !== false)); }; }
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   if (attrs) for (const [k, v] of Object.entries(attrs)) {
@@ -27,7 +29,7 @@ const TODAY = () => dayNum();
 
 /* ---- state ---- */
 const KEY = "hsk5App";
-const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [], del: {}, delP: {}, setAt: 0, etym: {}, paste: "", ttsVoice: "", gVoice: "Kore" };
+const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false, modes: ["flip", "mean", "hanzi", "listen", "tone"], sfx: true }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [], del: {}, delP: {}, setAt: 0, etym: {}, paste: "", ttsVoice: "", gVoice: "Kore", best: {} };
 let S = (() => { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v) return Object.assign(structuredClone(DEF), x, { set: Object.assign({}, DEF.set, x.set) }); } catch (e) {} return structuredClone(DEF); })();
 let _setSig = JSON.stringify(S.set);
 function save() {
@@ -500,5 +502,6 @@ function mergeInto(L, R) {
   L.phrases = L.phrases.filter(p => !L.delP[p.at]).sort((a, b) => b.at - a.at);
   const ws = new Set(L.writing.map(x => x.at)); for (const x of R.writing || []) if (!ws.has(x.at)) L.writing.push(x);
   L.writing = L.writing.sort((a, b) => b.at - a.at).slice(0, 20);
+  L.best = L.best || {}; for (const [k, r] of Object.entries(R.best || {})) { const l = L.best[k]; L.best[k] = l == null ? r : k.endsWith("T") ? Math.min(l, r) : Math.max(l, r); }
   if ((R.setAt || 0) > (L.setAt || 0)) { L.set = Object.assign({}, L.set, R.set); L.setAt = R.setAt; _setSig = JSON.stringify(L.set); }
 }
