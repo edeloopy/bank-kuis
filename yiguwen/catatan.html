@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f46e5">
+<title>📒 Catatan · 医古文 · Yiguwen</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#4f46e5;--accbg:#eef2ff;--mark:#fef08a;--ok:#16a34a;--warnbg:#fff7ed;--warn:#c2410c}
+html.dark{--bg:#0b1020;--card:#141a2e;--ink:#e5e7eb;--mut:#94a3b8;--line:#263052;--acc:#a5b4fc;--accbg:#1e2547;--mark:#854d0e;--ok:#4ade80;--warnbg:#2a1a0e;--warn:#fdba74}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px 2px}
+.back{color:var(--acc);text-decoration:none;font-size:.88rem;font-weight:600}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.band{height:6px;background:linear-gradient(90deg,#f59e0b,#4f46e5)}
+.hin{padding:18px 20px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:1.45rem;margin:4px 0 6px}
+.meta{color:var(--mut);font-size:.88rem}
+.tonight{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accbg);font-size:.92rem}
+.tonight b{color:var(--acc)}
+.tonight a{color:var(--acc);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#4f46e5)}
+.search{width:100%;margin:14px 0 4px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+details.ch[open]{border-color:var(--acc)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.no{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--acc);background:var(--accbg)}
+.tt{font-weight:650;line-height:1.35}.ti{color:var(--mut);font-size:.82rem}
+.st{margin-left:auto;font-size:.75rem;color:var(--mut);text-align:right;white-space:nowrap}
+.st.ok{color:var(--ok);font-weight:700}
+.body{padding:0 16px 16px}
+.gist{margin:0 0 10px;padding:10px 12px;border-left:4px solid #f59e0b;background:var(--accbg);border-radius:0 10px 10px 0;font-weight:600}
+.sec h3{font-size:.98rem;margin:16px 0 6px;color:var(--acc)}
+ul{margin:0;padding-left:20px} li{margin:3px 0} li.d1{margin-left:18px;list-style:circle;font-size:.95em} li.d2{margin-left:36px;list-style:square;font-size:.92em}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+code{font-family:inherit;background:var(--accbg);padding:0 4px;border-radius:4px}
+.tw{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+.warn{margin:8px 0;padding:9px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:.92rem}
+.qas{display:grid;gap:8px}
+.qa{text-align:left;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.qa .q::before{content:"❓ "}
+.qa .a{display:block;margin-top:6px;color:var(--mut);filter:blur(6px);user-select:none;transition:filter .2s}
+.qa.show{border-style:solid;border-color:var(--acc)} .qa.show .a{filter:none;color:var(--ink);user-select:auto}
+.done{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html.dark .done{color:#0b1020}
+.done.ok{background:var(--ok)}
+.hint{color:var(--mut);font-size:.8rem;text-align:center;margin-top:18px}
+</style>
+<script>if(localStorage.getItem("notesDark")==="1"||(localStorage.getItem("notesDark")===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")</script>
+</head><body><div class="wrap">
+<div class="top"><a class="back" href="./">← 题库 · Kuis 医古文 · Yiguwen</a><button class="tbtn" id="dark" type="button">🌙 Mode malam</button></div>
+<div class="hero"><div class="band"></div><div class="hin"><div class="eyebrow">笔记 · Catatan review malam</div>
+<h1>医古文 · Yiguwen</h1><div class="meta">2 bab · ringkasan singkat untuk dibaca tiap malam</div>
+<div class="tonight" id="tonight"></div></div></div>
+<input class="search" id="q" type="search" placeholder="Cari istilah… (中文 / Indonesia)">
+<details class="ch" id="bab6" data-name="第六章 · 三篇寓言"><summary><span class="no">6</span><span><div class="tt">第六章 · 三篇寓言</div><div class="ti">Bab 6: tiga fabel + 文房四宝</div></span><span class="st"></span></summary><div class="body"><p class="gist">Tiga teks pendek berisi pelajaran hidup (meniru, berlebihan, salah tafsir), bacaan medis 医事难乎其难, budaya 文房四宝, tata bahasa 连词 &amp; 省略句.</p><section class="sec"><h3>📖 课文一 刻鹄不成尚类鹜，画虎不成反类狗</h3><ul><li class="d0">Sumber: <b>《后汉书·马援列传》</b>, penulis <mark>范晔 (南朝宋)</mark>. 后汉书 = sejarah 纪传体 Dinasti Han Timur.</li><li class="d0">Isi: 马援 menulis surat dari 交阯 untuk keponakannya (严, 敦) yang suka 讥议 dan bergaul dengan 轻侠客.</li><li class="d1">Jangan bicarakan kesalahan orang: "闻人过失，如闻父母之名，耳可得闻，口不可得言".</li><li class="d1">龙伯高 (敦厚周慎, 谦约节俭) → <mark>boleh ditiru</mark>: gagal pun tetap jadi orang hati-hati = <b>刻鹄不成尚类鹜</b> (ukir angsa gagal, masih mirip bebek).</li><li class="d1">杜季良 (豪侠好义) → <mark>jangan ditiru</mark>: gagal jadi 轻薄子 = <b>画虎不成反类狗</b>.</li><li class="d0">Makna: kalimat 1 = belajar walau gagal tetap ada hasil; kalimat 2 = meniru tak sampai → malah tak keruan.</li></ul></section><section class="sec"><h3>📖 课文二 画蛇添足</h3><ul><li class="d0">Sumber: <b>《史记·楚世家》</b>. Makna: <mark>melakukan hal berlebihan justru merugikan</mark>.</li><li class="d0">Alur: 楚 昭阳 (柱国) kalahkan 魏 di 襄陵 (dapat 8 邑) → mau serang 齐 → 陈轸 temui 昭阳.</li><li class="d1">Jabatan 昭阳 sudah 令尹 (tertinggi, = perdana menteri) → menang pun tak naik; kalah → 身死爵夺.</li><li class="d1">Cerita: 舍人 berlomba gambar ular; yang selesai duluan menambahkan kaki → arak direbut: "蛇固无足".</li><li class="d1">Saran: 引兵而去以德齐 = <mark>持满之术</mark> (jaga prestasi yang sudah penuh). 昭阳: "善".</li></ul></section><section class="sec"><h3>📖 课文三 郢书燕说</h3><ul><li class="d0">Sumber: <b>《韩非子·外储说左上》</b>. Makna: <mark>salah menafsirkan maksud asli, kesalahan menyebar</mark> (曲解原意, 以讹传讹).</li><li class="d0">Alur: orang 郢 (楚) menulis surat malam, bilang "举烛" ke pemegang lilin → ikut tertulis. 燕相 menafsirkan: 举烛 = 尚明 = 举贤而任之 → negara jadi tertib, tapi <mark>非书意也</mark>.</li><li class="d0">Sindiran: 今世举学者多似此类.</li></ul></section><section class="sec"><h3>🩺 阅读 医事难乎其难</h3><ul><li class="d0">Sumber: <b>《存存斋医话稿》</b>, <mark>清·赵晴初</mark> (74 则医话).</li><li class="d0">Kasus (乾隆壬申 1752): tuan 蔡 tiba-tiba jatuh, napas lemah, 六脉皆沉.</li><li class="d1"><mark>薛生白</mark> (名医, penulis 《湿热条辨》) cepat memutuskan <b>虚厥</b> → 独参汤, lalu pergi.</li><li class="d1">Dokter 苻: <b>中暑</b>, 参不可用. 冯 mencoba <mark>六一散</mark> → pasien sadar; obat 解暑 → sembuh.</li><li class="d0">Pelajaran: dokter besar pun salah karena 匆匆一诊, 未遑细审, dan terkecoh tangis selir muda → 误以中暑为虚脱. Diagnosis harus teliti.</li></ul></section><section class="sec"><h3>🖌️ 文化常识 文房四宝 (笔墨纸砚)</h3><ul><li class="d0">Istilah "文房四宝" pertama dirangkum di <mark>《文房四谱》 (宋·苏易简)</mark>. Bukti 4 alat dikubur bersama: makam 晋 di 南昌 (1974).</li></ul><div class="tw"><table><thead><tr><th>Alat</th><th>Fakta kunci</th></tr></thead><tbody><tr><td>笔</td><td>tertua: 1954 长沙 左家公山 (战国 楚墓); 秦 云梦睡虎地 → "簪笔" (diselipkan di rambut); <mark>宣笔 (唐, 宣州)</mark> → sejak 元 diganti <mark>湖笔 (湖州 善琏)</mark></td></tr><tr><td>墨</td><td>tinta buatan tertua: 秦 睡虎地 (松烟 + lem hewan, bentuk bola); 汉 titik balik (松烟); <mark>徽墨</mark> dinamai 1121 (歙州 → 徽州); 本草纲目: 墨 辛温, 止血, 产后血晕</td></tr><tr><td>纸</td><td>sebelumnya 甲骨 → 简策 → 缣帛 ("缣贵而简重"); 麻纸 tertua; <mark>蔡伦 (东汉)</mark> tambah kulit kayu &amp; jaring; <mark>染潢 pakai 黄柏</mark> (小檗碱 anti-serangga) → koreksi pakai 雌黄 → idiom <b>信口雌黄</b>; 宣纸 pertama disebut di 《历代名画记》 (唐·张彦远), &gt;50 tahap, ±300 hari</td></tr><tr><td>砚</td><td>tertua: 仰韶 (北首岭 &amp; 姜寨, 陕西); 《释名》 "砚，研也"; 汉 batu; 魏晋 砚 keramik (辟雍砚); 唐 kembali batu, terbaik <mark>端砚 (广东 肇庆, dulu 端州)</mark></td></tr></tbody></table></div></section><section class="sec"><h3>🔤 词义 penting</h3><div class="tw"><table><thead><tr><th>Kata</th><th>Arti di teks</th></tr></thead><tbody><tr><td>汝曹</td><td>你们</td></tr><tr><td>长短</td><td><mark>偏义复词</mark>: hanya "短处, kesalahan"</td></tr><tr><td>是非 (动)</td><td>menilai/mengkritik</td></tr><tr><td>鹄 / 鹜</td><td>angsa liar / bebek</td></tr><tr><td>狗</td><td>anak beruang/harimau</td></tr><tr><td>犹</td><td>尚且</td></tr><tr><td>将 jiàng</td><td>统率 (动) / 将帅 (名)</td></tr><tr><td>军</td><td>军营 / 军队</td></tr><tr><td>原</td><td>= 愿 (古字)</td></tr><tr><td>贵</td><td>使显贵 (动, 使动) / 地位显要</td></tr><tr><td>遗 wèi</td><td>memberi hadiah, mengirim</td></tr><tr><td>卮</td><td>wadah arak</td></tr><tr><td>夺</td><td>强取 (merebut) / <mark>失去</mark> (身死爵夺)</td></tr><tr><td>引</td><td>memimpin (pasukan mundur)</td></tr><tr><td>德</td><td>memberi budi</td></tr><tr><td>说</td><td>shuō menjelaskan; <mark>yuè = 悦</mark> (王大说)</td></tr><tr><td>白</td><td>melapor ke atasan</td></tr><tr><td>盍</td><td>何不</td></tr><tr><td>且</td><td>应当 (不必书方且以独参汤灌之)</td></tr><tr><td>遽</td><td>tergesa</td></tr><tr><td>遑</td><td>waktu luang (未遑细审)</td></tr><tr><td>几 jī</td><td>hampir</td></tr><tr><td>霍然</td><td>(penyakit) hilang</td></tr></tbody></table></div></section><section class="sec"><h3>🧩 语法 连词</h3><div class="tw"><table><thead><tr><th>Kata</th><th>Hubungan utama</th></tr></thead><tbody><tr><td>而</td><td>并列, 递进, 承接, <mark>转折 (tetapi)</mark>, 假设, 修饰 ("地"), 因果, 目的</td></tr><tr><td>则</td><td><mark>承接 (就)</mark>, 条件/假设 (那么), 并列, 转折/让步, 选择 (非…则…)</td></tr><tr><td>以</td><td>并列/递进 (而), 承接, <mark>目的 (来)</mark>, 因果 (因为), 修饰</td></tr><tr><td>其</td><td>选择 (是…还是…), 假设 (如果)</td></tr><tr><td>且</td><td>递进 (而且), <mark>让步 (尚且)</mark>, 并列 (又)</td></tr><tr><td>因</td><td>于是/就; 因果</td></tr><tr><td>若</td><td>假设 (如果); 揣测 (好像)</td></tr><tr><td>与</td><td>和, 跟</td></tr></tbody></table></div></section><section class="sec"><h3>✂️ 省略句</h3><ul><li class="d0">Hilang <b>介词</b>: 于 (沛公军[于]霸上), 以 (买之[以]五百金), 自 (卫鞅亡[自]魏入秦).</li><li class="d0">Hilang <b>定语</b>: 魏人在[河]东.</li><li class="d0">Hilang <b>中心词</b>: 天下[之人]苦秦久矣; 赏必加于有功[者].</li></ul></section><section class="sec"><h3>❓ Tes kilat</h3><div class="qas"><button class="qa" type="button"><span class="q">刻鹄不成尚类鹜 artinya?</span><span class="a">Meniru yang baik, gagal pun masih dapat hasil</span></button><button class="qa" type="button"><span class="q">Sumber &amp; penulis 课文一?</span><span class="a">《后汉书·马援列传》, 范晔 (南朝宋)</span></button><button class="qa" type="button"><span class="q">"好论议人长短" — 长短 artinya?</span><span class="a">偏指短处 (kesalahan orang) — 偏义复词</span></button><button class="qa" type="button"><span class="q">"请遂画地为蛇" — 遂?</span><span class="a">于是; 就</span></button><button class="qa" type="button"><span class="q">"身死爵夺" — 夺?</span><span class="a">丧失, kehilangan</span></button><button class="qa" type="button"><span class="q">Inti nasihat 陈轸?</span><span class="a">持满之术 — sudah di puncak, jangan menambah risiko (引兵而去)</span></button><button class="qa" type="button"><span class="q">郢书燕说 artinya?</span><span class="a">曲解原意, 以讹传讹</span></button><button class="qa" type="button"><span class="q">"王大说" — 说 dibaca &amp; artinya?</span><span class="a">yuè, = 悦 (senang)</span></button><button class="qa" type="button"><span class="q">Diagnosis 薛生白 vs yang benar?</span><span class="a">虚厥 (独参汤) vs 中暑 (六一散)</span></button><button class="qa" type="button"><span class="q">Kenapa kertas kuno kuning &amp; asal 信口雌黄?</span><span class="a">染潢 dengan 黄柏; salah tulis ditutup 雌黄</span></button><button class="qa" type="button"><span class="q">Batu tinta terbaik?</span><span class="a">端砚 (肇庆)</span></button><button class="qa" type="button"><span class="q">宣笔 diganti oleh?</span><span class="a">湖笔 (sejak 元)</span></button></div></section><button class="done" type="button"></button></div></details><details class="ch" id="babPR" data-name="作业 · 正确答案"><summary><span class="no">PR</span><span><div class="tt">作业 · 正确答案</div><div class="ti">Kunci PR (kosakata penting)</div></span><span class="st"></span></summary><div class="body"><p class="gist">Rangkuman dari jawaban PR yang sudah dibetulkan: cerita 不辨锡饧 + arti kata yang sering keluar.</p><section class="sec"><h3>💊 不辨锡饧</h3><ul><li class="d0">Sumber kutipan: 《南沙文集》. Logam (金银玉石铜铁) bisa masuk 汤药, <mark>kecuali 锡</mark>.</li><li class="d0">明 名医 <mark>戴原礼</mark> melihat dokter laris menyuruh "临煎时加锡一块" → ditanya → "此古方尔".</li><li class="d0">Padahal di resep kuno tertulis <mark>饧</mark> (gula dari beras ketan), bukan 锡.</li><li class="d0">Sindiran: 庸医 mengaku hafal resep kuno tapi tak bisa membedakan 锡 dan 饧.</li></ul></section><section class="sec"><h3>🔤 Arti kata (dari PR)</h3><div class="tw"><table><thead><tr><th>Kalimat</th><th>Kata → arti</th></tr></thead><tbody><tr><td>伏其几</td><td>几 jī = meja kecil untuk bersandar</td></tr><tr><td>袭其裳</td><td>裳 cháng = pakaian</td></tr><tr><td>见草而说</td><td>说 yuè = 悦</td></tr><tr><td>东服于陈</td><td>服 = 通"保" (bertahan)</td></tr><tr><td>自云姓孔而字仲尼</td><td>而 = 并且</td></tr><tr><td>随荆以兵</td><td>以 = 拿, 用</td></tr><tr><td>然则是一举而霸王之名可成也</td><td>是 = 表肯定判断之词</td></tr><tr><td>故言富者皆称陶朱公</td><td>故 = 所以</td></tr><tr><td>见其迎求溢户</td><td>其 = dia/mereka (orang ketiga)</td></tr><tr><td>古方乃饧字</td><td>乃 = 是 (memang)</td></tr><tr><td>且置履者 / 置之其坐</td><td>置 = membeli / menaruh</td></tr><tr><td>先自度其足</td><td>度 duó = mengukur</td></tr><tr><td>吾恶紫之臭</td><td>臭 xiù = bau</td></tr><tr><td>经年不瘳</td><td>瘳 chōu = sembuh</td></tr><tr><td>以为孙叔敖复生</td><td>以为 = 认为</td></tr><tr><td>必如孙叔敖</td><td>必 = 如果</td></tr><tr><td>已得履，乃曰</td><td>乃 = baru (才)</td></tr><tr><td>左右适有衣紫而进者</td><td>适 = 如果</td></tr><tr><td>病自可已</td><td>已 = sembuh</td></tr></tbody></table></div></section><section class="sec"><h3>❓ Tes kilat</h3><div class="qas"><button class="qa" type="button"><span class="q">Kenapa dokter di 不辨锡饧 salah?</span><span class="a">Membaca 饧 (gula ketan) sebagai 锡 (timah)</span></button><button class="qa" type="button"><span class="q">"经年不瘳" — 瘳?</span><span class="a">chōu, sembuh</span></button><button class="qa" type="button"><span class="q">"吾恶紫之臭" — 臭 dibaca?</span><span class="a">xiù, bau</span></button><button class="qa" type="button"><span class="q">"已得履，乃曰" — 乃?</span><span class="a">才 (baru)</span></button><button class="qa" type="button"><span class="q">"病自可已" — 已?</span><span class="a">病愈 (sembuh)</span></button><button class="qa" type="button"><span class="q">"先自度其足" — 度?</span><span class="a">duó, mengukur</span></button></div></section><button class="done" type="button"></button></div></details>
+<div class="hint">Ketuk ❓ untuk melihat jawaban · progres review tersimpan di perangkat ini</div>
+</div>
+<script>
+const KEY="bankKuisNotes", SUBJ="yiguwen", TOTAL=2;
+const today=()=>new Date().toLocaleDateString("sv");
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}};
+const save=s=>localStorage.setItem(KEY,JSON.stringify(s));
+function days(d){return Math.round((new Date(today())-new Date(d))/864e5)}
+function paint(){
+  const s=load(), mine=s[SUBJ]||{};
+  const chs=[...document.querySelectorAll("details.ch")];
+  chs.forEach(c=>{
+    const d=mine[c.id], st=c.querySelector(".st"), b=c.querySelector(".done");
+    if(!d){st.textContent="belum";st.className="st";}
+    else if(d===today()){st.textContent="✓ malam ini";st.className="st ok";}
+    else{const n=days(d);st.textContent=n+" hari lalu";st.className="st";}
+    b.textContent=d===today()?"✓ Sudah direview malam ini":"Tandai sudah direview malam ini";
+    b.classList.toggle("ok",d===today());
+  });
+  const doneToday=chs.filter(c=>mine[c.id]===today()).length;
+  const order=chs.slice().sort((a,b)=>(mine[a.id]||"0000").localeCompare(mine[b.id]||"0000"));
+  const pick=order.filter(c=>mine[c.id]!==today()).slice(0,2);
+  const reviewed=chs.filter(c=>mine[c.id]).length;
+  const t=document.getElementById("tonight");
+  t.innerHTML=(pick.length?"🌙 <b>Saran malam ini:</b> "+pick.map(c=>'<a href="#'+c.id+'" data-go="'+c.id+'">'+c.dataset.name+'</a>').join(" · "):"🎉 <b>Semua bab sudah direview malam ini.</b>")+
+   "<br>Malam ini: "+doneToday+" bab · Pernah direview: "+reviewed+"/"+TOTAL+' bab<div class="bar"><i style="width:'+Math.round(reviewed/TOTAL*100)+'%"></i></div>';
+  t.querySelectorAll("a[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const c=document.getElementById(a.dataset.go);c.open=true;c.scrollIntoView({behavior:"smooth"})});
+}
+document.querySelectorAll(".done").forEach(b=>b.onclick=()=>{
+  const c=b.closest("details"), s=load(), m=s[SUBJ]=s[SUBJ]||{}, p=c.id+"_prev";
+  if(m[c.id]===today()){if(m[p])m[c.id]=m[p];else delete m[c.id];delete m[p];}
+  else{if(m[c.id])m[p]=m[c.id];m[c.id]=today();}
+  save(s);paint();
+});
+document.querySelectorAll(".qa").forEach(b=>b.onclick=()=>b.classList.toggle("show"));
+document.getElementById("dark").onclick=()=>{const on=document.documentElement.classList.toggle("dark");localStorage.setItem("notesDark",on?"1":"0")};
+document.getElementById("q").oninput=e=>{
+  const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll("details.ch").forEach(c=>{
+    const hit=!v||c.textContent.toLowerCase().includes(v);
+    c.style.display=hit?"":"none"; if(v&&hit)c.open=true;
+  });
+};
+if(location.hash){const c=document.querySelector(location.hash);if(c&&c.tagName==="DETAILS")c.open=true}
+paint();
+</script></body></html>
