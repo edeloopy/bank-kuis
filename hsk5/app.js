@@ -114,7 +114,7 @@ async function pageHome() {
   v.append(h("h2", { style: "margin:18px 2px 8px" }, "Modul"), modules());
 }
 function modules() {
-  const M = [["#/vocab", "词", "Kosakata", "Kartu hafalan & cari kata"], ["#/grammar", "法", "Tata bahasa", "37 pola HSK 5"], ["#/read", "读", "Baca & dengar", "Teks + soal pemahaman"], ["#/write", "写", "Menulis", "Susun kalimat & paragraf"], ["#/stories", "书", "Cerita", "Mitos, legenda, 四大名著"], ["#/translate", "译", "Terjemah santai", "Cara bilang sehari-hari"], ["#/tones", "声", "Nada", "Dengar, rekam, grafik nada"], ["#/menu", "⚙", "Pengaturan", "Target, data, cadangan"]];
+  const M = [["#/vocab", "词", "Kosakata", "Kartu hafalan & cari kata"], ["#/chengyu", "成", "Chengyu", "Peribahasa empat karakter"], ["#/slang", "潮", "Kata gaul", "Bahasa anak muda Tiongkok"], ["#/paste", "贴", "Tempel teks", "Baca teks sendiri, ketuk kata"], ["#/grammar", "法", "Tata bahasa", "37 pola HSK 5"], ["#/read", "读", "Baca & dengar", "Teks + soal pemahaman"], ["#/write", "写", "Menulis", "Susun kalimat & paragraf"], ["#/stories", "书", "Cerita", "Mitos, legenda, 四大名著"], ["#/translate", "译", "Terjemah santai", "Cara bilang sehari-hari"], ["#/tones", "声", "Nada", "Dengar, rekam, grafik nada"], ["#/menu", "⚙", "Pengaturan", "Target, data, cadangan"]];
   return h("div", { class: "grid" }, M.map(([href, ic, t, d]) => h("a", { class: "tile", href }, h("span", { class: "ic" }, ic), h("b", null, t), h("span", null, d))));
 }
 
@@ -153,7 +153,7 @@ async function pageReview() {
     const hz = h("div", { class: "hz" }, it.w);
     const tag = it.learn ? h("div", null, h("span", { class: "chip warn" }, "Kata baru")) : (it.again ? h("div", null, h("span", { class: "chip" }, "Ulang lagi")) : null);
     const backSide = h("div", { class: it.learn ? "" : "hide" },
-      h("div", { class: "py" }, tonedPinyin(e.p)), h("div", { class: "mn" }, e.m), (S.set.showEn || !e.m) && e.en ? h("div", { class: "en" }, e.en) : null,
+      h("div", { class: "py" }, tonedPinyin(e.p)), h("div", { class: "mn" }, e.m), !e.m && e.en ? h("div", { class: "en" }, e.en) : null,
       h("div", { class: "row", style: "justify-content:center;margin-top:8px" }, audioBtn(it.w), h("button", { class: "icon", onclick: () => wordPopup(it.w) }, "✍ Goresan & contoh")));
     card.append(tag, hz, backSide);
     stage.append(card);
@@ -232,19 +232,19 @@ async function pageVocab() {
     h("div", { class: "row" }, h("a", { class: "btn pri", href: "#/review" }, "▶ Mulai sesi"), h("a", { class: "btn", href: "#/place" }, "Tes penempatan")),
     h("label", null, "Target harian (pace otomatis menyesuaikan jika ulangan menumpuk)"), sel)));
   // search
-  const inp = h("input", { placeholder: "Cari: 汉字, pinyin (tanpa nada), atau arti…" });
+  const inp = h("input", { placeholder: "Ketik hanzi, pinyin (mis. gao), atau arti Indonesia…" });
   const res = h("div", { class: "list" });
   inp.addEventListener("input", () => {
     const qv = inp.value.trim(); res.innerHTML = ""; if (!qv) return;
-    const pq = plain(qv), out = [];
+    const pq = plain(qv), ql = qv.toLowerCase(), out = [];
     for (const [w, d] of DICT) {
-      if (w.includes(qv) || plain(d.p || "").startsWith(pq) || (d.lv === 5 || d.gl ? (d.m || "").toLowerCase().includes(qv.toLowerCase()) : false)) out.push([w, d]);
-      if (out.length > 300) break;
+      if (w.includes(qv) || (pq && plain(d.p || "").startsWith(pq)) || (ql.length >= 3 && (d.m || "").toLowerCase().includes(ql))) out.push([w, d]);
     }
-    out.sort((a, b) => (a[1].lv === 5 ? 0 : 1) - (b[1].lv === 5 ? 0 : 1) || a[0].length - b[0].length);
-    for (const [w, d] of out.slice(0, 30)) res.append(h("a", { href: "javascript:void 0", onclick: () => wordPopup(w) }, h("span", { class: "badge zh" }, w.slice(0, 2)), h("span", { class: "grow" }, h("b", { class: "zh" }, w), " ", h("span", { class: "mut sm" }, d.p), h("div", { class: "sm" }, d.m)), S.cards[w] ? h("span", { class: "chip ok" }, "hafalan") : d.lv === 5 ? h("span", { class: "chip pri" }, "HSK5") : null));
+    const rank = ([w, d]) => (w === qv ? 0 : d.lv === 5 ? 1 : 2);
+    out.sort((a, b) => rank(a) - rank(b) || a[0].length - b[0].length);
+    for (const [w, d] of out.slice(0, 30)) res.append(h("a", { href: "javascript:void 0", onclick: () => wordPopup(w) }, h("span", { class: "badge zh" }, w.slice(0, 2)), h("span", { class: "grow" }, h("b", { class: "zh" }, w), " ", h("span", { class: "mut sm" }, d.p), h("div", { class: "sm" }, d.m)), S.cards[w] ? h("span", { class: "chip ok" }, "hafalan") : d.lv === 5 ? h("span", { class: "chip pri" }, "HSK5") : d.kind === "cy" ? h("span", { class: "chip pri" }, "成语") : null));
   });
-  v.append(h("div", { class: "card" }, h("h2", null, "Cari kata"), inp, res));
+  v.append(h("div", { class: "card" }, h("h2", null, "Cari kata (semua kamus Mandarin)"), inp, res));
   // my words
   const mine = Object.entries(S.words).sort((a, b) => b[1].at - a[1].at);
   const ml = h("div", { class: "list" });
@@ -610,9 +610,9 @@ function pageMenu() {
   v.append(h("div", { class: "card" }, h("h2", null, "Pengaturan"),
     h("label", null, "Kata baru per hari"), h("select", { onchange: e => { S.set.newPerDay = +e.target.value; save(); } }, [5, 10, 15, 20, 30].map(n => h("option", { value: n, selected: n === S.set.newPerDay }, n))),
     h("label", null, "Kecepatan suara"), h("select", { onchange: e => { S.set.rate = +e.target.value; save(); } }, [[0.7, "Pelan"], [0.85, "Normal"], [1, "Cepat"]].map(([x, t]) => h("option", { value: x, selected: x === S.set.rate }, t))),
-    tgl("autoAudio", "Putar suara otomatis di kartu & pop-up"), tgl("showEn", "Tampilkan juga arti bahasa Inggris di kartu"),
+    tgl("autoAudio", "Putar suara otomatis di kartu & pop-up"), 
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "icon", onclick: () => speak("你好，我们一起学中文吧！") }, "🔊 Tes suara"), h("span", { class: "mut sm" }, ZHV ? "Suara: " + ZHV.name : "Belum ada suara Mandarin terdeteksi"))));
-  v.append(aiSettingsCard(), syncSettingsCard(), pairCard());
+  v.append(ttsCard(), aiSettingsCard(), syncSettingsCard(), pairCard());
   const ta = h("textarea", { rows: 4, placeholder: "Tempel data cadangan di sini untuk memulihkan…" }), note = h("div", { class: "mut sm" });
   v.append(h("div", { class: "card" }, h("h2", null, "Cadangan & pindah perangkat"),
     h("div", { class: "mut sm" }, "Progres tersimpan di browser ini saja. Untuk pindah HP ↔ laptop: salin data di perangkat lama, lalu tempel di perangkat baru."),
@@ -624,7 +624,7 @@ function pageMenu() {
 }
 
 /* ---------- router ---------- */
-const ROUTES = { pair: pagePair, home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
+const ROUTES = { chengyu: pageChengyu, slang: pageSlang, paste: pagePaste, pair: pagePair, home: pageHome, review: pageReview, place: pagePlace, vocab: pageVocab, grammar: pageGrammar, read: pageRead, write: pageWrite, stories: pageStories, story: pageStory, translate: pageTranslate, tones: pageTones, menu: pageMenu };
 const TAB = { home: "home", review: "vocab", place: "vocab", vocab: "vocab", stories: "stories", story: "stories", tones: "tones" };
 async function route() {
   const [, page = "home", arg] = (location.hash || "#/home").split("/");
@@ -728,4 +728,99 @@ async function pagePair(arg) {
       h("div", null, (x.a && x.a.key ? "AI aktif. " : "") + (x.s && x.s.token ? (syncErr ? "Sinkron gagal: " + syncErr : "Progres sudah disamakan.") : "")),
       h("a", { class: "btn pri", style: "margin-top:10px", href: "#/home" }, "Ke beranda"))));
   } catch (e) { history.replaceState(null, "", location.pathname + "#/home"); v.append(h("div", { class: "card note warn" }, "Tautan penyambung tidak valid. Tampilkan QR baru di perangkat asal.")); }
+}
+
+/* ---------- 成语 Chengyu ---------- */
+async function pageChengyu(arg) {
+  await dict(); const C = await load("chengyu");
+  const v = V(); v.innerHTML = "";
+  if (arg) { const c = CY.get(arg); if (c) return chengyuDetail(c); }
+  v.append(back("#/home", "Beranda"), h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" }, h("div", { class: "eyebrow" }, "成语 · Peribahasa"),
+    h("h1", null, "Chengyu"), h("div", { class: "mut sm" }, `${C.length} peribahasa empat karakter. Ketuk untuk arti, asal cerita, dan contoh. Ketik untuk mencari.`))));
+  const inp = h("input", { placeholder: "Cari: hanzi, pinyin, atau arti…" }), list = h("div", { class: "list" });
+  const draw = () => {
+    const q = inp.value.trim(), pq = plain(q); list.innerHTML = "";
+    for (const c of C.filter(c => !q || c.w.includes(q) || (pq && plain(c.p).includes(pq)) || c.m.toLowerCase().includes(q.toLowerCase()))) {
+      list.append(h("a", { href: "#/chengyu/" + encodeURIComponent(c.w) }, h("span", { class: "grow" }, h("b", { class: "zh", style: "font-size:1.12rem" }, c.w), " ", h("span", { class: "mut sm" }, c.p), h("div", { class: "sm" }, c.m)), S.cards[c.w] ? h("span", { class: "chip ok" }, "hafalan") : null));
+    }
+  };
+  inp.addEventListener("input", draw); draw();
+  v.append(h("div", { class: "card" }, inp), list);
+}
+function chengyuDetail(c) {
+  const v = V(); v.innerHTML = "";
+  const added = inLearning(c.w);
+  const addB = h("button", { class: "pri", disabled: added || null, onclick: () => { addWord(c.w, "成语"); addB.textContent = "✓ Sudah ada di daftar hafalan"; addB.disabled = true; } }, added ? "✓ Sudah ada di daftar hafalan" : "+ Tambahkan ke hafalanku");
+  v.append(back("#/chengyu", "Chengyu"), h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" },
+    h("div", { class: "eyebrow" }, "成语"), h("h1", { class: "zh", style: "font-size:2rem" }, c.w), h("div", { class: "py" }, tonedPinyin(c.p)), h("div", { style: "font-size:1.05rem;margin-top:6px" }, c.m))),
+    h("div", { class: "card" }, h("h2", null, "Arti harfiah"), h("div", null, c.lit || "—"),
+      c.o ? h("div", { style: "margin-top:12px" }, h("h3", null, "Asal cerita"), h("div", { class: "tr" }, c.o)) : null),
+    h("div", { class: "card" }, h("h2", null, "Contoh"), exampleEl(c.ez, c.ei)),
+    h("div", { class: "row" }, audioBtn(c.w, "🔊 Dengar", 0.7), addB, h("button", { onclick: () => wordPopup(c.w) }, "Detail: goresan & asal-usul")));
+}
+
+/* ---------- 网络用语 Kata gaul ---------- */
+async function pageSlang() {
+  await dict(); const SLG = await load("slang");
+  const v = V(); v.innerHTML = "";
+  v.append(back("#/home", "Beranda"), h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" }, h("div", { class: "eyebrow" }, "网络用语 · Kata gaul"),
+    h("h1", null, "Bahasa gaul Tiongkok"), h("div", { class: "mut sm" }, "Kata yang sering dipakai anak muda di chat dan media sosial. Ketuk untuk contoh dan catatan pemakaian. Beberapa lebih cocok untuk chat santai."))));
+  const inp = h("input", { placeholder: "Cari: kata, pinyin, atau arti…" }), list = h("div", { class: "list" });
+  let tag = "";
+  const tags = h("div", { class: "row", style: "margin:6px 0" }, ["", "网络 · internet", "口语 · lisan"].map(t => h("button", { class: "chip" + (t === tag ? " pri" : ""), onclick: e => { tag = t; $$(".chip", tags).forEach(b => b.classList.remove("pri")); e.currentTarget.classList.add("pri"); draw(); } }, t || "semua")));
+  const draw = () => {
+    const q = inp.value.trim(), pq = plain(q); list.innerHTML = "";
+    for (const x of SLG.filter(x => (!tag || x.tag === tag) && (!q || x.w.includes(q) || (pq && plain(x.p).includes(pq)) || x.m.toLowerCase().includes(q.toLowerCase())))) {
+      list.append(h("a", { href: "javascript:void 0", onclick: () => slangDetail(x) }, h("span", { class: "grow" }, h("b", { class: "zh", style: "font-size:1.1rem" }, x.w), " ", h("span", { class: "mut sm" }, x.p), h("div", { class: "sm" }, x.m)), h("span", { class: "chip" }, x.tag.split(" · ")[0])));
+    }
+  };
+  inp.addEventListener("input", draw);
+  v.append(h("div", { class: "card" }, inp, tags), list); draw();
+}
+function slangDetail(x) {
+  const addB = h("button", { class: "pri", onclick: () => { addWord(x.w, "gaul"); addB.disabled = true; addB.textContent = "✓ Ditambahkan"; } }, "+ Tambahkan ke hafalanku");
+  openSheet(h("div", { class: "pw" }, h("div", { class: "row" }, h("span", { class: "hz zh" }, x.w), audioBtn(x.w), audioBtn(x.w, "🐢", 0.55)),
+    h("div", { class: "py" }, tonedPinyin(x.p)), h("div", { class: "chip pri", style: "margin:6px 0" }, x.tag),
+    h("div", { style: "font-size:1.05rem" }, x.m), h("hr"),
+    h("h3", null, "Contoh"), exampleEl(x.ez, x.ei),
+    h("div", { class: "tr" }, "💡 ", x.note), h("div", { style: "margin-top:12px" }, addB)));
+}
+
+/* ---------- Tempel teks ---------- */
+async function pagePaste() {
+  await dict();
+  const v = V(); v.innerHTML = "";
+  const ta = h("textarea", { rows: 6, placeholder: "Tempel kalimat atau paragraf Mandarin di sini…" }); ta.value = S.paste || "";
+  const out = h("div");
+  const show = () => {
+    const t = ta.value.trim(); S.paste = t; save(); out.innerHTML = "";
+    if (!t) { toast("Tempel teks dulu"); return; }
+    const rd = reader(t);
+    const pb = h("button", { class: "pri", onclick: () => readAloud(rd, S.set.rate, pb) }, "▶ Putar");
+    out.append(h("div", { class: "card" }, h("div", { class: "row sp" }, h("div", { class: "legend" }, h("span", null, h("i"), "ketuk / sorot kata"), h("span", null, h("i", { class: "mine" }), "sudah ditambahkan")), pb), h("div", { style: "margin-top:10px" }, rd)));
+  };
+  const sample = "我最近在学习一些成语，发现它们很有意思。比如“守株待兔”告诉我们不能一直等待机会，而“画蛇添足”提醒我们做事不要多此一举。";
+  v.append(back("#/home", "Beranda"), h("div", { class: "card hero" }, h("div", { class: "band" }), h("div", { class: "in" }, h("div", { class: "eyebrow" }, "贴 · Tempel teks"),
+    h("h1", null, "Baca teksmu sendiri"), h("div", { class: "mut sm" }, "Tempel artikel, chat, atau catatan Mandarin. Sorot atau ketuk kata yang tidak kamu mengerti: arti, pinyin, contoh, goresan, dan suara muncul di pop-up."))),
+    h("div", { class: "card" }, ta, h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "pri", onclick: show }, "Tampilkan"), h("button", { onclick: () => { ta.value = sample; show(); } }, "Coba contoh"), h("button", { onclick: () => { ta.value = ""; S.paste = ""; save(); out.innerHTML = ""; } }, "Kosongkan"))),
+    out);
+  if (S.paste) show();
+}
+
+/* ---------- Suara Mandarin ---------- */
+const GEMINI_VOICES = ["Kore", "Puck", "Aoede", "Leda", "Zephyr", "Charon", "Fenrir", "Callirrhoe", "Autonoe", "Despina", "Erinome", "Laomedeia", "Sulafat", "Vindemiatrix", "Achernar", "Gacrux"];
+function ttsCard() {
+  const vs = zhVoices();
+  const eng = h("select", { onchange: e => { S.set.tts = e.target.value; save(); pageMenu(); } },
+    h("option", { value: "browser", selected: S.set.tts !== "gemini" }, "Suara bawaan perangkat (offline)"),
+    h("option", { value: "gemini", selected: S.set.tts === "gemini" }, "Suara AI — Gemini (pakai kunci AI)"));
+  const bv = h("select", { onchange: e => { S.set.ttsVoice = e.target.value; save(); pickVoice(); } },
+    vs.length ? vs.map(x => h("option", { value: x.name, selected: ZHV && x.name === ZHV.name }, x.name.replace(/ - .*$/, ""))) : h("option", null, "tidak ada suara Mandarin"));
+  const gv = h("select", { onchange: e => { S.set.gVoice = e.target.value; save(); } }, GEMINI_VOICES.map(n => h("option", { value: n, selected: (S.set.gVoice || "Kore") === n }, n)));
+  const note = h("div", { class: "mut sm", style: "margin-top:6px" });
+  return h("div", { class: "card" }, h("h2", null, "🔊 Suara Mandarin"),
+    h("div", { class: "mut sm" }, "Emma (Microsoft) hanya tersedia untuk bahasa Inggris, jadi tidak bisa dipakai untuk Mandarin. Pilihan yang tersedia: suara bawaan perangkat (di PC ini: Yaoyao, Huihui, Kangkang), atau suara AI Gemini yang memakai kunci AI kamu."),
+    h("label", null, "Sumber suara"), eng,
+    S.set.tts === "gemini" ? h("div", null, h("label", null, "Suara AI"), gv) : h("div", null, h("label", null, "Suara bawaan"), bv),
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "icon", onclick: () => { note.textContent = ""; speak("你好，我们一起学中文吧！", 0.85, null); } }, "🔊 Tes suara")), note);
 }

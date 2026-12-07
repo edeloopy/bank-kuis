@@ -27,7 +27,7 @@ const TODAY = () => dayNum();
 
 /* ---- state ---- */
 const KEY = "hsk5App";
-const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [], del: {}, delP: {}, setAt: 0 };
+const DEF = { v: 1, set: { newPerDay: 10, autoAudio: true, rate: 0.85, showEn: false }, cards: {}, words: {}, log: {}, place: { pos: 0, done: false }, gram: {}, read: {}, story: {}, tone: {}, phrases: [], writing: [], del: {}, delP: {}, setAt: 0, etym: {}, paste: "", ttsVoice: "", gVoice: "Kore" };
 let S = (() => { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v) return Object.assign(structuredClone(DEF), x, { set: Object.assign({}, DEF.set, x.set) }); } catch (e) {} return structuredClone(DEF); })();
 let _setSig = JSON.stringify(S.set);
 function save() {
@@ -63,7 +63,7 @@ async function vocab() {
 }
 
 /* dictionary for lookup: Map word -> {p, m, lv, en?} */
-let DICT = null, DMAX = 1, GLOSS = new Map();
+let DICT = null, DMAX = 1, GLOSS = new Map(), CY = new Map(), SL = new Map();
 async function dict() {
   if (DICT) return DICT;
   await vocab();
@@ -73,6 +73,8 @@ async function dict() {
   for (const v of VMAP.values()) DICT.set(v.w, { p: v.p, m: v.m, en: v.en, lv: 5 });
   for (const [w, x] of GLOSS) DICT.set(w, Object.assign({}, DICT.get(w), x, { gl: 1 }));
   for (const [w, x] of Object.entries(S.words)) if (!DICT.has(w)) DICT.set(w, { p: x.p, m: x.m, lv: 0 });
+  try { for (const c of await load("chengyu")) { CY.set(c.w, c); DICT.set(c.w, { p: c.p, m: c.m + (c.lit ? " — " + c.lit : ""), exz: c.ez, exi: c.ei, gl: 1, kind: "cy", lv: 0 }); } } catch (e) {}
+  try { for (const c of await load("slang")) { SL.set(c.w, c); if ([...c.w].length >= 2 && !DICT.has(c.w)) DICT.set(c.w, { p: c.p, m: c.m, exz: c.ez, exi: c.ei, gl: 1, kind: "sl", lv: 0 }); } } catch (e) {}
   for (const w of DICT.keys()) if (w.length > DMAX) DMAX = Math.min(w.length, 8);
   return DICT;
 }
@@ -159,24 +161,74 @@ async function examplesFor(w, ctx) {
 }
 
 /* ---- TTS ---- */
-let ZHV = null;
+let ZHV = null, curAudio = null;
+const TTS_PREF = ["Yaoyao", "Huihui", "Xiaoxiao", "Kangkang"];
+function zhVoices() { return ("speechSynthesis" in window) ? speechSynthesis.getVoices().filter(v => /^zh/i.test(v.lang)) : []; }
 function pickVoice() {
-  const vs = speechSynthesis.getVoices();
-  ZHV = vs.find(v => /zh[-_]CN/i.test(v.lang) && /Xiaoxiao|Yunxi|Google|Ting|Tian|Huihui/i.test(v.name)) || vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+  const vs = zhVoices(), want = S.set.ttsVoice;
+  ZHV = (want && vs.find(v => v.name === want)) || TTS_PREF.map(n => vs.find(v => v.name.includes(n))).find(Boolean) || vs[0] || null;
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text, rate, onend) {
-  if (!("speechSynthesis" in window)) { toast("Browser ini tidak punya suara (TTS)"); return; }
-  speechSynthesis.cancel();
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+}
+// Gemini TTS returns raw 16-bit PCM; wrap it in a WAV header so the <audio> element can play it
+function pcmToWav(b64, rate) {
+  const bin = atob(b64), pcm = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
+  const buf = new ArrayBuffer(44 + pcm.length), v = new DataView(buf);
+  const put = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  put(0, "RIFF"); v.setUint32(4, 36 + pcm.length, true); put(8, "WAVE"); put(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  put(36, "data"); v.setUint32(40, pcm.length, true); new Uint8Array(buf, 44).set(pcm);
+  return new Blob([buf], { type: "audio/wav" });
+}
+const GCACHE = new Map();
+function geminiSpeech(text) {
+  const key = aiCfg().key, voice = S.set.gVoice || "Kore", ck = voice + "|" + text;
+  if (GCACHE.has(ck)) return GCACHE.get(ck);
+  const p = (async () => {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent", { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || "HTTP " + r.status);
+    const part = (((j.candidates || [])[0] || {}).content || {}).parts && j.candidates[0].content.parts.find(x => x.inlineData);
+    if (!part) throw new Error("AI tidak mengirim audio");
+    const m = /rate=(\d+)/.exec(part.inlineData.mimeType || "");
+    return URL.createObjectURL(pcmToWav(part.inlineData.data, m ? +m[1] : 24000));
+  })();
+  GCACHE.set(ck, p); p.catch(() => GCACHE.delete(ck));
+  if (GCACHE.size > 300) GCACHE.delete(GCACHE.keys().next().value);
+  return p;
+}
+function browserSpeak(text, rate, onend) {
+  if (!("speechSynthesis" in window)) { toast("Browser ini tidak punya suara (TTS)"); if (onend) onend(); return; }
+  window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; if (ZHV) u.voice = ZHV;
   u.rate = rate || S.set.rate; if (onend) { u.onend = onend; u.onerror = onend; }
-  speechSynthesis.speak(u);
-  if (!ZHV && !speak._warned) { speak._warned = 1; setTimeout(() => { if (!ZHV) toast("Suara Mandarin tidak ditemukan di perangkat ini; pasang suara 中文 di pengaturan TTS."); }, 800); }
+  window.speechSynthesis.speak(u);
+  if (!ZHV && !browserSpeak._warned) { browserSpeak._warned = 1; setTimeout(() => { if (!ZHV) toast("Suara Mandarin tidak ditemukan di perangkat ini. Pilih suara lain di Menu → Suara."); }, 800); }
+}
+function speak(text, rate, onend) {
+  if (S.set.tts === "gemini" && aiCfg().key) {
+    stopSpeech();
+    geminiSpeech(text).then(url => {
+      const a = new Audio(url); curAudio = a;
+      a.playbackRate = Math.min(1.3, Math.max(0.6, (rate || S.set.rate) / 0.85));
+      a.onended = () => { curAudio = null; if (onend) onend(); };
+      a.onerror = () => { curAudio = null; if (onend) onend(); };
+      a.play().catch(() => { if (onend) onend(); });
+    }).catch(e => { toast("Suara AI gagal (" + (e.message || e) + "). Pakai suara browser."); browserSpeak(text, rate, onend); });
+    return;
+  }
+  browserSpeak(text, rate, onend);
 }
 function audioBtn(text, label, rate) { return h("button", { class: "icon", title: "Dengarkan", onclick: e => { e.stopPropagation(); speak(text, rate); } }, label || "🔊"); }
 // read a whole text sentence by sentence, highlighting the current one
 function readAloud(box, rate, btn) {
-  if (readAloud.on) { readAloud.on = false; speechSynthesis.cancel(); $$(".s.now").forEach(x => x.classList.remove("now")); if (btn) btn.textContent = "▶ Putar"; return; }
+  if (readAloud.on) { readAloud.on = false; stopSpeech(); $$(".s.now").forEach(x => x.classList.remove("now")); if (btn) btn.textContent = "▶ Putar"; return; }
   const ss = $$(".s", box); let i = 0; readAloud.on = true; if (btn) btn.textContent = "⏸ Berhenti";
   const next = () => {
     $$(".s.now", box).forEach(x => x.classList.remove("now"));
@@ -214,7 +266,7 @@ function inLearning(w) { return !!(S.cards[w] || S.words[w]); }
 
 /* ---- bottom sheet ---- */
 function openSheet(...kids) { const b = $("#sheet-body"); b.innerHTML = ""; b.append(...kids); $("#sheet").hidden = false; }
-function closeSheet() { $("#sheet").hidden = true; $("#sheet-body").innerHTML = ""; speechSynthesis && speechSynthesis.cancel(); }
+function closeSheet() { $("#sheet").hidden = true; $("#sheet-body").innerHTML = ""; stopSpeech(); }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
@@ -248,18 +300,21 @@ async function wordPopup(w, ctx) {
   const tags = h("div", { class: "row", style: "margin:6px 0" });
   if (d && d.lv === 5) tags.append(h("span", { class: "chip pri" }, "HSK 5"));
   else if (d && d.lv >= 1 && d.lv <= 6) tags.append(h("span", { class: "chip" }, "HSK " + d.lv));
+  if (d && d.kind === "cy") tags.append(h("span", { class: "chip pri" }, "成语 · peribahasa"));
+  else if (SL.has(w) || (d && d.kind === "sl")) tags.append(h("span", { class: "chip pri" }, "bahasa gaul"));
   if (d && d.nm) tags.append(h("span", { class: "chip" }, "nama / istilah cerita"));
-  else if (d && d.gl) tags.append(h("span", { class: "chip warn" }, "kosakata cerita"));
+  else if (d && d.gl && !d.kind) tags.append(h("span", { class: "chip warn" }, "kosakata cerita"));
   if (S.cards[w]) tags.append(h("span", { class: "chip ok" }, "sedang dihafal"));
   body.append(tags);
   if (d) {
     body.append(h("div", { style: "font-size:1.05rem" }, d.m || "—"));
-    if (d.en && d.lv === 5) body.append(h("div", { class: "mut sm" }, d.en));
-    if (d.lv > 0 && d.lv !== 5 && !d.gl && /[a-z]/i.test(d.m)) body.append(h("div", { class: "mut xs" }, "Arti dalam bahasa Inggris (kamus terbuka)."));
+    if (d.lv !== 5 && !d.gl && !d.nm) body.append(h("div", { class: "mut xs" }, "Arti dari kamus terbuka, diterjemahkan otomatis. Cek bila ragu."));
   } else if (w.length > 1) {
     const parts = segment(w).filter(s => s.w).map(s => s.t + " = " + ((DICT.get(s.t) || {}).m || "?"));
     body.append(h("div", { class: "sm" }, "Gabungan: ", parts.join(" · ")));
   }
+  const sl = SL.get(w);
+  if (sl) body.append(h("div", { class: "ex" }, h("b", null, "Bahasa gaul: "), sl.m, h("div", { class: "sm" }, sl.note || ""), h("div", { class: "zh", style: "margin-top:4px" }, sl.ez), h("div", { class: "mut sm" }, sl.ei)));
   // example
   const exBox = h("div"); body.append(h("hr"), h("h3", null, "Contoh"), exBox);
   if (d && d.exz && d.exz.replace(/\s/g, "") !== (ctx || "").replace(/\s/g, "")) exBox.append(exampleEl(d.exz, d.exi));
@@ -268,6 +323,10 @@ async function wordPopup(w, ctx) {
   if (!exBox.children.length) exBox.append(h("div", { class: "mut sm" }, "Belum ada contoh lain di aplikasi."));
   const note = h("div", { class: "mut sm" });
   exBox.append(h("button", { class: "ghost sm", onclick: () => deliver(`[HSK5 · Contoh kata] Beri 2 contoh kalimat sederhana (level HSK 4–5) dengan kata 「${w}」 (${py}). Untuk tiap kalimat: 中文, pinyin, arti Indonesia. ${ctx ? "Konteks saat aku menemukannya: " + ctx : ""}`, note) }, "✨ Minta contoh lain ke AI"), note);
+  // origin & similar words (AI, cached per word)
+  const etBox = h("div"), etNote = h("div", { class: "mut sm" });
+  const etBtn = h("button", { class: "icon", onclick: () => loadEtym(w, etBox, etNote, etBtn, ctx) }, S.etym && S.etym[w] ? "📜 Lihat asal-usul" : "📜 Asal-usul & kata mirip");
+  body.append(h("hr"), h("div", { class: "row sp" }, h("h3", { style: "margin:0" }, "Asal-usul & kata mirip"), etBtn), etBox, etNote);
   // strokes
   const sb = strokeBox(w);
   body.append(h("hr"), h("div", { class: "row sp" }, h("h3", { style: "margin:0" }, "Urutan goresan"),
@@ -280,6 +339,20 @@ async function wordPopup(w, ctx) {
   openSheet(body);
   if (S.set.autoAudio) speak(w);
   setTimeout(() => sb._play && sb._play(), 400);
+}
+async function loadEtym(w, box, note, btn, ctx) {
+  S.etym = S.etym || {};
+  if (S.etym[w]) { box.innerHTML = ""; box.append(aiAnswerEl(S.etym[w])); btn.textContent = "📜 Lihat asal-usul"; return; }
+  if (!aiCfg().key) { note.textContent = "Untuk asal-usul dan kata mirip, pasang AI dulu di Menu → AI langsung di aplikasi."; return; }
+  note.textContent = "✨ AI sedang mencari…"; btn.disabled = true;
+  const prompt = `Jelaskan kata Mandarin 「${w}」 untuk pelajar Indonesia level HSK 5, dalam bahasa Indonesia. Format:
+**Asal-usul:** bagaimana bentuk hanzi/maknanya terbentuk (komponen, makna awal, perubahan makna). Jika tidak yakin, katakan tidak yakin.
+**Ingat dengan:** satu trik mengingat yang singkat.
+**Kata yang mirip:** 2–4 kata, tiap kata tulis hanzi, pinyin, arti, dan bedanya dengan 「${w}」 dalam satu kalimat.
+Jangan panjang.`;
+  try { const ans = await aiCall([{ role: "user", text: prompt }]); S.etym[w] = ans; save(); box.innerHTML = ""; box.append(aiAnswerEl(ans)); note.textContent = ""; btn.textContent = "📜 Lihat asal-usul"; }
+  catch (e) { note.textContent = "AI gagal: " + (e.message || e); }
+  btn.disabled = false;
 }
 function exampleEl(z, i) {
   const r = reader(z); r.style.fontSize = "1.08rem"; r.style.lineHeight = "1.8";
