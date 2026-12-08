@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>第二章 细胞的基本功能 测验</title>
+<style>
+:root{
+--fg:var(--foreground,#0f172a);--mut:var(--muted-foreground,#64748b);--ln:var(--border,#e2e8f0);
+--cd:var(--card,#ffffff);--sub:var(--muted,#f1f5f9);--pri:var(--chart-1,#4f46e5);--pri2:#06b6d4;
+--ok:var(--success,#16a34a);--bad:var(--destructive,#dc2626);--warn:#d97706;--r:var(--radius,14px);
+--bg:var(--background,#f4f6fb);
+--sh:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 56px}
+.hero{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.band{height:6px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.hin{padding:20px 22px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 12px;font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--sub);color:var(--mut);border:1px solid var(--ln)}
+.instr{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;background:color-mix(in srgb,var(--pri) 7%,transparent);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
+.bar{position:sticky;top:8px;z-index:10;display:flex;gap:14px;align-items:center;padding:10px 10px 10px 16px;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.prog{flex:1;min-width:0}
+.ptxt{font-size:.8rem;color:var(--mut)}
+.ptxt b{color:var(--fg)}
+.track{height:6px;border-radius:99px;background:var(--sub);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);padding:8px 14px;transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{filter:brightness(1.1)}
+button.lg{padding:12px 34px;font-size:1rem;border-radius:12px}
+.srow-submit{display:flex;justify-content:center;margin:26px 0 8px}
+.warn{display:none;margin:6px 0;padding:10px 14px;border-radius:10px;font-size:.88rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.warn:not(:empty){display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 2px 4px}
+.sec h2{font-size:1.05rem;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--pri),var(--pri2))}
+.sm{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.hint{color:var(--mut);font-size:.83rem;margin:2px 2px 6px}
+.q{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.q.ok{box-shadow:inset 4px 0 0 var(--ok),var(--sh)}
+.q.bad{box-shadow:inset 4px 0 0 var(--bad),var(--sh)}
+.q.part,.q.rev{box-shadow:inset 4px 0 0 var(--warn),var(--sh)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.qt{flex:1;white-space:pre-wrap;padding-top:3px;font-weight:500}
+.pts{flex:none;font-size:.72rem;color:var(--mut);background:var(--sub);border-radius:99px;padding:2px 9px;margin-top:5px}
+.qb,.res{margin-left:42px}
+.qb{margin-top:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;margin:8px 0;border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;border:1.5px solid var(--ln);color:var(--mut);background:var(--cd);transition:all .15s}
+.opt.multi .ltr{border-radius:7px}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.opt input:checked~.ltr{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible~.ltr{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--ln)}
+.opt.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 9%,transparent)!important}
+.opt.right .ltr{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.chosen-wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.opt.chosen-wrong .ltr{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsrow .opt{margin:0}
+input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+textarea{resize:vertical;min-height:76px}
+textarea:disabled,input[type=text]:disabled,select:disabled{background:var(--sub);color:var(--fg);opacity:1}
+select{width:auto;min-width:78px;padding:6px 10px;cursor:pointer}
+select option{color:#111;background:#fff}
+.rlist{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sub);margin-bottom:8px}
+.rlist div{display:flex;gap:10px;align-items:center}
+.rlist .ltr{width:24px;height:24px;font-size:.75rem}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.mrow:last-child{border-bottom:none}
+.lft{flex:1}
+.mk{font-weight:700;font-size:.82rem;min-width:60px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.res{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:.92rem}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.b-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-part,.b-rev{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.rpts{font-size:.8rem;color:var(--mut)}
+.kv{margin:3px 0;white-space:pre-wrap}
+.kv b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:4px}
+.exp{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sub);white-space:pre-wrap;border-left:3px solid var(--pri)}
+.exp b{display:block;font-size:.76rem;letter-spacing:.03em;color:var(--pri);margin-bottom:2px}
+.src{color:var(--mut);font-size:.8rem;font-style:italic;margin-top:6px}
+.chks{margin-top:10px;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}
+.chks .kv{color:var(--mut);font-size:.84rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.chk input{margin-top:6px;accent-color:var(--pri);width:16px;height:16px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.kws b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:2px}
+.kw{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.kw.hit{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.kw.miss{color:var(--mut);background:transparent;border-style:dashed;border-color:var(--ln)}
+.qa{margin-top:10px;font-size:.8rem;padding:5px 12px;color:var(--pri)}
+#score{display:none;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#score .band{height:6px}
+.sin{padding:20px 22px}
+.sc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--pri);width:124px;height:124px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sub) 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-content:center;text-align:center}
+.num{font-size:2.1rem;font-weight:800;line-height:1}
+.of{font-size:.72rem;color:var(--mut);margin-top:2px}
+.sinfo{flex:1;min-width:200px}
+.sinfo .eyebrow{margin-bottom:2px}
+.grade{font-size:1.25rem;font-weight:750;margin:0 0 2px}
+.praw{color:var(--mut);font-size:.86rem}
+.secs{margin-top:18px;display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.85rem}
+.srow .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sbar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px;white-space:pre-wrap}
+.note textarea{margin-top:6px}
+#ai{display:none;margin:24px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 11%,transparent),transparent)}
+.aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
+.aib{padding:14px 18px}
+.aib select{width:100%;margin-bottom:10px}
+@media (max-width:560px){
+.wrap{padding:12px 10px 48px}
+.hin,.sin{padding:16px}
+h1{font-size:1.25rem}
+.q{padding:14px}
+.qb,.res{margin-left:0}
+.bar{top:4px}
+.ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"title":"第二章 细胞的基本功能 测验","subject":"生理学 · Fisiologi","level":"大二 · 中西医结合","instructions":"请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"},{"type":"jodoh","title":"三、配对题 · Menjodohkan"},{"type":"istilah","title":"四、名词解释 · Definisi istilah"},{"type":"singkat","title":"五、简答题 · Jawaban singkat"},{"type":"uraian","title":"六、问答题 · Uraian"},{"type":"bs","title":"七、判断题 · Benar/Salah"}],"questions":[{"n":1,"type":"pg","question":"下列物质中，主要以单纯扩散方式通过细胞膜的是：","pts":1,"sec":0,"options":["葡萄糖","Na⁺","O₂ 和 CO₂","氨基酸"]},{"n":2,"type":"pg","question":"葡萄糖进入红细胞的方式是：","pts":1,"sec":0,"options":["载体介导的易化扩散","单纯扩散","原发性主动转运","入胞"]},{"n":3,"type":"pg","question":"载体介导的易化扩散的特点不包括：","pts":1,"sec":0,"options":["特异性","饱和现象","竞争性抑制","逆浓度梯度、消耗能量"]},{"n":4,"type":"pg","question":"钠-钾泵每分解 1 分子 ATP，可以：","pts":1,"sec":0,"options":["移出 2 个 Na⁺，移入 3 个 K⁺","移出 3 个 Na⁺，移入 2 个 K⁺","移出 3 个 K⁺，移入 2 个 Na⁺","移入 3 个 Na⁺，移出 2 个 K⁺"]},{"n":5,"type":"pg","question":"关于钠-钾泵的生理意义，错误的是：","pts":1,"sec":0,"options":["维持细胞内高 K⁺","直接为单纯扩散提供能量","维持细胞内渗透压和细胞容积","为继发性主动转运提供势能储备"]},{"n":6,"type":"pg","question":"小肠上皮细胞吸收葡萄糖的方式是：","pts":1,"sec":0,"options":["单纯扩散","通道介导的易化扩散","原发性主动转运","继发性主动转运"]},{"n":7,"type":"pg","question":"细菌、大分子蛋白质进入细胞的方式是：","pts":1,"sec":0,"options":["入胞","出胞","易化扩散","单纯扩散"]},{"n":8,"type":"pg","question":"静息时细胞膜两侧的电位状态是：","pts":1,"sec":0,"options":["内正外负","内外电位相等","内负外正（极化）","内负外负"]},{"n":9,"type":"pg","question":"静息电位的数值接近于：","pts":1,"sec":0,"options":["Na⁺ 平衡电位","Cl⁻ 平衡电位","Ca²⁺ 平衡电位","K⁺ 平衡电位"]},{"n":10,"type":"pg","question":"细胞外液 K⁺ 浓度升高时，静息电位：","pts":1,"sec":0,"options":["绝对值增大","绝对值减小","不变","先增大后减小"]},{"n":11,"type":"pg","question":"神经纤维动作电位上升支（除极相）主要是由于：","pts":1,"sec":0,"options":["Na⁺ 内流","K⁺ 外流","Cl⁻ 内流","Ca²⁺ 内流"]},{"n":12,"type":"pg","question":"神经纤维动作电位下降支（复极相）主要是由于：","pts":1,"sec":0,"options":["Na⁺ 内流","Ca²⁺ 内流","K⁺ 外流","Cl⁻ 外流"]},{"n":13,"type":"pg","question":"阈电位是指：","pts":1,"sec":0,"options":["引起动作电位的最小刺激强度","膜去极化达到能引发动作电位的临界膜电位","细胞静息时的膜电位","动作电位的超射值"]},{"n":14,"type":"pg","question":"衡量组织兴奋性高低的常用指标是：","pts":1,"sec":0,"options":["静息电位","动作电位幅度","阈电位","阈强度（阈值）"]},{"n":15,"type":"pg","question":"下列哪项不是动作电位的特点：","pts":1,"sec":0,"options":["全或无","不衰减性传导","可以总和（叠加）","可以向远处传播"]},{"n":16,"type":"pg","question":"局部电位的特点是：","pts":1,"sec":0,"options":["可以总和，衰减性扩布","全或无","不衰减性传导","有不应期"]},{"n":17,"type":"pg","question":"细胞在绝对不应期内，兴奋性为：","pts":1,"sec":0,"options":["零","低于正常","高于正常","正常"]},{"n":18,"type":"pg","question":"有髓神经纤维的兴奋传导方式是：","pts":1,"sec":0,"options":["在每一点依次传导","以电紧张方式衰减扩布","化学传递","跳跃式传导"]},{"n":19,"type":"pg","question":"神经-肌接头处的化学递质是：","pts":1,"sec":0,"options":["去甲肾上腺素","乙酰胆碱","多巴胺","5-羟色胺"]},{"n":20,"type":"pg","question":"触发神经末梢释放 ACh 的关键离子是：","pts":1,"sec":0,"options":["Na⁺","K⁺","Ca²⁺","Cl⁻"]},{"n":21,"type":"pg","question":"终板膜上与 ACh 结合的受体是：","pts":1,"sec":0,"options":["M 型胆碱能受体","α 肾上腺素能受体","β 肾上腺素能受体","N₂ 型胆碱能受体"]},{"n":22,"type":"pg","question":"箭毒引起肌肉松弛的机制是：","pts":1,"sec":0,"options":["阻断终板膜上的 ACh 受体","抑制胆碱酯酶","促进 ACh 释放","阻断神经末梢钙通道"]},{"n":23,"type":"pg","question":"新斯的明可使肌肉收缩增强，原因是：","pts":1,"sec":0,"options":["阻断 N₂ 受体","促进 Ca²⁺ 内流","抑制胆碱酯酶，ACh 作用增强","阻断钠通道"]},{"n":24,"type":"pg","question":"兴奋-收缩耦联的结构基础是：","pts":1,"sec":0,"options":["肌节","三联管","横桥","运动终板"]},{"n":25,"type":"pg","question":"在整体内，骨骼肌的收缩形式基本上都是：","pts":1,"sec":0,"options":["完全强直收缩","单收缩","不完全强直收缩","一连串单收缩"]},{"n":26,"type":"pgk","question":"下列属于被动转运的是（多选）：","pts":2,"sec":1,"options":["单纯扩散","易化扩散","钠-钾泵转运","渗透","入胞"]},{"n":27,"type":"pgk","question":"载体介导的易化扩散的特点有（多选）：","pts":2,"sec":1,"options":["特异性","饱和现象","竞争性抑制","逆浓度梯度","门控性"]},{"n":28,"type":"pgk","question":"通道介导的易化扩散的特点有（多选）：","pts":2,"sec":1,"options":["选择性","门控性","饱和现象","消耗 ATP"]},{"n":29,"type":"pgk","question":"关于钠-钾泵，正确的是（多选）：","pts":2,"sec":1,"options":["逆浓度梯度转运","消耗能量","具有生电性","维持细胞内高 K⁺","顺浓度梯度转运"]},{"n":30,"type":"pgk","question":"静息电位形成的条件包括（多选）：","pts":2,"sec":1,"options":["细胞内高 K⁺、细胞外高 Na⁺","静息时膜对 K⁺ 的通透性较大","静息时膜对 Na⁺ 的通透性较大","膜对细胞内蛋白质不通透"]},{"n":31,"type":"pgk","question":"电压门控钠通道的功能状态有（多选）：","pts":2,"sec":1,"options":["备用状态","激活状态","失活状态","饱和状态"]},{"n":32,"type":"pgk","question":"刺激引起兴奋的条件包括（多选）：","pts":2,"sec":1,"options":["刺激强度","刺激持续时间","刺激强度对时间的变化率","细胞体积大小"]},{"n":33,"type":"pgk","question":"神经-肌接头处兴奋传递的特点有（多选）：","pts":2,"sec":1,"options":["单向传递","时间延搁","一对一传递","易受药物和缺氧影响","双向传递"]},{"n":34,"type":"pgk","question":"构成细肌丝的蛋白质有（多选）：","pts":2,"sec":1,"options":["肌动蛋白","原肌球蛋白","肌钙蛋白","肌球蛋白"]},{"n":35,"type":"pgk","question":"骨骼肌收缩时（多选）：","pts":2,"sec":1,"options":["暗带长度不变","明带变窄","H 带变窄","粗肌丝缩短","肌节缩短"]},{"n":36,"type":"jodoh","question":"把蛋白质/酶与其作用配对。","pts":5,"sec":2,"left":["肌球蛋白","肌动蛋白","原肌球蛋白","肌钙蛋白","胆碱酯酶"],"right":["水解 ACh，终止其作用","与 Ca²⁺ 结合，引起构象改变","提供与横桥结合的位点","形成横桥，具有 ATP 酶活性","安静时掩盖结合位点"],"per":1},{"n":37,"type":"istilah","question":"静息电位","pts":3,"sec":3,"lines":3},{"n":38,"type":"istilah","question":"动作电位","pts":3,"sec":3,"lines":3},{"n":39,"type":"istilah","question":"阈电位","pts":3,"sec":3,"lines":2},{"n":40,"type":"istilah","question":"兴奋-收缩耦联","pts":3,"sec":3,"lines":3},{"n":41,"type":"istilah","question":"终板电位","pts":3,"sec":3,"lines":3},{"n":42,"type":"singkat","question":"简述钠-钾泵的生理意义。","pts":5,"sec":4,"lines":5},{"n":43,"type":"singkat","question":"简述神经-肌接头处兴奋传递的过程。","pts":5,"sec":4,"lines":5},{"n":44,"type":"uraian","question":"论述神经纤维动作电位的产生机制（离子机制）。","pts":8,"sec":5,"lines":7},{"n":45,"type":"uraian","question":"论述骨骼肌兴奋-收缩耦联的基本过程及肌丝滑行的机制。","pts":8,"sec":5,"lines":8},{"n":46,"type":"bs","question":"静息电位表现为膜内负、膜外正。","pts":1,"sec":6},{"n":47,"type":"bs","question":"局部电位具有“全或无”的特点。","pts":1,"sec":6},{"n":48,"type":"bs","question":"单纯扩散需要消耗能量。","pts":1,"sec":6},{"n":49,"type":"bs","question":"钠通道处于失活状态时，即使给予很强的刺激也不能再次激活。","pts":1,"sec":6},{"n":50,"type":"bs","question":"有髓神经纤维的传导速度比无髓神经纤维慢。","pts":1,"sec":6}]};
+const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
+const KEY = [{"explanation":"单纯扩散转运脂溶性小分子，如 O₂、CO₂、甾体类激素。Glukosa dan asam amino butuh 载体 (karier), Na⁺ butuh 通道.","display":"C. O₂ 和 CO₂","source":"Bab 2 §1","answer":2},{"explanation":"葡萄糖顺浓度梯度、借助载体进入红细胞，属于载体介导的易化扩散。Tidak pakai energi, jadi bukan transport aktif.","display":"A. 载体介导的易化扩散","source":"Bab 2 §1","answer":0},{"explanation":"易化扩散属于被动转运，顺浓度梯度、不耗能。Ciri karier: 特异性、饱和、竞争性抑制.","display":"D. 逆浓度梯度、消耗能量","source":"Bab 2 §1","answer":3},{"explanation":"钠泵：3 Na⁺ 出、2 K⁺ 进，所以有生电性。Ingat: \"3 keluar, 2 masuk\" — Na⁺ dibuang, K⁺ disimpan di dalam sel.","display":"B. 移出 3 个 Na⁺，移入 2 个 K⁺","source":"Bab 2 §1","answer":1},{"explanation":"单纯扩散不需要能量。钠泵意义：细胞内高钾、维持渗透压和容积、继发性主动转运的动力、生物电的基础。","display":"B. 直接为单纯扩散提供能量","source":"Bab 2 §1","answer":1},{"explanation":"葡萄糖与 Na⁺ 同向转运，能量间接来自钠泵造成的 Na⁺ 浓度差，所以是继发性主动转运。Energi \"pinjam\" dari gradien Na⁺.","display":"D. 继发性主动转运","source":"Bab 2 §1","answer":3},{"explanation":"大分子或颗粒物质以囊泡形式进入细胞，称为入胞 (endositosis)。出胞 adalah kebalikannya, misalnya sekresi.","display":"A. 入胞","source":"Bab 2 §1","answer":0},{"explanation":"静息电位表现为内负外正，称为极化状态。Ini \"posisi diam\" sel.","display":"C. 内负外正（极化）","source":"Bab 2 §2","answer":2},{"explanation":"静息时膜对 K⁺ 通透性最大，K⁺ 外流形成静息电位，所以静息电位≈钾平衡电位（略小于 E_K，因为也有少量 Na⁺ 内流）。","display":"D. K⁺ 平衡电位","source":"Bab 2 §2","keywords":["「静息电位」→ K⁺ 平衡电位"],"answer":3},{"explanation":"细胞外 K⁺↑ → 膜内外 K⁺ 浓度差↓ → K⁺ 外流减少 → 静息电位绝对值减小。Beda konsentrasi kecil, dorongan K⁺ keluar melemah.","display":"B. 绝对值减小","source":"Bab 2 §2","answer":1},{"explanation":"膜去极化达阈电位 → 电压门控钠通道开放 → 大量 Na⁺ 内流，形成上升支。K⁺ 外流 justru membentuk fase turun.","display":"A. Na⁺ 内流","source":"Bab 2 §2","keywords":["「上升支 / 除极」→ Na⁺ 内流"],"answer":0},{"explanation":"复极时钠通道失活，电压门控钾通道开放，K⁺ 外流形成下降支。","display":"C. K⁺ 外流","source":"Bab 2 §2","answer":2},{"explanation":"阈电位 = 细胞膜除极达到产生动作电位的膜电位水平。\"最小刺激强度\" itu 阈强度 (阈值), bukan 阈电位 — jangan tertukar.","display":"B. 膜去极化达到能引发动作电位的临界膜电位","source":"Bab 2 §2","answer":1},{"explanation":"阈强度是衡量兴奋性的常用指标：阈值越小，兴奋性越高（反比关系）。","display":"D. 阈强度（阈值）","source":"Bab 2 §2","answer":3},{"explanation":"动作电位：全或无、不衰减、不叠加。可以总和是局部电位的特点。","display":"C. 可以总和（叠加）","source":"Bab 2 §2","answer":2},{"explanation":"阈下刺激产生局部电位：等级性（非全或无）、衰减性扩布、可总和（时间总和与空间总和）。例：终板电位、EPSP。","display":"A. 可以总和，衰减性扩布","source":"Bab 2 §2","answer":0},{"explanation":"绝对不应期钠通道处于失活状态，无论刺激多强都不能产生动作电位，兴奋性为零。Lalu berurutan: 相对不应期 (di bawah normal) → 超常期 → 低常期.","display":"A. 零","source":"Bab 2 §2","answer":0},{"explanation":"有髓纤维在郎飞结之间跳跃式传导：传导快、耗能低。无髓纤维 memakai 局部电流, menjalar titik demi titik.","display":"D. 跳跃式传导","source":"Bab 2 §2","answer":3},{"explanation":"运动神经末梢释放乙酰胆碱 (ACh)，作用于终板膜 N₂ 型胆碱能受体。","display":"B. 乙酰胆碱","source":"Bab 2 §3","answer":1},{"explanation":"末梢动作电位 → 电压门控钙通道开放 → Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放。","display":"C. Ca²⁺","source":"Bab 2 §3","keywords":["「递质释放」→ Ca²⁺ 内流"],"answer":2},{"explanation":"终板膜上是 N₂ 型胆碱能受体（配体门控通道），结合 ACh 后 Na⁺ 内流产生终板电位。","display":"D. N₂ 型胆碱能受体","source":"Bab 2 §3","answer":3},{"explanation":"箭毒阻断 ACh 受体，ACh 无法作用 → 不产生终板电位 → 肌肉松弛。抑制胆碱酯酶 adalah cara kerja 新斯的明, bukan 箭毒.","display":"A. 阻断终板膜上的 ACh 受体","source":"Bab 2 §3","keywords":["「箭毒」→ 阻断 N₂ 受体"],"answer":0},{"explanation":"新斯的明是抗胆碱酯酶药，ACh 不被分解，在接头间隙积聚，作用增强。","display":"C. 抑制胆碱酯酶，ACh 作用增强","source":"Bab 2 §3","answer":2},{"explanation":"三联管 = 1 个横管 + 2 个终池，把横管的电变化转变为终池释放 Ca²⁺。Kunci (关键因子)-nya adalah Ca²⁺.","display":"B. 三联管","source":"Bab 2 §4","keywords":["「耦联的结构基础」→ 三联管"],"answer":1},{"explanation":"运动神经发放的冲动频率高，整体内骨骼肌收缩都属于（完全）强直收缩，可产生更大的张力。Poin merah di PDF.","display":"A. 完全强直收缩","source":"Bab 2 §4","answer":0},{"explanation":"被动转运：顺浓度梯度、不耗能，包括单纯扩散、易化扩散、渗透（水）。钠泵是主动转运，入胞是囊泡转运。","display":"A. 单纯扩散\nB. 易化扩散\nD. 渗透","source":"Bab 2 §1","answer":[0,1,3]},{"explanation":"载体：特异性、饱和、竞争性抑制。门控性是通道的特点；逆浓度梯度属于主动转运。","display":"A. 特异性\nB. 饱和现象\nC. 竞争性抑制","source":"Bab 2 §1","answer":[0,1,2]},{"explanation":"通道：选择性（特异性）和门控性（电压、化学、机械门控）。饱和是载体的特点；易化扩散不耗 ATP。","display":"A. 选择性\nB. 门控性","source":"Bab 2 §1","answer":[0,1]},{"explanation":"钠泵是原发性主动转运：逆浓度梯度、耗能（钠钾 ATP 酶）、生电性（3 出 2 进），维持细胞内高钾、细胞外高钠。","display":"A. 逆浓度梯度转运\nB. 消耗能量\nC. 具有生电性\nD. 维持细胞内高 K⁺","source":"Bab 2 §1","answer":[0,1,2,3]},{"explanation":"两条件：① 离子分布不均（内高钾、外高钠）；② 膜的选择通透性（对 K⁺ 大、对 Na⁺ 小、对蛋白质不通透）。","display":"A. 细胞内高 K⁺、细胞外高 Na⁺\nB. 静息时膜对 K⁺ 的通透性较大\nD. 膜对细胞内蛋白质不通透","source":"Bab 2 §2","answer":[0,1,3]},{"explanation":"钠通道三种状态：备用 (closed) → 激活 (open) → 失活 (inactivation) → 再回到备用。\"饱和\" bukan status kanal.","display":"A. 备用状态\nB. 激活状态\nC. 失活状态","source":"Bab 2 §2","answer":[0,1,2]},{"explanation":"刺激三要素：强度、持续时间、强度-时间变化率。","display":"A. 刺激强度\nB. 刺激持续时间\nC. 刺激强度对时间的变化率","source":"Bab 2 §2","answer":[0,1,2]},{"explanation":"接头传递特点：单方向、突触延搁、一对一、易受缺氧及药物影响。Bukan dua arah.","display":"A. 单向传递\nB. 时间延搁\nC. 一对一传递\nD. 易受药物和缺氧影响","source":"Bab 2 §3","answer":[0,1,2,3]},{"explanation":"细肌丝 = 肌动蛋白 + 原肌球蛋白 + 肌钙蛋白。肌球蛋白 membentuk 粗肌丝 (filamen tebal).","display":"A. 肌动蛋白\nB. 原肌球蛋白\nC. 肌钙蛋白","source":"Bab 2 §4","answer":[0,1,2]},{"explanation":"肌丝滑行：细肌丝滑向 M 线，肌丝本身长度不变，所以暗带不变；明带、H 带变窄，肌节缩短。","display":"A. 暗带长度不变\nB. 明带变窄\nC. H 带变窄\nE. 肌节缩短","source":"Bab 2 §4","answer":[0,1,2,4]},{"explanation":"收缩蛋白：肌球蛋白、肌动蛋白；调节蛋白：原肌球蛋白、肌钙蛋白。胆碱酯酶 di 终板 memecah ACh menjadi 胆碱 + 乙酸.","display":"1. 肌球蛋白 → D. 形成横桥，具有 ATP 酶活性\n2. 肌动蛋白 → C. 提供与横桥结合的位点\n3. 原肌球蛋白 → E. 安静时掩盖结合位点\n4. 肌钙蛋白 → B. 与 Ca²⁺ 结合，引起构象改变\n5. 胆碱酯酶 → A. 水解 ACh，终止其作用","source":"Bab 2 §3-4","answer":[3,2,4,1,0]},{"explanation":"Tiga kata kunci: 静息、电位差、内负外正 (≈ E_K).","display":"细胞在静息状态下（未受刺激时）存在于细胞膜内外两侧的电位差，表现为内负外正，其数值近似于 K⁺ 平衡电位。","source":"Bab 2 §2","points":["静息状态（未受刺激）","膜内外两侧的电位差","内负外正 / 近似 K⁺ 平衡电位"]},{"explanation":"动作电位是兴奋的标志 (tanda eksitasi).","display":"细胞膜受刺激后，在静息电位基础上发生的一次膜两侧电位快速的倒转和复原（先除极后复极），并可向远处传播。","source":"Bab 2 §2","points":["受刺激后在静息电位基础上","快速倒转和复原（除极、复极）","可向远处传播"]},{"explanation":"Jangan tertukar dengan 阈强度 (kekuatan rangsang minimal).","display":"细胞膜去极化达到能引发动作电位的临界膜电位水平。","source":"Bab 2 §2","points":["膜去极化","能引发动作电位的临界膜电位"]},{"explanation":"Poin ★ di PDF dan merah di PPT.","display":"把肌细胞膜的电兴奋（动作电位）和肌丝滑行的机械收缩联系起来的中介过程。结构基础是三联管，关键因子是 Ca²⁺。","source":"Bab 2 §4","points":["电兴奋（动作电位）与机械收缩之间的中介过程","结构基础：三联管","关键因子：Ca²⁺"]},{"explanation":"终板电位 (EPP) adalah contoh 局部电位.","display":"ACh 与终板膜 N₂ 受体结合，使终板膜 Na⁺ 内流而产生的局部去极化电位；属于局部电位，可总和，达阈电位后引起肌膜动作电位。","source":"Bab 2 §3","points":["ACh 与终板膜 N₂ 受体结合","终板膜去极化（Na⁺ 内流）","局部电位，可总和"]},{"explanation":"Trik: \"K-tinggi, Volume, Pinjaman energi, Listrik\".","display":"① 造成细胞内高 K⁺（胞内代谢反应所需）；② 维持细胞内渗透压和细胞容积；③ 建立 Na⁺ 浓度势能储备，为继发性主动转运提供动力；④ 造成膜内外 Na⁺、K⁺ 不均匀分布，是生物电产生的基础；⑤ 生电性，参与静息电位。","source":"Bab 2 §1","points":["细胞内高 K⁺","维持渗透压和细胞容积","继发性主动转运的动力","生物电产生的基础"]},{"explanation":"Trik: \"Listrik → Kalsium → ACh → Reseptor → EPP → AP\".","display":"神经冲动到达末梢，接头前膜去极化 → 电压门控 Ca²⁺ 通道开放，Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放到接头间隙 → ACh 与终板膜 N₂ 受体结合，Na⁺ 内流 → 终板电位 → 终板电位扩布使邻近肌膜达阈电位，爆发动作电位 → ACh 被胆碱酯酶水解。","source":"Bab 2 §3","points":["末梢去极化，Ca²⁺ 内流","ACh 释放（出胞）","ACh 与 N₂ 受体结合，产生终板电位","肌膜达阈电位产生动作电位；胆碱酯酶水解 ACh"]},{"explanation":"Inti: Na⁺ masuk = naik, K⁺ keluar = turun, pompa membereskan.","display":"① 刺激使膜去极化达阈电位，电压门控钠通道大量开放（再生性激活），Na⁺ 顺浓度差和电位差快速内流，形成上升支（除极），膜电位接近 Na⁺ 平衡电位（超射）；② 钠通道很快失活关闭，电压门控钾通道开放，K⁺ 外流，形成下降支（复极）；③ 动作电位之后，钠-钾泵活动增强，排出 Na⁺、摄回 K⁺，恢复静息时的离子分布。","source":"Bab 2 §2","points":["达阈电位，钠通道开放，Na⁺ 内流 → 上升支","钠通道失活，钾通道开放，K⁺ 外流 → 下降支","钠泵排 Na⁺ 摄 K⁺，恢复离子分布","上升支接近 Na⁺ 平衡电位（超射）"]},{"explanation":"Analogi: T 管 = lift, 终池 = gudang Ca²⁺, 肌钙蛋白 = gembok, 横桥 = dayung, ATP = tenaga.","display":"兴奋-收缩耦联：① 肌膜动作电位沿横管传向细胞深部；② 三联管处把电信号转变为终池释放 Ca²⁺，胞质 Ca²⁺ 升高；③ 肌浆网钙泵回收 Ca²⁺，肌肉舒张。肌丝滑行：Ca²⁺ 与肌钙蛋白结合 → 肌钙蛋白构象改变 → 原肌球蛋白移位，暴露肌动蛋白结合位点 → 横桥与肌动蛋白结合，分解 ATP，向 M 线摆动 → 细肌丝向粗肌丝中央滑行，肌节缩短；Ca²⁺ 回收后肌肉舒张。","source":"Bab 2 §4","points":["横管传导兴奋至细胞深部","三联管：终池释放 Ca²⁺（结构基础三联管，关键 Ca²⁺）","Ca²⁺ 与肌钙蛋白结合，原肌球蛋白移位，横桥结合、摆动（ATP）","钙泵回收 Ca²⁺ → 舒张"]},{"explanation":"正确。静息电位 = 内负外正，称极化状态。","display":"对 Benar","source":"Bab 2 §2","answer":true},{"explanation":"错误。全或无是动作电位的特点；局部电位是等级性的，可以总和。","display":"错 Salah","source":"Bab 2 §2","answer":false},{"explanation":"错误。单纯扩散属被动转运，顺浓度梯度，不耗能。","display":"错 Salah","source":"Bab 2 §1","answer":false},{"explanation":"正确。这就是绝对不应期，兴奋性为零。","display":"对 Benar","source":"Bab 2 §2","answer":true},{"explanation":"错误。有髓纤维跳跃式传导：更快、耗能更低。","display":"错 Salah","source":"Bab 2 §2","answer":false}];
+const LETTERS = "ABCDEFGHIJ";
+const OPEN = ["istilah", "singkat", "uraian"];
+function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
+// New random order of options on every attempt; values keep the original index.
+function shuffled(n) {
+const a = [...Array(n).keys()];
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
+}
+function shownLetter(q, orig) { return LETTERS[q._perm.indexOf(orig)]; }
+function rightLetter(q, orig) { return LETTERS[q._rperm.indexOf(orig)]; }
+function keyText(q, k) {
+if (isSingle(q)) return shownLetter(q, k.answer) + ". " + q.options[k.answer];
+if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) - q._perm.indexOf(y))
+.map(i => shownLetter(q, i) + ". " + q.options[i]).join("\n");
+if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
+return k.display;
+}
+let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
+const HKEY = "bankKuisHistory";
+// Save each attempt in this browser so the bank home page can draw daily progress.
+function saveHistory(t) {
+try {
+const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+const parts = location.pathname.split("/").filter(Boolean);
+const file = parts[parts.length - 1] || "";
+const subj = parts.length >= 2 ? parts[parts.length - 2] : "";
+let e = attemptId && h.find(x => x.id === attemptId);
+if (!e) {
+attemptId = Date.now();
+e = {id: attemptId, t: new Date().toISOString(), title: D.title, subj, file};
+h.push(e);
+}
+e.pct = Math.round(t.earned / t.max * 100); e.earned = fmt(t.earned); e.max = t.max;
+localStorage.setItem(HKEY, JSON.stringify(h.slice(-3000)));
+} catch (err) {}
+}
+function el(tag, cls, text) {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text != null) e.textContent = text;
+return e;
+}
+function norm(s) {
+return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
+}
+function fmt(x) { return Math.round(x * 10) / 10; }
+function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function render() {
+const app = document.getElementById("app");
+app.innerHTML = "";
+submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
+const hero = el("div", "hero");
+hero.appendChild(el("div", "band"));
+const hin = el("div", "hin");
+const eyebrow = [D.subject, D.level].filter(Boolean).join(" · ");
+if (eyebrow) hin.appendChild(el("div", "eyebrow", eyebrow));
+hin.appendChild(el("h1", null, D.title));
+const chips = el("div", "chips");
+const totalPts = D.questions.reduce((s, q) => s + q.pts, 0);
+chips.appendChild(el("span", "chip", L.count + ": " + D.questions.length));
+chips.appendChild(el("span", "chip", L.total + ": " + totalPts + " " + L.points_word));
+hin.appendChild(chips);
+if (D.instructions) {
+const ins = el("div", "instr");
+ins.appendChild(el("b", null, L.instructions + ": "));
+ins.appendChild(document.createTextNode(D.instructions));
+hin.appendChild(ins);
+}
+hero.appendChild(hin);
+app.appendChild(hero);
+const score = el("div"); score.id = "score"; app.appendChild(score);
+const bar = el("div", "bar");
+const prog = el("div", "prog");
+const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
+const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
+prog.appendChild(ptxt); prog.appendChild(track);
+const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
+bar.appendChild(prog); bar.appendChild(sub);
+app.appendChild(bar);
+const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
+let curSec = -1;
+for (const q of D.questions) {
+if (q.sec !== curSec) {
+curSec = q.sec;
+const s = D.sections[curSec];
+const qs = D.questions.filter(x => x.sec === curSec);
+const head = el("div", "sec");
+head.appendChild(el("h2", null, s.title));
+head.appendChild(el("span", "sm", fill(L.sec_summary, {n: qs.length, p: qs.reduce((a, x) => a + x.pts, 0)})));
+app.appendChild(head);
+const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
+if (hint) app.appendChild(el("div", "hint", hint));
+}
+app.appendChild(renderQ(q));
+}
+const bottom = el("div", "srow-submit");
+const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
+bottom.appendChild(sub2);
+app.appendChild(bottom);
+app.appendChild(renderAI());
+if (!app.dataset.bound) {
+app.addEventListener("input", updateProgress);
+app.addEventListener("change", updateProgress);
+app.dataset.bound = "1";
+}
+updateProgress();
+}
+function option(type, name, value, mark, text) {
+const lab = el("label", "opt" + (type === "pgk" ? " multi" : ""));
+const inp = el("input"); inp.type = type === "pgk" ? "checkbox" : "radio"; inp.name = name; inp.value = value;
+lab.appendChild(inp);
+lab.appendChild(el("span", "ltr", mark));
+lab.appendChild(el("span", null, text));
+return lab;
+}
+function renderQ(q) {
+const box = el("div", "q"); box.id = "q" + q.n;
+const qh = el("div", "qh");
+qh.appendChild(el("span", "qn", String(q.n)));
+qh.appendChild(el("div", "qt", q.question));
+qh.appendChild(el("span", "pts", q.pts + " " + L.points_word));
+box.appendChild(qh);
+const body = el("div", "qb");
+const name = "q" + q.n;
+if (isSingle(q) || q.type === "pgk") {
+q._perm = shuffled(q.options.length);
+q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
+} else if (q.type === "bs") {
+const row = el("div", "bsrow");
+row.appendChild(option("bs", name, "1", "✓", L.true));
+row.appendChild(option("bs", name, "0", "✗", L.false));
+body.appendChild(row);
+} else if (q.type === "isian") {
+const inp = el("input"); inp.type = "text"; inp.name = name;
+body.appendChild(inp);
+} else if (q.type === "jodoh") {
+q._rperm = shuffled(q.right.length);
+const rl = el("div", "rlist");
+q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
+body.appendChild(rl);
+q.left.forEach((lft, i) => {
+const row = el("div", "mrow");
+row.appendChild(el("span", "lft", (i + 1) + ". " + lft));
+const sel = el("select"); sel.name = name + "_" + i;
+sel.appendChild(el("option", null, "—")).value = "";
+q._rperm.forEach((orig, pos) => { const o = el("option", null, LETTERS[pos]); o.value = orig; sel.appendChild(o); });
+row.appendChild(sel);
+row.appendChild(el("span", "mk"));
+body.appendChild(row);
+});
+} else {
+const ta = el("textarea"); ta.name = name; ta.rows = q.lines || 4;
+body.appendChild(ta);
+}
+box.appendChild(body);
+const res = el("div", "res"); res.style.display = "none"; box.appendChild(res);
+return box;
+}
+function getAnswer(q) {
+const name = "q" + q.n;
+if (isSingle(q)) { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? +c.value : null; }
+if (q.type === "pgk") { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => +c.value); }
+if (q.type === "bs") { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value === "1" : null; }
+if (q.type === "jodoh") { return q.left.map((_, i) => { const v = document.querySelector(`select[name="${name}_${i}"]`).value; return v === "" ? null : +v; }); }
+return (document.querySelector(`[name="${name}"]`).value || "").trim();
+}
+function isAnswered(q, a) {
+if (a == null) return false;
+if (Array.isArray(a)) return q.type === "jodoh" ? a.every(x => x != null) : a.length > 0;
+return a !== "";
+}
+function answerText(q, a) {
+if (!isAnswered(q, a) && !(q.type === "jodoh" && a && a.some(x => x != null))) return L.not_answered;
+if (isSingle(q)) return shownLetter(q, a) + ". " + q.options[a];
+if (q.type === "pgk") return a.map(i => shownLetter(q, i)).sort().join("");
+if (q.type === "bs") return a ? L.true : L.false;
+if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?" : rightLetter(q, x))).join(", ");
+return a;
+}
+function updateProgress() {
+if (submitted) return;
+const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
+const p = document.getElementById("ptxt");
+p.innerHTML = "";
+p.appendChild(document.createTextNode(L.progress + " "));
+p.appendChild(el("b", null, done + " / " + D.questions.length));
+document.getElementById("pfill").style.width = (done / D.questions.length * 100) + "%";
+}
+function grade(q, a, k) {
+if (isSingle(q)) return a === k.answer ? q.pts : 0;
+if (q.type === "bs") return a === k.answer ? q.pts : 0;
+if (q.type === "isian") return a !== "" && k.accept.includes(norm(a)) ? q.pts : 0;
+if (q.type === "pgk") {
+if (!a.length || a.some(i => !k.answer.includes(i))) return 0;
+return a.length === k.answer.length ? q.pts : q.pts / 2;
+}
+if (q.type === "jodoh") return a.filter((x, i) => x === k.answer[i]).length * q.per;
+return 0;
+}
+function status(q, earned) {
+if (OPEN.includes(q.type)) return "rev";
+if (earned >= q.pts) return "ok";
+if (earned > 0) return "part";
+return "bad";
+}
+function onSubmit() {
+if (submitted) return;
+const empty = D.questions.filter(q => !isAnswered(q, getAnswer(q))).length;
+const warn = document.getElementById("warn");
+if (empty > 0 && !confirmPending) {
+confirmPending = true;
+warn.textContent = L.unanswered.replace(/\{n\}/g, empty);
+warn.scrollIntoView({block: "center", behavior: "smooth"});
+return;
+}
+warn.textContent = "";
+submitted = true;
+K = KEY;
+document.querySelectorAll("#app input, #app select, #app textarea").forEach(e => {
+if (!e.closest("#ai")) e.disabled = true;
+});
+document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
+document.querySelector(".bar").style.display = "none";
+document.getElementById("submitBtn2").parentElement.style.display = "none";
+results = D.questions.map((q, i) => {
+const a = getAnswer(q), k = K[i];
+const earned = grade(q, a, k);
+return {q, a, k, earned, self: 0, st: status(q, earned)};
+});
+results.forEach(showResult);
+document.getElementById("ai").style.display = "block";
+fillAISelect();
+renderScore();
+if (window.openbotPage && openbotPage.setContext) {
+try { openbotPage.setContext(contextSummary()); } catch (e) {}
+}
+document.getElementById("score").scrollIntoView({block: "start", behavior: "smooth"});
+}
+function showResult(r) {
+const {q, a, k} = r;
+const box = document.getElementById("q" + q.n);
+box.classList.remove("ok", "bad", "part", "rev");
+box.classList.add(r.st);
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+const icon = {ok: "✓", bad: "✗", part: "◐", rev: "✎"}[r.st];
+const badgeText = {ok: L.correct, bad: L.wrong, part: L.partial, rev: L.review}[r.st];
+const head = el("div", "rhead");
+head.appendChild(el("span", "badge b-" + r.st, icon + " " + badgeText));
+const rp = el("span", "rpts", fmt(r.st === "rev" ? r.self : r.earned) + " / " + q.pts + " " + L.points_word);
+head.appendChild(rp);
+res.appendChild(head);
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const correctSet = isSingle(q) ? [k.answer] : q.type === "pgk" ? k.answer : [k.answer ? 0 : 1];
+const chosen = isSingle(q) ? (a == null ? [] : [a]) : q.type === "pgk" ? a : (a == null ? [] : [a ? 0 : 1]);
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (correctSet.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+}
+if (q.type === "jodoh") {
+box.querySelectorAll(".mrow").forEach((row, i) => {
+const good = a[i] === k.answer[i];
+const m = row.querySelector(".mk");
+m.className = "mk " + (good ? "ok" : "bad");
+m.textContent = good ? "✓" : "✗ → " + rightLetter(q, k.answer[i]);
+});
+}
+const yours = el("div", "kv"); yours.appendChild(el("b", null, L.yours + ":")); yours.appendChild(document.createTextNode(answerText(q, a)));
+res.appendChild(yours);
+const isOpen = OPEN.includes(q.type);
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (k.keywords && k.keywords.length) {
+// For written answers, mark which keywords the student already wrote.
+const kws = el("div", "kws");
+kws.appendChild(el("b", null, L.keywords + ":"));
+const said = isOpen ? norm(a) : "";
+k.keywords.forEach(w => {
+const hit = isOpen && said && said.includes(norm(w));
+kws.appendChild(el("span", "kw" + (isOpen ? (hit ? " hit" : " miss") : ""), (isOpen ? (hit ? "✓ " : "○ ") : "") + w));
+});
+res.appendChild(kws);
+}
+if (isOpen && k.points && k.points.length) {
+const chks = el("div", "chks");
+chks.appendChild(el("div", "kv", L.selfcheck));
+k.points.forEach(p => {
+const lab = el("label", "chk");
+const c = el("input"); c.type = "checkbox";
+c.onchange = () => {
+const n = chks.querySelectorAll("input:checked").length;
+r.self = q.pts * n / k.points.length;
+rp.textContent = fmt(r.self) + " / " + q.pts + " " + L.points_word;
+renderScore();
+};
+lab.appendChild(c); lab.appendChild(el("span", null, p));
+chks.appendChild(lab);
+});
+res.appendChild(chks);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+const ask = el("button", "qa", "✦ " + L.ask_ai);
+ask.onclick = () => {
+document.getElementById("aiSel").value = String(q.n);
+const t = document.getElementById("aiText");
+t.scrollIntoView({block: "center", behavior: "smooth"}); t.focus({preventScroll: true});
+};
+res.appendChild(ask);
+}
+function totals() {
+let earned = 0, max = 0;
+const bySec = D.sections.map(s => ({title: s.title, n: 0, ok: 0, e: 0, m: 0, open: OPEN.includes(s.type)}));
+for (const r of results) {
+const e = r.st === "rev" ? r.self : r.earned;
+earned += e; max += r.q.pts;
+const s = bySec[r.q.sec];
+s.n++; s.e += e; s.m += r.q.pts; if (r.st === "ok") s.ok++;
+}
+return {earned, max, bySec};
+}
+function renderScore() {
+const t = totals();
+saveHistory(t);
+const pct = Math.round(t.earned / t.max * 100);
+const g = pct >= 85 ? ["grade_a", "var(--ok)"] : pct >= 70 ? ["grade_b", "var(--pri)"] : pct >= 60 ? ["grade_c", "var(--warn)"] : ["grade_d", "var(--bad)"];
+const box = document.getElementById("score");
+box.style.display = "block"; box.innerHTML = "";
+box.appendChild(el("div", "band"));
+const sin = el("div", "sin");
+const sc = el("div", "sc");
+const ring = el("div", "ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", g[1]);
+const inner = el("div");
+inner.appendChild(el("div", "num", String(pct)));
+inner.appendChild(el("div", "of", "/ 100"));
+ring.appendChild(inner);
+sc.appendChild(ring);
+const info = el("div", "sinfo");
+info.appendChild(el("div", "eyebrow", L.score_title));
+const gr = el("div", "grade", L[g[0]]); gr.style.color = g[1];
+info.appendChild(gr);
+info.appendChild(el("div", "praw", fmt(t.earned) + " / " + t.max + " " + L.points_word));
+sc.appendChild(info);
+sin.appendChild(sc);
+const secs = el("div", "secs");
+t.bySec.forEach(s => {
+const row = el("div", "srow");
+row.appendChild(el("span", null, s.title));
+row.appendChild(el("span", "v", (s.open ? "✎ " : "✓ " + s.ok + "/" + s.n + "  ·  ") + fmt(s.e) + " / " + s.m));
+const b = el("div", "sbar"); const i = el("i"); i.style.width = (s.m ? s.e / s.m * 100 : 0) + "%"; b.appendChild(i);
+row.appendChild(b);
+secs.appendChild(row);
+});
+sin.appendChild(secs);
+const acts = el("div", "actions");
+if (results.some(r => r.st === "rev")) {
+const gb = el("button", "pri", "✦ " + L.grade_open); gb.onclick = askGradeOpen; acts.appendChild(gb);
+}
+const ai = el("button", null, L.ai_title); ai.onclick = () => document.getElementById("aiText").scrollIntoView({block: "center", behavior: "smooth"});
+const rt = el("button", null, "↻ " + L.retry); rt.onclick = () => { render(); window.scrollTo(0, 0); };
+acts.appendChild(ai); acts.appendChild(rt);
+sin.appendChild(acts);
+const note = el("div", "note"); note.id = "gradeNote"; sin.appendChild(note);
+box.appendChild(sin);
+}
+function contextSummary() {
+const t = totals();
+const wrong = results.filter(r => r.st === "bad" || r.st === "part").map(r => r.q.n);
+const s = `[Kuis: ${D.title}] Nilai ${Math.round(t.earned / t.max * 100)}/100 (${fmt(t.earned)}/${t.max}). ` +
+`Salah/sebagian: ${wrong.join(", ") || "-"}.`;
+return s.slice(0, 1900);
+}
+function deliver(text, noteEl) {
+if (window.openbotPage && openbotPage.sendMessage) {
+openbotPage.sendMessage(text);
+noteEl.textContent = L.ai_sent;
+return;
+}
+const manual = () => {
+noteEl.textContent = L.ai_manual;
+const ta = el("textarea"); ta.rows = 6; ta.value = text; ta.readOnly = true;
+noteEl.appendChild(ta); ta.select();
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => { noteEl.textContent = L.ai_copied; }, manual);
+} else manual();
+}
+function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+function askGradeOpen() {
+const parts = results.filter(r => r.st === "rev").map(r =>
+`Soal ${r.q.n} (${r.q.pts} poin): ${cut(r.q.question, 300)}\n` +
+`Poin penilaian: ${(r.k.points || []).join("; ") || "-"}\n` +
+`Jawabanku: ${cut(r.a, 700) || "(kosong)"}`);
+const text = `[Kuis: ${D.title}] Tolong nilai jawaban uraianku. Beri skor per soal dan masukan singkat (中文 + Bahasa Indonesia).\n\n` + parts.join("\n\n");
+deliver(text, document.getElementById("gradeNote"));
+}
+function renderAI() {
+const box = el("div"); box.id = "ai";
+const h = el("div", "aih");
+h.appendChild(el("span", "aii", "✦"));
+h.appendChild(el("span", null, L.ai_title));
+box.appendChild(h);
+const b = el("div", "aib");
+const sel = el("select"); sel.id = "aiSel";
+b.appendChild(sel);
+const ta = el("textarea"); ta.id = "aiText"; ta.rows = 3; ta.placeholder = L.ai_placeholder;
+b.appendChild(ta);
+const acts = el("div", "actions");
+const send = el("button", "pri", L.ai_send);
+const note = el("div", "note"); note.id = "aiNote";
+send.onclick = () => {
+const question = ta.value.trim();
+if (!question) { ta.focus(); return; }
+const n = sel.value;
+let text = `[Kuis: ${D.title}] ${contextSummary().replace(/^\[Kuis: [^\]]*\] /, "")}\n`;
+if (n) {
+const r = results.find(x => String(x.q.n) === n);
+text += `Soal ${n}: ${cut(r.q.question, 400)}\n`;
+if (r.q.options) text += r.q._perm.map((o, i) => LETTERS[i] + ". " + r.q.options[o]).join(" | ") + "\n";
+if (r.q.left) text += "Kiri: " + r.q.left.map((x, i) => (i + 1) + ". " + x).join(" | ") + "\nKanan: " + r.q._rperm.map((o, i) => LETTERS[i] + ". " + r.q.right[o]).join(" | ") + "\n";
+text += `Jawabanku: ${cut(answerText(r.q, r.a), 500)}\nKunci: ${cut(keyText(r.q, r.k), 400)}\n`;
+if (r.k.keywords) text += `Kata kunci: ${r.k.keywords.join(", ")}\n`;
+}
+text += `Pertanyaanku: ${question}`;
+deliver(text, note);
+};
+acts.appendChild(send);
+b.appendChild(acts);
+b.appendChild(note);
+box.appendChild(b);
+return box;
+}
+function fillAISelect() {
+const sel = document.getElementById("aiSel");
+sel.innerHTML = "";
+const g = el("option", null, L.ai_general); g.value = ""; sel.appendChild(g);
+for (const r of results) {
+const o = el("option", null, (r.st === "ok" ? "✓ " : r.st === "rev" ? "✎ " : "✗ ") + r.q.n + ". " + cut(r.q.question, 34));
+o.value = String(r.q.n); sel.appendChild(o);
+}
+}
+render();
+</script>
+</body>
+</html>
