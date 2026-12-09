@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>第六章 酶 · 选择题（习题精选）</title>
+<style>
+:root{
+--fg:var(--foreground,#0f172a);--mut:var(--muted-foreground,#64748b);--ln:var(--border,#e2e8f0);
+--cd:var(--card,#ffffff);--sub:var(--muted,#f1f5f9);--pri:var(--chart-1,#4f46e5);--pri2:#06b6d4;
+--ok:var(--success,#16a34a);--bad:var(--destructive,#dc2626);--warn:#d97706;--r:var(--radius,14px);
+--bg:var(--background,#f4f6fb);
+--sh:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 56px}
+.hero{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.band{height:6px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.hin{padding:20px 22px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 12px;font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--sub);color:var(--mut);border:1px solid var(--ln)}
+.instr{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;background:color-mix(in srgb,var(--pri) 7%,transparent);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
+.bar{position:sticky;top:8px;z-index:10;display:flex;gap:14px;align-items:center;padding:10px 10px 10px 16px;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.prog{flex:1;min-width:0}
+.ptxt{font-size:.8rem;color:var(--mut)}
+.ptxt b{color:var(--fg)}
+.track{height:6px;border-radius:99px;background:var(--sub);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);padding:8px 14px;transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{filter:brightness(1.1)}
+button.lg{padding:12px 34px;font-size:1rem;border-radius:12px}
+.srow-submit{display:flex;justify-content:center;margin:26px 0 8px}
+.warn{display:none;margin:6px 0;padding:10px 14px;border-radius:10px;font-size:.88rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.warn:not(:empty){display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 2px 4px}
+.sec h2{font-size:1.05rem;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--pri),var(--pri2))}
+.sm{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.hint{color:var(--mut);font-size:.83rem;margin:2px 2px 6px}
+.q{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.q.ok{box-shadow:inset 4px 0 0 var(--ok),var(--sh)}
+.q.bad{box-shadow:inset 4px 0 0 var(--bad),var(--sh)}
+.q.part,.q.rev{box-shadow:inset 4px 0 0 var(--warn),var(--sh)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.qt{flex:1;white-space:pre-wrap;padding-top:3px;font-weight:500}
+.pts{flex:none;font-size:.72rem;color:var(--mut);background:var(--sub);border-radius:99px;padding:2px 9px;margin-top:5px}
+.qb,.res{margin-left:42px}
+.qb{margin-top:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;margin:8px 0;border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;border:1.5px solid var(--ln);color:var(--mut);background:var(--cd);transition:all .15s}
+.opt.multi .ltr{border-radius:7px}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.opt input:checked~.ltr{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible~.ltr{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--ln)}
+.opt.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 9%,transparent)!important}
+.opt.right .ltr{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.chosen-wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.opt.chosen-wrong .ltr{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsrow .opt{margin:0}
+input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+textarea{resize:vertical;min-height:76px}
+textarea:disabled,input[type=text]:disabled,select:disabled{background:var(--sub);color:var(--fg);opacity:1}
+select{width:auto;min-width:78px;padding:6px 10px;cursor:pointer}
+select option{color:#111;background:#fff}
+.rlist{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sub);margin-bottom:8px}
+.rlist div{display:flex;gap:10px;align-items:center}
+.rlist .ltr{width:24px;height:24px;font-size:.75rem}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.mrow:last-child{border-bottom:none}
+.lft{flex:1}
+.mk{font-weight:700;font-size:.82rem;min-width:60px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.res{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:.92rem}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.b-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-part,.b-rev{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.rpts{font-size:.8rem;color:var(--mut)}
+.kv{margin:3px 0;white-space:pre-wrap}
+.kv b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:4px}
+.exp{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sub);white-space:pre-wrap;border-left:3px solid var(--pri)}
+.exp b{display:block;font-size:.76rem;letter-spacing:.03em;color:var(--pri);margin-bottom:2px}
+.src{color:var(--mut);font-size:.8rem;font-style:italic;margin-top:6px}
+.chks{margin-top:10px;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}
+.chks .kv{color:var(--mut);font-size:.84rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.chk input{margin-top:6px;accent-color:var(--pri);width:16px;height:16px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.kws b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:2px}
+.kw{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.kw.hit{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.kw.miss{color:var(--mut);background:transparent;border-style:dashed;border-color:var(--ln)}
+.qa{margin-top:10px;font-size:.8rem;padding:5px 12px;color:var(--pri)}
+#score{display:none;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#score .band{height:6px}
+.sin{padding:20px 22px}
+.sc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--pri);width:124px;height:124px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sub) 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-content:center;text-align:center}
+.num{font-size:2.1rem;font-weight:800;line-height:1}
+.of{font-size:.72rem;color:var(--mut);margin-top:2px}
+.sinfo{flex:1;min-width:200px}
+.sinfo .eyebrow{margin-bottom:2px}
+.grade{font-size:1.25rem;font-weight:750;margin:0 0 2px}
+.praw{color:var(--mut);font-size:.86rem}
+.secs{margin-top:18px;display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.85rem}
+.srow .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sbar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px;white-space:pre-wrap}
+.note textarea{margin-top:6px}
+#ai{display:none;margin:24px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 11%,transparent),transparent)}
+.aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
+.aib{padding:14px 18px}
+.aib select{width:100%;margin-bottom:10px}
+@media (max-width:560px){
+.wrap{padding:12px 10px 48px}
+.hin,.sin{padding:16px}
+h1{font-size:1.25rem}
+.q{padding:14px}
+.qb,.res{margin-left:0}
+.bar{top:4px}
+.ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"title":"第六章 酶 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"关于酶的叙述哪项是正确的？","pts":1,"sec":0,"options":["体内所有具有催化活性的物质都是酶","所有的酶都含有辅基或辅酶","酶是活细胞产生的具有催化作用的蛋白质","酶都具有立体异构特异性","酶能改变化学反应的平衡点并加速反应的进行"]},{"n":2,"type":"pg","question":"下面叙述哪项是正确的？","pts":1,"sec":0,"options":["所有的酶都是别构酶","酶催化的高效率是因为分子中含有辅酶或辅基","酶的活性中心中都含有催化基团","所有的酶都含有2个以上的多肽链","所有的酶都能使化学反应的平衡常数增大"]},{"n":3,"type":"pg","question":"酶蛋白变性后其活性丧失，这是因为","pts":1,"sec":0,"options":["亚基解聚","酶蛋白被完全降解为氨基酸","酶蛋白的一级结构受到破坏","酶蛋白的空间结构遭到破坏","酶蛋白溶解度降低"]},{"n":4,"type":"pg","question":"有关辅酶叙述正确的是","pts":1,"sec":0,"options":["是与酶蛋白紧密结合的金属离子","分子结构中不含维生素的小分子有机化合物","在催化反应中不与酶的活性中心结合","在反应中参与传递氢原子、电子或某些基团","是与酶蛋白紧密结合的小分子有机化合物"]},{"n":5,"type":"pg","question":"酶和一般化学催化剂相比较，其特点不包括下列哪一项？","pts":1,"sec":0,"options":["具有更强的催化效能","具有更强的专一性","催化活性依赖于特定空间构象","可在任意温度下进行","其活性可受调控"]},{"n":6,"type":"pg","question":"酶能使反应速度加快，主要在于","pts":1,"sec":0,"options":["大大降低反应所需的活化能","增加反应的活化能","减少了活化分子","增加了碰撞频率","减少反应中产物与底物分子自由能的差值"]},{"n":7,"type":"pg","question":"酶的特异性是指","pts":1,"sec":0,"options":["酶与辅酶特异结合","酶对其所催化的底物有特异的选择性","酶在细胞中的定位是特异性的","酶催化反应的机制各不相同","在酶的分类中各属不同的类别"]},{"n":8,"type":"pg","question":"酶促反应动力学研究的是","pts":1,"sec":0,"options":["酶分子的空间构象","酶的电泳行为","酶的活性中心","酶的基因来源","影响酶促反应速度的因素"]},{"n":9,"type":"pg","question":"在心肌组织中，哪一种乳酸脱氢酶同工酶的含量最高？","pts":1,"sec":0,"options":["LDH₁","LDH₂","LDH₃","LDH₄","LDH₅"]},{"n":10,"type":"pg","question":"对各种关键酶的调节中，最常见的共价修饰方式是","pts":1,"sec":0,"options":["甲基化","糖基化","去甲基化","泛素化","磷酸化"]},{"n":11,"type":"pg","question":"酶与一般催化剂的区别是","pts":1,"sec":0,"options":["只能加速热力学上可以进行的反应","不改变化学反应的平衡点","缩短达到化学平衡的时间","具有高度特异性","能降低活化能"]},{"n":12,"type":"pg","question":"关于活化能的描述哪一项是正确的？","pts":1,"sec":0,"options":["初态底物分子转变为活化分子所需的能量","是底物和产物能量水平的差值","酶降低反应活化能的程度与一般催化剂相同","活化能越大，反应越容易进行","酶促反应所需活化能要比一般催化剂高"]},{"n":13,"type":"pg","question":"金属离子作为辅助因子不具有的作用是","pts":1,"sec":0,"options":["稳定酶蛋白活性构象","中和阳离子","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子"]},{"n":14,"type":"pg","question":"有关乳酸脱氢酶同工酶的论述，正确的是","pts":1,"sec":0,"options":["它们的电泳行为相同","M亚基和H亚基在乳酸脱氢酶同工酶中分布一样","它们在人体各组织器官的分布无显著差别","它们对同一底物有不同的K值","乳酸脱氢酶含有M亚基和H亚基两种，故有两种同工酶"]},{"n":15,"type":"pg","question":"在形成酶-底物复合物时","pts":1,"sec":0,"options":["只有酶的构象发生变化","只有底物的构象发生变化","只有辅酶的构象发生变化","酶和底物的构象都发生变化","底物的构象首先发生变化"]},{"n":16,"type":"pg","question":"有关酶蛋白或辅助因子的叙述正确的是","pts":1,"sec":0,"options":["酶蛋白或辅助因子单独存在时均有催化作用","一种辅助因子只能与一种酶蛋白结合成全酶","一种酶蛋白只能与一种辅助因子结合成特异性的全酶","酶蛋白参与传递氢原子或电子的作用","辅助因子决定反应特异性"]},{"n":17,"type":"pg","question":"结合酶形式被称为","pts":1,"sec":0,"options":["单纯酶","全酶","寡聚酶","多酶体系","串联酶"]},{"n":18,"type":"pg","question":"对于酶蛋白与辅助因子的论述不正确的是","pts":1,"sec":0,"options":["酶蛋白与辅助因子单独存在时均无催化活性","一种酶蛋白只能与一种辅助因子结合形成全酶","一种辅助因子只能与一种酶蛋白结合形成全酶","酶蛋白决定酶促反应的特异性","辅助因子参与酶促反应"]},{"n":19,"type":"pg","question":"对于结合酶来说，决定反应特异性的是","pts":1,"sec":0,"options":["金属离子","全酶","酶蛋白","辅酶","辅基"]},{"n":20,"type":"pg","question":"下列有关辅酶与辅基的论述，错误的是","pts":1,"sec":0,"options":["辅酶与辅基都是酶的辅助因子","辅酶以非共价键与酶蛋白疏松结合","辅基常以共价键与酶蛋白牢固结合","不论辅酶或辅基都可以用透析或超滤的方法除去","辅酶和辅基的主要差别在于它们与酶蛋白结合的紧密程度不同"]},{"n":21,"type":"pg","question":"下列关于酶的活性中心的论述，错误的是","pts":1,"sec":0,"options":["酶分子中的各种化学基团不一定都与酶活性有关","活性中心以外的必需基团与维持酶的特定空间构象有关","活性中心的结合基团与底物结合形成酶-底物复合物","活性中心的催化基团可以催化底物发生反应，转变为产物","与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心"]},{"n":22,"type":"pg","question":"酶原没有活性是因为","pts":1,"sec":0,"options":["缺乏辅酶或辅基","活性中心未形成或未暴露","酶原是普通的蛋白质","是已经变性的蛋白质","酶蛋白亚基不全"]},{"n":23,"type":"pg","question":"关于酶的辅基的正确叙述是","pts":1,"sec":0,"options":["是一种结合蛋白质","与酶蛋白的结合比较疏松","由活性中心的若干氨基酸残基组成","决定酶的专一性，不参与基团传递","一般不能用透析或超滤的方法与酶蛋白分开"]},{"n":24,"type":"pg","question":"全酶是指","pts":1,"sec":0,"options":["酶-底物复合物","酶-抑制剂复合物","酶蛋白-辅助因子复合物","酶-别构剂复合物","酶的无活性前体"]},{"n":25,"type":"pg","question":"关于胆碱酯酶的描述不正确的是","pts":1,"sec":0,"options":["是催化乙酰胆碱水解的酶","属典型的巯基酶","可受有机磷化合物抑制","该酶失活，可造成乙酰胆碱在体内过多堆积而中毒","有机磷导致的该酶失活可用解磷定解救"]},{"n":26,"type":"pg","question":"根据抑制剂与酶结合的紧密程度不同，抑制作用可以分为以下哪两大类？","pts":1,"sec":0,"options":["竞争性抑制和非竞争性抑制","混合性抑制和反竞争性抑制","可逆性抑制和不可逆性抑制","竞争性抑制和反竞争性抑制","可逆性抑制和非竞争性抑制"]},{"n":27,"type":"pg","question":"酶原激活一般是使酶原蛋白中哪种化学键断裂？","pts":1,"sec":0,"options":["盐键","范德瓦尔斯力","二硫键","氢键","肽键"]},{"n":28,"type":"pg","question":"影响酶促反应速度的因素不包括","pts":1,"sec":0,"options":["底物浓度","酶的浓度","反应环境的pH","反应温度","酶原的浓度"]},{"n":29,"type":"pg","question":"有关酶与温度的关系，叙述错误的是","pts":1,"sec":0,"options":["最适温度不是酶的特征性常数","酶的最适温度与反应时间有关","低温可降低酶的活性但不使酶破坏，温度回升时酶又恢复活性","从生物组织中提取酶时应在低温下操作","酶蛋白易变性，所以反应都应该在低温中进行"]},{"n":30,"type":"pg","question":"关于pH对酶促反应速度影响的论述，错误的是","pts":1,"sec":0,"options":["pH影响酶、底物或辅助因子的解离度，从而影响酶促反应速度","最适pH是酶的特征性常数","最适pH不是酶的特征性常数","pH过高或过低可使酶发生变性","最适pH是酶促反应速度最大时的环境pH"]},{"n":31,"type":"pg","question":"下列哪种离子能激活唾液淀粉酶的活性？","pts":1,"sec":0,"options":["Zn²⁺","Mg²⁺","K⁺","CN⁻","Cl⁻"]},{"n":32,"type":"pg","question":"关于关键酶叙述错误的是","pts":1,"sec":0,"options":["也称调节酶","催化单向反应且速度较慢","调节该酶活性，可以影响代谢速度甚至改变代谢方向","因为催化的是单向反应，因此速度很快","可以通过调节酶结构或酶含量来影响关键酶的活性"]},{"n":33,"type":"pg","question":"酶的活性中心是指","pts":1,"sec":0,"options":["整个酶分子的中心部位","酶蛋白与辅酶结合的部位","酶发挥催化作用的部位","酶分子表面具有解离基团的部位","酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位"]},{"n":34,"type":"pg","question":"磺胺类药物的结构类似物是","pts":1,"sec":0,"options":["对氨基苯甲酸","二氢叶酸","四氢叶酸","叶酸","嘧啶"]},{"n":35,"type":"pg","question":"有机磷杀虫剂对胆碱酯酶的抑制作用属于","pts":1,"sec":0,"options":["可逆性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":36,"type":"pg","question":"丙二酸对琥珀酸脱氢酶的抑制作用属于","pts":1,"sec":0,"options":["非特异性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":37,"type":"pg","question":"竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":38,"type":"pg","question":"有关竞争性抑制剂的论述，错误的是","pts":1,"sec":0,"options":["在结构上与底物相似","与酶的活性中心相结合","与酶的结合是可逆的","抑制程度只与抑制剂的浓度有关","与酶非共价结合"]},{"n":39,"type":"pg","question":"下列哪种抑制作用属于竞争性抑制作用？","pts":1,"sec":0,"options":["砷化合物对巯基酶的抑制作用","敌敌畏对胆碱酯酶的抑制作用","磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","氰化物对细胞色素氧化酶的抑制作用","重金属盐对某些酶的抑制作用"]},{"n":40,"type":"pg","question":"有机磷农药中毒时，下列哪一种酶受到抑制？","pts":1,"sec":0,"options":["己糖激酶","碳酸酐酶","胆碱酯酶","乳酸脱氢酶","含酐基的酶"]},{"n":41,"type":"pg","question":"非竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":42,"type":"pgk","question":"能在酶促反应中传递氢的是","pts":2,"sec":1,"options":["FAD","CoA","NAD⁺","NADP⁺","FMN"]},{"n":43,"type":"pgk","question":"影响酶促反应速度的因素有","pts":2,"sec":1,"options":["抑制剂","激活剂","pH","温度","底物浓度"]},{"n":44,"type":"pgk","question":"金属离子作为酶的辅助因子，其作用是","pts":2,"sec":1,"options":["稳定酶蛋白活性构象","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子","决定酶催化的专一性"]},{"n":45,"type":"pgk","question":"被有机磷抑制的酶或抑制类型是","pts":2,"sec":1,"options":["不可逆性抑制","竞争性抑制","胆碱酯酶","二氢叶酸合成酶","胆碱乙酰化酶"]},{"n":46,"type":"pgk","question":"酶原激活的生理意义在于","pts":2,"sec":1,"options":["避免活性酶过多而浪费酶蛋白","避免对细胞进行自身消化","保证酶能在特定部位发挥作用","保证细胞能产生更多更好的酶","利于在体内储备酶"]},{"n":47,"type":"pgk","question":"非竞争性抑制的特点为","pts":2,"sec":1,"options":["底物和抑制剂可同时与酶的不同部位相结合","抑制程度只取决于[1]","增加[S]不能去除抑制作用","Km值增大，Vm值降低","抑制剂与底物的结构不相似"]},{"n":48,"type":"pgk","question":"对酶促化学修饰调节的论述，正确的是","pts":2,"sec":1,"options":["是快速调节酶活性的方式之一","呈现级联式，快速、放大效应","最常见的是磷酸化修饰","-使酶蛋白发生共价键的变化","酶的两种形式的互变受另外不同的酶所催化"]},{"n":49,"type":"pgk","question":"酶与一般催化剂的不同点在于","pts":2,"sec":1,"options":["酶可改变反应平衡常数","具有高度催化效率","对反应环境高度不稳定","具有高度专一性","酶活力的可调性"]}]};
+const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
+const KEY = [{"explanation":"答案：酶是活细胞产生的具有催化作用的蛋白质","display":"C. 酶是活细胞产生的具有催化作用的蛋白质","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第1题 (hlm. 32)","answer":2},{"explanation":"答案：酶的活性中心中都含有催化基团","display":"C. 酶的活性中心中都含有催化基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第2题 (hlm. 32)","answer":2},{"explanation":"答案：酶蛋白的空间结构遭到破坏","display":"D. 酶蛋白的空间结构遭到破坏","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第3题 (hlm. 32)","answer":3},{"explanation":"答案：在反应中参与传递氢原子、电子或某些基团","display":"D. 在反应中参与传递氢原子、电子或某些基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第4题 (hlm. 33)","answer":3},{"explanation":"答案：可在任意温度下进行","display":"D. 可在任意温度下进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第5题 (hlm. 33)","answer":3},{"explanation":"答案：大大降低反应所需的活化能","display":"A. 大大降低反应所需的活化能","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第6题 (hlm. 33)","answer":0},{"explanation":"答案：酶对其所催化的底物有特异的选择性","display":"B. 酶对其所催化的底物有特异的选择性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第7题 (hlm. 33)","answer":1},{"explanation":"答案：影响酶促反应速度的因素","display":"E. 影响酶促反应速度的因素","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第8题 (hlm. 33)","answer":4},{"explanation":"答案：LDH₁","display":"A. LDH₁","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第9题 (hlm. 33)","answer":0},{"explanation":"答案：磷酸化","display":"E. 磷酸化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第10题 (hlm. 34)","answer":4},{"explanation":"答案：具有高度特异性","display":"D. 具有高度特异性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第11题 (hlm. 34)","answer":3},{"explanation":"答案：初态底物分子转变为活化分子所需的能量","display":"A. 初态底物分子转变为活化分子所需的能量","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第12题 (hlm. 34)","answer":0},{"explanation":"答案：中和阳离子","display":"B. 中和阳离子","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第13题 (hlm. 34)","answer":1},{"explanation":"答案：它们对同一底物有不同的K值","display":"D. 它们对同一底物有不同的K值","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第14题 (hlm. 34)","answer":3},{"explanation":"答案：酶和底物的构象都发生变化","display":"D. 酶和底物的构象都发生变化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第15题 (hlm. 35)","answer":3},{"explanation":"答案：一种酶蛋白只能与一种辅助因子结合成特异性的全酶","display":"C. 一种酶蛋白只能与一种辅助因子结合成特异性的全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第16题 (hlm. 35)","answer":2},{"explanation":"答案：全酶","display":"B. 全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第17题 (hlm. 35)","answer":1},{"explanation":"答案：一种辅助因子只能与一种酶蛋白结合形成全酶","display":"C. 一种辅助因子只能与一种酶蛋白结合形成全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第18题 (hlm. 35)","answer":2},{"explanation":"答案：酶蛋白","display":"C. 酶蛋白","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第19题 (hlm. 35)","answer":2},{"explanation":"答案：不论辅酶或辅基都可以用透析或超滤的方法除去","display":"D. 不论辅酶或辅基都可以用透析或超滤的方法除去","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第20题 (hlm. 35)","answer":3},{"explanation":"答案：与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心","display":"E. 与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第21题 (hlm. 36)","answer":4},{"explanation":"答案：活性中心未形成或未暴露","display":"B. 活性中心未形成或未暴露","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第22题 (hlm. 36)","answer":1},{"explanation":"答案：一般不能用透析或超滤的方法与酶蛋白分开","display":"E. 一般不能用透析或超滤的方法与酶蛋白分开","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第23题 (hlm. 36)","answer":4},{"explanation":"答案：酶蛋白-辅助因子复合物","display":"C. 酶蛋白-辅助因子复合物","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第24题 (hlm. 36)","answer":2},{"explanation":"答案：属典型的巯基酶","display":"B. 属典型的巯基酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第25题 (hlm. 37)","answer":1},{"explanation":"答案：可逆性抑制和不可逆性抑制","display":"C. 可逆性抑制和不可逆性抑制","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第26题 (hlm. 37)","answer":2},{"explanation":"答案：肽键","display":"E. 肽键","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第27题 (hlm. 37)","answer":4},{"explanation":"答案：酶原的浓度","display":"E. 酶原的浓度","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第28题 (hlm. 37)","answer":4},{"explanation":"答案：酶蛋白易变性，所以反应都应该在低温中进行","display":"E. 酶蛋白易变性，所以反应都应该在低温中进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第29题 (hlm. 37)","answer":4},{"explanation":"答案：最适pH是酶的特征性常数","display":"B. 最适pH是酶的特征性常数","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第30题 (hlm. 38)","answer":1},{"explanation":"答案：Cl⁻","display":"E. Cl⁻","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第31题 (hlm. 38)","answer":4},{"explanation":"答案：因为催化的是单向反应，因此速度很快","display":"D. 因为催化的是单向反应，因此速度很快","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第32题 (hlm. 38)","answer":3},{"explanation":"答案：酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位","display":"E. 酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第33题 (hlm. 38)","answer":4},{"explanation":"答案：对氨基苯甲酸","display":"A. 对氨基苯甲酸","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第34题 (hlm. 38)","answer":0},{"explanation":"答案：不可逆性抑制作用","display":"E. 不可逆性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第35题 (hlm. 38)","answer":4},{"explanation":"答案：竞争性抑制作用","display":"B. 竞争性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第36题 (hlm. 39)","answer":1},{"explanation":"答案：Km↑，Vmax不变","display":"A. Km↑，Vmax不变","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第37题 (hlm. 39)","answer":0},{"explanation":"答案：抑制程度只与抑制剂的浓度有关","display":"D. 抑制程度只与抑制剂的浓度有关","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第38题 (hlm. 39)","answer":3},{"explanation":"答案：磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","display":"C. 磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第39题 (hlm. 39)","answer":2},{"explanation":"答案：胆碱酯酶","display":"C. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第40题 (hlm. 39)","answer":2},{"explanation":"答案：Km不变，Vmax↓","display":"C. Km不变，Vmax↓","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第41题 (hlm. 39)","answer":2},{"explanation":"答案：FAD；NAD⁺；NADP⁺；FMN","display":"A. FAD\nC. NAD⁺\nD. NADP⁺\nE. FMN","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第1题 (hlm. 40)","answer":[0,2,3,4]},{"explanation":"答案：抑制剂；激活剂；pH；温度；底物浓度","display":"A. 抑制剂\nB. 激活剂\nC. pH\nD. 温度\nE. 底物浓度","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第2题 (hlm. 40)","answer":[0,1,2,3,4]},{"explanation":"答案：稳定酶蛋白活性构象；参与构成酶的活性中心；连接酶和底物的桥梁；中和阴离子","display":"A. 稳定酶蛋白活性构象\nB. 参与构成酶的活性中心\nC. 连接酶和底物的桥梁\nD. 中和阴离子","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第3题 (hlm. 40)","answer":[0,1,2,3]},{"explanation":"答案：不可逆性抑制；胆碱酯酶","display":"A. 不可逆性抑制\nC. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第4题 (hlm. 40)","answer":[0,2]},{"explanation":"答案：避免活性酶过多而浪费酶蛋白；避免对细胞进行自身消化；保证酶能在特定部位发挥作用；利于在体内储备酶","display":"A. 避免活性酶过多而浪费酶蛋白\nB. 避免对细胞进行自身消化\nC. 保证酶能在特定部位发挥作用\nE. 利于在体内储备酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第5题 (hlm. 40)","answer":[0,1,2,4]},{"explanation":"答案：底物和抑制剂可同时与酶的不同部位相结合；抑制程度只取决于[1]；增加[S]不能去除抑制作用；抑制剂与底物的结构不相似","display":"A. 底物和抑制剂可同时与酶的不同部位相结合\nB. 抑制程度只取决于[1]\nC. 增加[S]不能去除抑制作用\nE. 抑制剂与底物的结构不相似","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第6题 (hlm. 40)","answer":[0,1,2,4]},{"explanation":"答案：是快速调节酶活性的方式之一；呈现级联式，快速、放大效应；最常见的是磷酸化修饰；-使酶蛋白发生共价键的变化；酶的两种形式的互变受另外不同的酶所催化","display":"A. 是快速调节酶活性的方式之一\nB. 呈现级联式，快速、放大效应\nC. 最常见的是磷酸化修饰\nD. -使酶蛋白发生共价键的变化\nE. 酶的两种形式的互变受另外不同的酶所催化","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第7题 (hlm. 41)","answer":[0,1,2,3,4]},{"explanation":"答案：具有高度催化效率；对反应环境高度不稳定；具有高度专一性；酶活力的可调性","display":"B. 具有高度催化效率\nC. 对反应环境高度不稳定\nD. 具有高度专一性\nE. 酶活力的可调性","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第8题 (hlm. 41)","answer":[1,2,3,4]}];
+const LETTERS = "ABCDEFGHIJ";
+const OPEN = ["istilah", "singkat", "uraian"];
+function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
+// New random order of options on every attempt; values keep the original index.
+function shuffled(n) {
+const a = [...Array(n).keys()];
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
+}
+function shownLetter(q, orig) { return LETTERS[q._perm.indexOf(orig)]; }
+function rightLetter(q, orig) { return LETTERS[q._rperm.indexOf(orig)]; }
+function keyText(q, k) {
+if (isSingle(q)) return shownLetter(q, k.answer) + ". " + q.options[k.answer];
+if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) - q._perm.indexOf(y))
+.map(i => shownLetter(q, i) + ". " + q.options[i]).join("\n");
+if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
+return k.display;
+}
+let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
+const HKEY = "bankKuisHistory";
+// Save each attempt in this browser so the bank home page can draw daily progress.
+function saveHistory(t) {
+try {
+const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+const parts = location.pathname.split("/").filter(Boolean);
+const file = parts[parts.length - 1] || "";
+const subj = parts.length >= 2 ? parts[parts.length - 2] : "";
+let e = attemptId && h.find(x => x.id === attemptId);
+if (!e) {
+attemptId = Date.now();
+e = {id: attemptId, t: new Date().toISOString(), title: D.title, subj, file};
+h.push(e);
+}
+e.pct = Math.round(t.earned / t.max * 100); e.earned = fmt(t.earned); e.max = t.max;
+localStorage.setItem(HKEY, JSON.stringify(h.slice(-3000)));
+} catch (err) {}
+}
+function el(tag, cls, text) {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text != null) e.textContent = text;
+return e;
+}
+function norm(s) {
+return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
+}
+function fmt(x) { return Math.round(x * 10) / 10; }
+function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function render() {
+const app = document.getElementById("app");
+app.innerHTML = "";
+submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
+const hero = el("div", "hero");
+hero.appendChild(el("div", "band"));
+const hin = el("div", "hin");
+const eyebrow = [D.subject, D.level].filter(Boolean).join(" · ");
+if (eyebrow) hin.appendChild(el("div", "eyebrow", eyebrow));
+hin.appendChild(el("h1", null, D.title));
+const chips = el("div", "chips");
+const totalPts = D.questions.reduce((s, q) => s + q.pts, 0);
+chips.appendChild(el("span", "chip", L.count + ": " + D.questions.length));
+chips.appendChild(el("span", "chip", L.total + ": " + totalPts + " " + L.points_word));
+hin.appendChild(chips);
+if (D.instructions) {
+const ins = el("div", "instr");
+ins.appendChild(el("b", null, L.instructions + ": "));
+ins.appendChild(document.createTextNode(D.instructions));
+hin.appendChild(ins);
+}
+hero.appendChild(hin);
+app.appendChild(hero);
+const score = el("div"); score.id = "score"; app.appendChild(score);
+const bar = el("div", "bar");
+const prog = el("div", "prog");
+const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
+const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
+prog.appendChild(ptxt); prog.appendChild(track);
+const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
+bar.appendChild(prog); bar.appendChild(sub);
+app.appendChild(bar);
+const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
+let curSec = -1;
+for (const q of D.questions) {
+if (q.sec !== curSec) {
+curSec = q.sec;
+const s = D.sections[curSec];
+const qs = D.questions.filter(x => x.sec === curSec);
+const head = el("div", "sec");
+head.appendChild(el("h2", null, s.title));
+head.appendChild(el("span", "sm", fill(L.sec_summary, {n: qs.length, p: qs.reduce((a, x) => a + x.pts, 0)})));
+app.appendChild(head);
+const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
+if (hint) app.appendChild(el("div", "hint", hint));
+}
+app.appendChild(renderQ(q));
+}
+const bottom = el("div", "srow-submit");
+const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
+bottom.appendChild(sub2);
+app.appendChild(bottom);
+app.appendChild(renderAI());
+if (!app.dataset.bound) {
+app.addEventListener("input", updateProgress);
+app.addEventListener("change", updateProgress);
+app.dataset.bound = "1";
+}
+updateProgress();
+}
+function option(type, name, value, mark, text) {
+const lab = el("label", "opt" + (type === "pgk" ? " multi" : ""));
+const inp = el("input"); inp.type = type === "pgk" ? "checkbox" : "radio"; inp.name = name; inp.value = value;
+lab.appendChild(inp);
+lab.appendChild(el("span", "ltr", mark));
+lab.appendChild(el("span", null, text));
+return lab;
+}
+function renderQ(q) {
+const box = el("div", "q"); box.id = "q" + q.n;
+const qh = el("div", "qh");
+qh.appendChild(el("span", "qn", String(q.n)));
+qh.appendChild(el("div", "qt", q.question));
+qh.appendChild(el("span", "pts", q.pts + " " + L.points_word));
+box.appendChild(qh);
+const body = el("div", "qb");
+const name = "q" + q.n;
+if (isSingle(q) || q.type === "pgk") {
+q._perm = shuffled(q.options.length);
+q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
+} else if (q.type === "bs") {
+const row = el("div", "bsrow");
+row.appendChild(option("bs", name, "1", "✓", L.true));
+row.appendChild(option("bs", name, "0", "✗", L.false));
+body.appendChild(row);
+} else if (q.type === "isian") {
+const inp = el("input"); inp.type = "text"; inp.name = name;
+body.appendChild(inp);
+} else if (q.type === "jodoh") {
+q._rperm = shuffled(q.right.length);
+const rl = el("div", "rlist");
+q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
+body.appendChild(rl);
+q.left.forEach((lft, i) => {
+const row = el("div", "mrow");
+row.appendChild(el("span", "lft", (i + 1) + ". " + lft));
+const sel = el("select"); sel.name = name + "_" + i;
+sel.appendChild(el("option", null, "—")).value = "";
+q._rperm.forEach((orig, pos) => { const o = el("option", null, LETTERS[pos]); o.value = orig; sel.appendChild(o); });
+row.appendChild(sel);
+row.appendChild(el("span", "mk"));
+body.appendChild(row);
+});
+} else {
+const ta = el("textarea"); ta.name = name; ta.rows = q.lines || 4;
+body.appendChild(ta);
+}
+box.appendChild(body);
+const res = el("div", "res"); res.style.display = "none"; box.appendChild(res);
+return box;
+}
+function getAnswer(q) {
+const name = "q" + q.n;
+if (isSingle(q)) { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? +c.value : null; }
+if (q.type === "pgk") { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => +c.value); }
+if (q.type === "bs") { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value === "1" : null; }
+if (q.type === "jodoh") { return q.left.map((_, i) => { const v = document.querySelector(`select[name="${name}_${i}"]`).value; return v === "" ? null : +v; }); }
+return (document.querySelector(`[name="${name}"]`).value || "").trim();
+}
+function isAnswered(q, a) {
+if (a == null) return false;
+if (Array.isArray(a)) return q.type === "jodoh" ? a.every(x => x != null) : a.length > 0;
+return a !== "";
+}
+function answerText(q, a) {
+if (!isAnswered(q, a) && !(q.type === "jodoh" && a && a.some(x => x != null))) return L.not_answered;
+if (isSingle(q)) return shownLetter(q, a) + ". " + q.options[a];
+if (q.type === "pgk") return a.map(i => shownLetter(q, i)).sort().join("");
+if (q.type === "bs") return a ? L.true : L.false;
+if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?" : rightLetter(q, x))).join(", ");
+return a;
+}
+function updateProgress() {
+if (submitted) return;
+const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
+const p = document.getElementById("ptxt");
+p.innerHTML = "";
+p.appendChild(document.createTextNode(L.progress + " "));
+p.appendChild(el("b", null, done + " / " + D.questions.length));
+document.getElementById("pfill").style.width = (done / D.questions.length * 100) + "%";
+}
+function grade(q, a, k) {
+if (isSingle(q)) return a === k.answer ? q.pts : 0;
+if (q.type === "bs") return a === k.answer ? q.pts : 0;
+if (q.type === "isian") return a !== "" && k.accept.includes(norm(a)) ? q.pts : 0;
+if (q.type === "pgk") {
+if (!a.length || a.some(i => !k.answer.includes(i))) return 0;
+return a.length === k.answer.length ? q.pts : q.pts / 2;
+}
+if (q.type === "jodoh") return a.filter((x, i) => x === k.answer[i]).length * q.per;
+return 0;
+}
+function status(q, earned) {
+if (OPEN.includes(q.type)) return "rev";
+if (earned >= q.pts) return "ok";
+if (earned > 0) return "part";
+return "bad";
+}
+function onSubmit() {
+if (submitted) return;
+const empty = D.questions.filter(q => !isAnswered(q, getAnswer(q))).length;
+const warn = document.getElementById("warn");
+if (empty > 0 && !confirmPending) {
+confirmPending = true;
+warn.textContent = L.unanswered.replace(/\{n\}/g, empty);
+warn.scrollIntoView({block: "center", behavior: "smooth"});
+return;
+}
+warn.textContent = "";
+submitted = true;
+K = KEY;
+document.querySelectorAll("#app input, #app select, #app textarea").forEach(e => {
+if (!e.closest("#ai")) e.disabled = true;
+});
+document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
+document.querySelector(".bar").style.display = "none";
+document.getElementById("submitBtn2").parentElement.style.display = "none";
+results = D.questions.map((q, i) => {
+const a = getAnswer(q), k = K[i];
+const earned = grade(q, a, k);
+return {q, a, k, earned, self: 0, st: status(q, earned)};
+});
+results.forEach(showResult);
+document.getElementById("ai").style.display = "block";
+fillAISelect();
+renderScore();
+if (window.openbotPage && openbotPage.setContext) {
+try { openbotPage.setContext(contextSummary()); } catch (e) {}
+}
+document.getElementById("score").scrollIntoView({block: "start", behavior: "smooth"});
+}
+function showResult(r) {
+const {q, a, k} = r;
+const box = document.getElementById("q" + q.n);
+box.classList.remove("ok", "bad", "part", "rev");
+box.classList.add(r.st);
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+const icon = {ok: "✓", bad: "✗", part: "◐", rev: "✎"}[r.st];
+const badgeText = {ok: L.correct, bad: L.wrong, part: L.partial, rev: L.review}[r.st];
+const head = el("div", "rhead");
+head.appendChild(el("span", "badge b-" + r.st, icon + " " + badgeText));
+const rp = el("span", "rpts", fmt(r.st === "rev" ? r.self : r.earned) + " / " + q.pts + " " + L.points_word);
+head.appendChild(rp);
+res.appendChild(head);
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const correctSet = isSingle(q) ? [k.answer] : q.type === "pgk" ? k.answer : [k.answer ? 0 : 1];
+const chosen = isSingle(q) ? (a == null ? [] : [a]) : q.type === "pgk" ? a : (a == null ? [] : [a ? 0 : 1]);
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (correctSet.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+}
+if (q.type === "jodoh") {
+box.querySelectorAll(".mrow").forEach((row, i) => {
+const good = a[i] === k.answer[i];
+const m = row.querySelector(".mk");
+m.className = "mk " + (good ? "ok" : "bad");
+m.textContent = good ? "✓" : "✗ → " + rightLetter(q, k.answer[i]);
+});
+}
+const yours = el("div", "kv"); yours.appendChild(el("b", null, L.yours + ":")); yours.appendChild(document.createTextNode(answerText(q, a)));
+res.appendChild(yours);
+const isOpen = OPEN.includes(q.type);
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (k.keywords && k.keywords.length) {
+// For written answers, mark which keywords the student already wrote.
+const kws = el("div", "kws");
+kws.appendChild(el("b", null, L.keywords + ":"));
+const said = isOpen ? norm(a) : "";
+k.keywords.forEach(w => {
+const hit = isOpen && said && said.includes(norm(w));
+kws.appendChild(el("span", "kw" + (isOpen ? (hit ? " hit" : " miss") : ""), (isOpen ? (hit ? "✓ " : "○ ") : "") + w));
+});
+res.appendChild(kws);
+}
+if (isOpen && k.points && k.points.length) {
+const chks = el("div", "chks");
+chks.appendChild(el("div", "kv", L.selfcheck));
+k.points.forEach(p => {
+const lab = el("label", "chk");
+const c = el("input"); c.type = "checkbox";
+c.onchange = () => {
+const n = chks.querySelectorAll("input:checked").length;
+r.self = q.pts * n / k.points.length;
+rp.textContent = fmt(r.self) + " / " + q.pts + " " + L.points_word;
+renderScore();
+};
+lab.appendChild(c); lab.appendChild(el("span", null, p));
+chks.appendChild(lab);
+});
+res.appendChild(chks);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+const ask = el("button", "qa", "✦ " + L.ask_ai);
+ask.onclick = () => {
+document.getElementById("aiSel").value = String(q.n);
+const t = document.getElementById("aiText");
+t.scrollIntoView({block: "center", behavior: "smooth"}); t.focus({preventScroll: true});
+};
+res.appendChild(ask);
+}
+function totals() {
+let earned = 0, max = 0;
+const bySec = D.sections.map(s => ({title: s.title, n: 0, ok: 0, e: 0, m: 0, open: OPEN.includes(s.type)}));
+for (const r of results) {
+const e = r.st === "rev" ? r.self : r.earned;
+earned += e; max += r.q.pts;
+const s = bySec[r.q.sec];
+s.n++; s.e += e; s.m += r.q.pts; if (r.st === "ok") s.ok++;
+}
+return {earned, max, bySec};
+}
+function renderScore() {
+const t = totals();
+saveHistory(t);
+const pct = Math.round(t.earned / t.max * 100);
+const g = pct >= 85 ? ["grade_a", "var(--ok)"] : pct >= 70 ? ["grade_b", "var(--pri)"] : pct >= 60 ? ["grade_c", "var(--warn)"] : ["grade_d", "var(--bad)"];
+const box = document.getElementById("score");
+box.style.display = "block"; box.innerHTML = "";
+box.appendChild(el("div", "band"));
+const sin = el("div", "sin");
+const sc = el("div", "sc");
+const ring = el("div", "ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", g[1]);
+const inner = el("div");
+inner.appendChild(el("div", "num", String(pct)));
+inner.appendChild(el("div", "of", "/ 100"));
+ring.appendChild(inner);
+sc.appendChild(ring);
+const info = el("div", "sinfo");
+info.appendChild(el("div", "eyebrow", L.score_title));
+const gr = el("div", "grade", L[g[0]]); gr.style.color = g[1];
+info.appendChild(gr);
+info.appendChild(el("div", "praw", fmt(t.earned) + " / " + t.max + " " + L.points_word));
+sc.appendChild(info);
+sin.appendChild(sc);
+const secs = el("div", "secs");
+t.bySec.forEach(s => {
+const row = el("div", "srow");
+row.appendChild(el("span", null, s.title));
+row.appendChild(el("span", "v", (s.open ? "✎ " : "✓ " + s.ok + "/" + s.n + "  ·  ") + fmt(s.e) + " / " + s.m));
+const b = el("div", "sbar"); const i = el("i"); i.style.width = (s.m ? s.e / s.m * 100 : 0) + "%"; b.appendChild(i);
+row.appendChild(b);
+secs.appendChild(row);
+});
+sin.appendChild(secs);
+const acts = el("div", "actions");
+if (results.some(r => r.st === "rev")) {
+const gb = el("button", "pri", "✦ " + L.grade_open); gb.onclick = askGradeOpen; acts.appendChild(gb);
+}
+const ai = el("button", null, L.ai_title); ai.onclick = () => document.getElementById("aiText").scrollIntoView({block: "center", behavior: "smooth"});
+const rt = el("button", null, "↻ " + L.retry); rt.onclick = () => { render(); window.scrollTo(0, 0); };
+acts.appendChild(ai); acts.appendChild(rt);
+sin.appendChild(acts);
+const note = el("div", "note"); note.id = "gradeNote"; sin.appendChild(note);
+box.appendChild(sin);
+}
+function contextSummary() {
+const t = totals();
+const wrong = results.filter(r => r.st === "bad" || r.st === "part").map(r => r.q.n);
+const s = `[Kuis: ${D.title}] Nilai ${Math.round(t.earned / t.max * 100)}/100 (${fmt(t.earned)}/${t.max}). ` +
+`Salah/sebagian: ${wrong.join(", ") || "-"}.`;
+return s.slice(0, 1900);
+}
+function deliver(text, noteEl) {
+if (window.openbotPage && openbotPage.sendMessage) {
+openbotPage.sendMessage(text);
+noteEl.textContent = L.ai_sent;
+return;
+}
+const manual = () => {
+noteEl.textContent = L.ai_manual;
+const ta = el("textarea"); ta.rows = 6; ta.value = text; ta.readOnly = true;
+noteEl.appendChild(ta); ta.select();
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => { noteEl.textContent = L.ai_copied; }, manual);
+} else manual();
+}
+function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+function askGradeOpen() {
+const parts = results.filter(r => r.st === "rev").map(r =>
+`Soal ${r.q.n} (${r.q.pts} poin): ${cut(r.q.question, 300)}\n` +
+`Poin penilaian: ${(r.k.points || []).join("; ") || "-"}\n` +
+`Jawabanku: ${cut(r.a, 700) || "(kosong)"}`);
+const text = `[Kuis: ${D.title}] Tolong nilai jawaban uraianku. Beri skor per soal dan masukan singkat (中文 + Bahasa Indonesia).\n\n` + parts.join("\n\n");
+deliver(text, document.getElementById("gradeNote"));
+}
+function renderAI() {
+const box = el("div"); box.id = "ai";
+const h = el("div", "aih");
+h.appendChild(el("span", "aii", "✦"));
+h.appendChild(el("span", null, L.ai_title));
+box.appendChild(h);
+const b = el("div", "aib");
+const sel = el("select"); sel.id = "aiSel";
+b.appendChild(sel);
+const ta = el("textarea"); ta.id = "aiText"; ta.rows = 3; ta.placeholder = L.ai_placeholder;
+b.appendChild(ta);
+const acts = el("div", "actions");
+const send = el("button", "pri", L.ai_send);
+const note = el("div", "note"); note.id = "aiNote";
+send.onclick = () => {
+const question = ta.value.trim();
+if (!question) { ta.focus(); return; }
+const n = sel.value;
+let text = `[Kuis: ${D.title}] ${contextSummary().replace(/^\[Kuis: [^\]]*\] /, "")}\n`;
+if (n) {
+const r = results.find(x => String(x.q.n) === n);
+text += `Soal ${n}: ${cut(r.q.question, 400)}\n`;
+if (r.q.options) text += r.q._perm.map((o, i) => LETTERS[i] + ". " + r.q.options[o]).join(" | ") + "\n";
+if (r.q.left) text += "Kiri: " + r.q.left.map((x, i) => (i + 1) + ". " + x).join(" | ") + "\nKanan: " + r.q._rperm.map((o, i) => LETTERS[i] + ". " + r.q.right[o]).join(" | ") + "\n";
+text += `Jawabanku: ${cut(answerText(r.q, r.a), 500)}\nKunci: ${cut(keyText(r.q, r.k), 400)}\n`;
+if (r.k.keywords) text += `Kata kunci: ${r.k.keywords.join(", ")}\n`;
+}
+text += `Pertanyaanku: ${question}`;
+deliver(text, note);
+};
+acts.appendChild(send);
+b.appendChild(acts);
+b.appendChild(note);
+box.appendChild(b);
+return box;
+}
+function fillAISelect() {
+const sel = document.getElementById("aiSel");
+sel.innerHTML = "";
+const g = el("option", null, L.ai_general); g.value = ""; sel.appendChild(g);
+for (const r of results) {
+const o = el("option", null, (r.st === "ok" ? "✓ " : r.st === "rev" ? "✎ " : "✗ ") + r.q.n + ". " + cut(r.q.question, 34));
+o.value = String(r.q.n); sel.appendChild(o);
+}
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>第十一章 蛋白质的分解代谢 · 选择题（习题精选）</title>
+<style>
+:root{
+--fg:var(--foreground,#0f172a);--mut:var(--muted-foreground,#64748b);--ln:var(--border,#e2e8f0);
+--cd:var(--card,#ffffff);--sub:var(--muted,#f1f5f9);--pri:var(--chart-1,#4f46e5);--pri2:#06b6d4;
+--ok:var(--success,#16a34a);--bad:var(--destructive,#dc2626);--warn:#d97706;--r:var(--radius,14px);
+--bg:var(--background,#f4f6fb);
+--sh:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 56px}
+.hero{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.band{height:6px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.hin{padding:20px 22px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 12px;font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--sub);color:var(--mut);border:1px solid var(--ln)}
+.instr{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;background:color-mix(in srgb,var(--pri) 7%,transparent);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
+.bar{position:sticky;top:8px;z-index:10;display:flex;gap:14px;align-items:center;padding:10px 10px 10px 16px;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.prog{flex:1;min-width:0}
+.ptxt{font-size:.8rem;color:var(--mut)}
+.ptxt b{color:var(--fg)}
+.track{height:6px;border-radius:99px;background:var(--sub);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);padding:8px 14px;transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{filter:brightness(1.1)}
+button.lg{padding:12px 34px;font-size:1rem;border-radius:12px}
+.srow-submit{display:flex;justify-content:center;margin:26px 0 8px}
+.warn{display:none;margin:6px 0;padding:10px 14px;border-radius:10px;font-size:.88rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.warn:not(:empty){display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 2px 4px}
+.sec h2{font-size:1.05rem;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--pri),var(--pri2))}
+.sm{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.hint{color:var(--mut);font-size:.83rem;margin:2px 2px 6px}
+.q{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.q.ok{box-shadow:inset 4px 0 0 var(--ok),var(--sh)}
+.q.bad{box-shadow:inset 4px 0 0 var(--bad),var(--sh)}
+.q.part,.q.rev{box-shadow:inset 4px 0 0 var(--warn),var(--sh)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.qt{flex:1;white-space:pre-wrap;padding-top:3px;font-weight:500}
+.pts{flex:none;font-size:.72rem;color:var(--mut);background:var(--sub);border-radius:99px;padding:2px 9px;margin-top:5px}
+.qb,.res{margin-left:42px}
+.qb{margin-top:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;margin:8px 0;border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;border:1.5px solid var(--ln);color:var(--mut);background:var(--cd);transition:all .15s}
+.opt.multi .ltr{border-radius:7px}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.opt input:checked~.ltr{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible~.ltr{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--ln)}
+.opt.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 9%,transparent)!important}
+.opt.right .ltr{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.chosen-wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.opt.chosen-wrong .ltr{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsrow .opt{margin:0}
+input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+textarea{resize:vertical;min-height:76px}
+textarea:disabled,input[type=text]:disabled,select:disabled{background:var(--sub);color:var(--fg);opacity:1}
+select{width:auto;min-width:78px;padding:6px 10px;cursor:pointer}
+select option{color:#111;background:#fff}
+.rlist{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sub);margin-bottom:8px}
+.rlist div{display:flex;gap:10px;align-items:center}
+.rlist .ltr{width:24px;height:24px;font-size:.75rem}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.mrow:last-child{border-bottom:none}
+.lft{flex:1}
+.mk{font-weight:700;font-size:.82rem;min-width:60px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.res{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:.92rem}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.b-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-part,.b-rev{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.rpts{font-size:.8rem;color:var(--mut)}
+.kv{margin:3px 0;white-space:pre-wrap}
+.kv b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:4px}
+.exp{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sub);white-space:pre-wrap;border-left:3px solid var(--pri)}
+.exp b{display:block;font-size:.76rem;letter-spacing:.03em;color:var(--pri);margin-bottom:2px}
+.src{color:var(--mut);font-size:.8rem;font-style:italic;margin-top:6px}
+.chks{margin-top:10px;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}
+.chks .kv{color:var(--mut);font-size:.84rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.chk input{margin-top:6px;accent-color:var(--pri);width:16px;height:16px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.kws b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:2px}
+.kw{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.kw.hit{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.kw.miss{color:var(--mut);background:transparent;border-style:dashed;border-color:var(--ln)}
+.qa{margin-top:10px;font-size:.8rem;padding:5px 12px;color:var(--pri)}
+#score{display:none;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#score .band{height:6px}
+.sin{padding:20px 22px}
+.sc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--pri);width:124px;height:124px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sub) 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-content:center;text-align:center}
+.num{font-size:2.1rem;font-weight:800;line-height:1}
+.of{font-size:.72rem;color:var(--mut);margin-top:2px}
+.sinfo{flex:1;min-width:200px}
+.sinfo .eyebrow{margin-bottom:2px}
+.grade{font-size:1.25rem;font-weight:750;margin:0 0 2px}
+.praw{color:var(--mut);font-size:.86rem}
+.secs{margin-top:18px;display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.85rem}
+.srow .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sbar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px;white-space:pre-wrap}
+.note textarea{margin-top:6px}
+#ai{display:none;margin:24px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 11%,transparent),transparent)}
+.aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
+.aib{padding:14px 18px}
+.aib select{width:100%;margin-bottom:10px}
+@media (max-width:560px){
+.wrap{padding:12px 10px 48px}
+.hin,.sin{padding:16px}
+h1{font-size:1.25rem}
+.q{padding:14px}
+.qb,.res{margin-left:0}
+.bar{top:4px}
+.ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"title":"第十一章 蛋白质的分解代谢 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"下列哪种氨基酸不参与蛋白质的生物合成？","pts":1,"sec":0,"options":["谷氨酰胺","半胱氨酸","脯氨酸","酪氨酸","鸟氨酸"]},{"n":2,"type":"pg","question":"蛋白质分子含氮元素的特点是","pts":1,"sec":0,"options":["平均含氮量为16%","平均含氮量为6.25%","平均含氮量为1.0%","1g氮相当于10g蛋白质","1g氮相当于16g蛋白质"]},{"n":3,"type":"pg","question":"一个人摄取55g蛋白质，经过24小时后从尿中排出15g氮，请问他处于什么状态？","pts":1,"sec":0,"options":["氮负平衡","氮正平衡","氮总平衡","无法判断","需要明确年龄后才能判断"]},{"n":4,"type":"pg","question":"氮总平衡常见于下列哪种情况？","pts":1,"sec":0,"options":["儿童、孕妇","长时间饥饿","健康成年人","康复期患者","消耗性疾病"]},{"n":5,"type":"pg","question":"我国营养学会推荐成人每天蛋白质需要量为","pts":1,"sec":0,"options":["20g","30g","30~50g","40~60 g","80 g"]},{"n":6,"type":"pg","question":"下列哪组是非必需氨基酸？","pts":1,"sec":0,"options":["亮氨酸和异亮氨酸","脯氨酸和谷氨酸","氨酸和苏氨酸","色氨酸和甲硫氨酸","赖氨酸和苯丙氨酸"]},{"n":7,"type":"pg","question":"蛋白质的营养价值取决于","pts":1,"sec":0,"options":["氨基酸的数量","氨基酸的种类","氨基酸的比例","人体对氨基酸的需要量","必需氨基酸的种类、数量和比例"]},{"n":8,"type":"pg","question":"蛋白质的互补作用是指","pts":1,"sec":0,"options":["糖和脂的混合食用，以提高营养价值","脂和蛋白质的混合食用，以提高营养价值","不同种类的蛋白质混合食用，以提高营养价值","糖和蛋白质的混合食用，以提高营养价值","糖、脂和蛋白质的混合食用，以提高营养价值"]},{"n":9,"type":"pg","question":"健康成年人每天摄人的蛋白质主要用于","pts":1,"sec":0,"options":["氧化供能","维持组织蛋白的更新","合成脂肪","合成糖类","合成DNA"]},{"n":10,"type":"pg","question":"食物蛋白质的腐败作用","pts":1,"sec":0,"options":["是由于肠道细菌的作用","生成的产物全部有毒","绝大部分产物被肠道吸收","腐败作用产生的毒性产物不能在体内解毒","肝功能障碍时腐败产物对机体无影响"]},{"n":11,"type":"pg","question":"蛋白质腐败作用产生的胺类进人脑组织生成的假神经递质是","pts":1,"sec":0,"options":["肾上腺素","多巴胺","β-羟酪胺","去甲肾上腺素","褪黑素"]},{"n":12,"type":"pg","question":"体内最重要的脱氨基方式是","pts":1,"sec":0,"options":["氧化脱氨基","氨基转移","联合脱氨基","还原脱氨基","直接脱氨基"]},{"n":13,"type":"pg","question":"对转氨基作用的描述正确的是","pts":1,"sec":0,"options":["反应是不可逆的","只在心肌和肝脏中进行","反应需要ATP","反应产物是NH","需要吡哆醛磷酸和吡哆胺磷酸作为转氨酶的辅酶"]},{"n":14,"type":"pg","question":"通过转氨基作用可以产生","pts":1,"sec":0,"options":["非必需氨基酸","必需氨基酸","NH","尿素","吡哆醛磷酸"]},{"n":15,"type":"pg","question":"在谷丙转氨酶和下列哪一个酶的连续作用下，才能产生游离氨？","pts":1,"sec":0,"options":["α-酮戊二酸脱氢酶","L-谷氨酸脱氢酶","谷氨酰胺合成酶","谷氨酰胺酶","谷氨酸脱氨酶"]},{"n":16,"type":"pg","question":"参与联合脱氨基作用的辅酶是","pts":1,"sec":0,"options":["NADP⁺","吡哆醛磷酸及吡哆胺磷酸","FAD","生物素","TPP"]},{"n":17,"type":"pg","question":"鸟氨酸循环的重要意义是","pts":1,"sec":0,"options":["促进氨基酸脱氨基","解除氨毒","促进氨的转运","合成尿酸","促进氨基酸的吸收"]},{"n":18,"type":"pg","question":"转氨酶的辅酶含有下列哪种维生素？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素B₆","维生素B₁₂","维生素PP"]},{"n":19,"type":"pg","question":"下列哪种组织内ALT活性最高？","pts":1,"sec":0,"options":["骨骼肌","心肌","肾脏","肝脏","脑组织"]},{"n":20,"type":"pg","question":"下列哪种组织内AST活性最高？","pts":1,"sec":0,"options":["骨骼肌","心肌","肾脏","肝脏","脑组织"]},{"n":21,"type":"pg","question":"在肌肉组织中，氨基酸脱氨基的主要方式是","pts":1,"sec":0,"options":["转氨基作用联合嘌呤核苷酸循环","氧化脱氨基作用","转氨基作用","直接脱氨基作用","转氨基作用联合谷氨酸氧化脱氨基作用"]},{"n":22,"type":"pg","question":"下列血氨的主要来源中例外的是","pts":1,"sec":0,"options":["肠菌腐败作用产生氨","氨基酸脱氨基作用产生氨","酸性尿时","胺类物质氧化分解产生氨","肾小管细胞中谷氨酰胺分解产生氨"]},{"n":23,"type":"pg","question":"肾脏产生的氨主要来自","pts":1,"sec":0,"options":["氨基酸的氧化脱氨基作用","谷氨酰胺水解","尿素水解","胺的氧化分解","氨基酸的非氧化脱氨基作用"]},{"n":24,"type":"pg","question":"临床上为高血氨患者做灌肠时常用","pts":1,"sec":0,"options":["弱碱性溶液","强碱性溶液","强酸性溶液","弱酸性溶液","中性溶液"]},{"n":25,"type":"pg","question":"机体内氨的最主要代谢去路是","pts":1,"sec":0,"options":["合成嘌呤碱","合成嘧啶碱","合成非必需氨基酸","合成尿素","合成谷氨酰胺"]},{"n":26,"type":"pg","question":"肌肉中产生的氨在血液中的主要运输形式是","pts":1,"sec":0,"options":["NH","谷氨酰胺","丙氨酸","尿素","尿酸"]},{"n":27,"type":"pg","question":"在脑内，NH的主要运输形式是","pts":1,"sec":0,"options":["苯丙氨酸","丙氨酸","天冬氨酸","尿素","谷氨酰胺"]},{"n":28,"type":"pg","question":"尿素合成过程中的第一步反应产物是","pts":1,"sec":0,"options":["鸟氨酸","瓜氨酸","精氨酸","天冬氨酸","氨基甲酰磷酸"]},{"n":29,"type":"pg","question":"尿素合成过程中，尿素分子上的第2个氨基直接来源于","pts":1,"sec":0,"options":["天冬酰胺","天冬氨酸","谷氨酰胺","游离氨","鸟氨酸"]},{"n":30,"type":"pg","question":"鸟氨酸循环的亚细胞部位是","pts":1,"sec":0,"options":["细胞质和微粒体","线粒体和内质网","线粒体和微粒体","线粒体和细胞质","内质网和细胞质"]},{"n":31,"type":"pg","question":"尿素合成过程中，每合成1分子尿素消耗几个高能磷酸键？","pts":1,"sec":0,"options":["1","2","3","4","5"]},{"n":32,"type":"pg","question":"将鸟氨酸循环与三酸循环联系起来的物质是","pts":1,"sec":0,"options":["鸟氨酸","瓜氨酸","延胡索酸","天冬氨酸","精氨酸"]},{"n":33,"type":"pg","question":"血氨升高的最常见原因是","pts":1,"sec":0,"options":["脑功能障碍","肝功能障碍","肾功能障碍","碱性肥皂水灌肠","蛋白质摄入过多"]},{"n":34,"type":"pg","question":"氨中毒学说认为肝性脑病是由于NH引起脑细胞内","pts":1,"sec":0,"options":["戊糖磷酸途径障碍","糖酵解减慢","尿素合成障碍","脂肪合成障碍","三羧酸循环障碍"]},{"n":35,"type":"pg","question":"脑中氨的主要代谢去路是","pts":1,"sec":0,"options":["合成谷氨酰胺","合成尿素","合成必需氨基酸","扩散入血","合成非必需氨基酸"]},{"n":36,"type":"pg","question":"下列哪个不是α-酮酸的代谢途径？","pts":1,"sec":0,"options":["还原氨基化，合成非必需氨基酸","彻底氧化分解，生成CO₂和H₂O","转化为糖或酮体","转化为脂类物质","转化为某些必需氨基酸"]},{"n":37,"type":"pg","question":"下列哪种氨基酸脱去氨基生成的α-酮酸是三羧酸循环的中间产物？","pts":1,"sec":0,"options":["谷氨酸","丙氨酸","亮氨酸","赖氨酸","组氨酸"]},{"n":38,"type":"pg","question":"下列哪组氨基酸可使尿酮体排出量增加？","pts":1,"sec":0,"options":["精氨酸和异亮氨酸","赖氨酸和亮氨酸","氨酸和丝氨酸","苏氨酸和酪氨酸","天冬氨酸和谷氨酸"]},{"n":39,"type":"pg","question":"下列哪种氨基酸羟化、脱羧基后生成的产物能使血管收缩？","pts":1,"sec":0,"options":["瓜氨酸","色氨酸","谷氨酸","组氨酸","精氨酸"]},{"n":40,"type":"pg","question":"脑中γ-氨基丁酸是由下列哪一种氨基酸代谢产生的？","pts":1,"sec":0,"options":["甘氨酸","丝氨酸","赖氨酸","谷氨酸","组氨酸"]},{"n":41,"type":"pg","question":"下列形式中不属于一碳单位的是","pts":1,"sec":0,"options":["—CH₃","═CH₂","CO₂","═CH—","—CH═NH"]},{"n":42,"type":"pg","question":"体内转运一碳单位的载体是","pts":1,"sec":0,"options":["叶酸","SAM","四氢叶酸","生物素","二氢叶酸"]},{"n":43,"type":"pg","question":"一碳单位代谢异常可引起","pts":1,"sec":0,"options":["缺铁性贫血","地中海贫血","溶血性贫血","再生障碍性贫血","巨幼红细胞性贫血"]},{"n":44,"type":"pg","question":"影响一碳单位代谢的维生素是","pts":1,"sec":0,"options":["叶酸和泛酸","维生素B₁₂和叶酸","维生素B₆和四氢叶酸","维生素B₆和泛酸","维生素B₁和四氢叶酸"]},{"n":45,"type":"pg","question":"N—CH—FH的功能是","pts":1,"sec":0,"options":["转变为N，N1—CH—FH","提供甲基参与合成dTMP","转变为N，N—CH—FH","转变为N—CHO—FH","通过甲硫氨酸循环提供甲基，参与重要甲基化合物的合成"]},{"n":46,"type":"pg","question":"关于甲硫氨酸循环的叙述，错误的是","pts":1,"sec":0,"options":["提供活性甲基","甲硫氨酸能直接提供甲基","需要维生素B2","再生甲硫氨酸","再生游离FH"]},{"n":47,"type":"pg","question":"半胱氨酸可转变为下列哪种物质与游离胆汁酸结合生成结合胆汁酸？","pts":1,"sec":0,"options":["胱氨酸","牛磺酸","硫酸","谷氨酸","甲硫氨酸"]},{"n":48,"type":"pg","question":"半胱氨酸参与下列哪种物质的合成？","pts":1,"sec":0,"options":["甲硫氨酸","脂肪酸","核酸","谷胱甘肽","磷酸"]},{"n":49,"type":"pg","question":"下列哪种化合物不能由酪氨酸代谢转变？","pts":1,"sec":0,"options":["肾上腺素","多巴胺","甲状腺素","苯丙氨酸","黑色素"]},{"n":50,"type":"pg","question":"儿茶酚胺类物质是由下列哪种氨基酸转变生成的？","pts":1,"sec":0,"options":["谷氨酸","酪氨酸","丙氨酸","赖氨酸","色氨酸"]},{"n":51,"type":"pg","question":"苯丙氨酸羟化酶缺陷可能导致下列哪种遗传性疾病？","pts":1,"sec":0,"options":["白化病","镰状细胞贫血","苯丙酮尿症","蚕豆病","尿黑酸症"]},{"n":52,"type":"pg","question":"酪氨酸酶的缺陷可能导致下列哪种遗传性疾病？","pts":1,"sec":0,"options":["白化病","血友病","苯丙酮尿症","糖原累积症","尿黑酸症"]},{"n":53,"type":"pg","question":"缺乏甲状腺激素可引起（","pts":1,"sec":0,"options":["垂体性侏儒","软骨病","呆小症","白化病","蚕豆病"]},{"n":54,"type":"pg","question":"下列哪种循环与蛋白质分解代谢无关？","pts":1,"sec":0,"options":["鸟氨酸循环","甲硫氨酸循环","三羧酸循环","嘌呤核苷酸循环","柠檬酸-丙酮酸循环"]},{"n":55,"type":"pg","question":"氨基酸彻底氧化分解的终产物是","pts":1,"sec":0,"options":["CO₂氨","CO₂、胺","CO₂、H₂O、NH","尿素","肌酸"]},{"n":56,"type":"pg","question":"下列哪种物质是糖、脂类和氨基酸三者代谢的重要交叉点？","pts":1,"sec":0,"options":["琥珀酸","延胡索酸","乙酰辅酶A","丙酮酸","柠檬酸"]},{"n":57,"type":"pgk","question":"下列氨基酸中哪些是必需氨基酸？","pts":2,"sec":1,"options":["苯丙氨酸","丙氨酸","酪氨酸","氨酸","亮氨酸"]},{"n":58,"type":"pgk","question":"肠道内与消化蛋白质有关的酶有","pts":2,"sec":1,"options":["胃蛋白酶","胰蛋白酶","糜蛋白酶","弹性蛋白酶","肠激酶"]},{"n":59,"type":"pgk","question":"体内氨基酸的来源主要有","pts":2,"sec":1,"options":["肾脏产生的","食物蛋白消化吸收的","组织蛋白分解的","肠道腐败产生的","机体合成非必需氨基酸"]},{"n":60,"type":"pgk","question":"体内氨基酸的代谢去路主要有","pts":2,"sec":1,"options":["合成组织蛋白质","转变成重要的生物活性物质","合成尿素","合成尿酸","合成肌酸"]},{"n":61,"type":"pgk","question":"氨基酸的一般分解代谢是指","pts":2,"sec":1,"options":["合成组织蛋白","脱氨基作用","脱羧基作用","合成活性物质","氨基转移作用"]},{"n":62,"type":"pgk","question":"联合脱氨基作用是将下列哪两个反应联合起来进行的？","pts":2,"sec":1,"options":["还原脱氨基","转氨基作用","直接脱氨基","脱水脱氨基","谷氨酸的氧化脱氨基"]},{"n":63,"type":"pgk","question":"对转氨基联合氧化脱氨基作用的正确叙述是","pts":2,"sec":1,"options":["主要在肝、肾组织中进行","是产生游离氨的主要方式","不需任何辅酶参与","逆过程可以合成非必需氨基酸","需要消耗高能化合物"]},{"n":64,"type":"pgk","question":"下列反应中哪些不能产生游离氨？","pts":2,"sec":1,"options":["氧化脱氨基作用","转氨基作用","联合脱氨基作用","嘌呤核苷酸循环","谷丙转氨酶催化的反应"]},{"n":65,"type":"pgk","question":"机体内血氨可以来自","pts":2,"sec":1,"options":["肠道内蛋白质的腐败作用","胺类物质的氧化分解","氨基酸的脱氨基作用","肾小管细胞内谷氨酰胺的分解","血红素分解"]},{"n":66,"type":"pgk","question":"氨的代谢去路有","pts":2,"sec":1,"options":["合成尿素","合成非必需氨基酸","合成谷氨酰胺","合成尿酸","合成嘌呤、嘧啶"]},{"n":67,"type":"pgk","question":"参与血氨运输的主要物质是","pts":2,"sec":1,"options":["丙氨酸","草酰乙酸","谷氨酰胺","天冬氨酸","天冬酰胺"]},{"n":68,"type":"pgk","question":"参与鸟氨酸循环的氨基酸有","pts":2,"sec":1,"options":["鸟氨酸","瓜氨酸","精氨酸","赖氨酸","谷氨酰胺"]},{"n":69,"type":"pgk","question":"尿素分子中的两个氮原子分别来自","pts":2,"sec":1,"options":["鸟氨酸","游离氨","天冬氨酸","瓜氨酸","精氨酸"]},{"n":70,"type":"pgk","question":"下列哪些反应在线粒体内进行？","pts":2,"sec":1,"options":["氨基甲酰磷酸的生成","鸟氨酸与氨基甲酰磷酸的反应","瓜氨酸与天冬氨酸的反应","精氨酸代琥珀酸裂解反应","精氨酸水解为尿素的反应"]},{"n":71,"type":"pgk","question":"α-酮酸在体内可参与","pts":2,"sec":1,"options":["生成葡萄糖","生成亚油酸","生成脂肪","生成酮体","生成甲硫氨酸"]},{"n":72,"type":"pgk","question":"关于谷氨酰胺叙述正确的是","pts":2,"sec":1,"options":["是合成蛋白质的20种氨基酸之一","只在肝脏合成","是脑内暂时固定氨的方式","是暂时解氨毒的一种方式","参与嘌呤、嘧啶的合成"]},{"n":73,"type":"pgk","question":"5-羟色胺有下列哪些重要作用？","pts":2,"sec":1,"options":["在脑内是一种抑制性神经递质","在松果体转变为褪黑激素","在外周是一种强烈的血管收缩剂","可代谢转变为其他重要胺类","可使血管扩张"]},{"n":74,"type":"pgk","question":"下列关于牛磺酸的叙述，正确的是","pts":2,"sec":1,"options":["由半胱氨酸氧化脱羧基生成","参与胆汁酸盐的生成","是抑制性神经递质","由半胱氨酸氧化脱氨基生成","是兴奋性神经递质"]},{"n":75,"type":"pgk","question":"一碳单位可参与下列哪些物质的合成？","pts":2,"sec":1,"options":["糖","脂肪","蛋白质","脱氧胸苷酸","嘌呤核苷酸"]},{"n":76,"type":"pgk","question":"参与甲硫氨酸循环的维生素是","pts":2,"sec":1,"options":["生物素","硫胺素","叶酸","泛酸","维生素B2"]}]};
+const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
+const KEY = [{"explanation":"答案：鸟氨酸","display":"E. 鸟氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第1题 (hlm. 92)","answer":4},{"explanation":"答案：平均含氮量为16%","display":"A. 平均含氮量为16%","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第2题 (hlm. 92)","answer":0},{"explanation":"答案：氮负平衡","display":"A. 氮负平衡","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第3题 (hlm. 92)","answer":0},{"explanation":"答案：健康成年人","display":"C. 健康成年人","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第4题 (hlm. 92)","answer":2},{"explanation":"答案：80 g","display":"E. 80 g","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第5题 (hlm. 92)","answer":4},{"explanation":"答案：脯氨酸和谷氨酸","display":"B. 脯氨酸和谷氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第6题 (hlm. 93)","answer":1},{"explanation":"答案：必需氨基酸的种类、数量和比例","display":"E. 必需氨基酸的种类、数量和比例","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第7题 (hlm. 93)","answer":4},{"explanation":"答案：不同种类的蛋白质混合食用，以提高营养价值","display":"C. 不同种类的蛋白质混合食用，以提高营养价值","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第8题 (hlm. 93)","answer":2},{"explanation":"答案：维持组织蛋白的更新","display":"B. 维持组织蛋白的更新","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第9题 (hlm. 93)","answer":1},{"explanation":"答案：是由于肠道细菌的作用","display":"A. 是由于肠道细菌的作用","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第10题 (hlm. 93)","answer":0},{"explanation":"答案：β-羟酪胺","display":"C. β-羟酪胺","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第11题 (hlm. 93)","answer":2},{"explanation":"答案：联合脱氨基","display":"C. 联合脱氨基","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第12题 (hlm. 94)","answer":2},{"explanation":"答案：需要吡哆醛磷酸和吡哆胺磷酸作为转氨酶的辅酶","display":"E. 需要吡哆醛磷酸和吡哆胺磷酸作为转氨酶的辅酶","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第13题 (hlm. 94)","answer":4},{"explanation":"答案：非必需氨基酸","display":"A. 非必需氨基酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第14题 (hlm. 94)","answer":0},{"explanation":"答案：L-谷氨酸脱氢酶","display":"B. L-谷氨酸脱氢酶","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第15题 (hlm. 94)","answer":1},{"explanation":"答案：吡哆醛磷酸及吡哆胺磷酸","display":"B. 吡哆醛磷酸及吡哆胺磷酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第16题 (hlm. 94)","answer":1},{"explanation":"答案：解除氨毒","display":"B. 解除氨毒","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第17题 (hlm. 94)","answer":1},{"explanation":"答案：维生素B₆","display":"C. 维生素B₆","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第18题 (hlm. 95)","answer":2},{"explanation":"答案：肝脏","display":"D. 肝脏","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第19题 (hlm. 95)","answer":3},{"explanation":"答案：心肌","display":"B. 心肌","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第20题 (hlm. 95)","answer":1},{"explanation":"答案：转氨基作用联合嘌呤核苷酸循环","display":"A. 转氨基作用联合嘌呤核苷酸循环","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第21题 (hlm. 95)","answer":0},{"explanation":"答案：酸性尿时","display":"C. 酸性尿时","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第22题 (hlm. 95)","answer":2},{"explanation":"答案：谷氨酰胺水解","display":"B. 谷氨酰胺水解","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第23题 (hlm. 95)","answer":1},{"explanation":"答案：弱酸性溶液","display":"D. 弱酸性溶液","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第24题 (hlm. 95)","answer":3},{"explanation":"答案：合成尿素","display":"D. 合成尿素","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第25题 (hlm. 96)","answer":3},{"explanation":"答案：丙氨酸","display":"C. 丙氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第26题 (hlm. 96)","answer":2},{"explanation":"答案：谷氨酰胺","display":"E. 谷氨酰胺","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第27题 (hlm. 96)","answer":4},{"explanation":"答案：氨基甲酰磷酸","display":"E. 氨基甲酰磷酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第28题 (hlm. 96)","answer":4},{"explanation":"答案：天冬氨酸","display":"B. 天冬氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第29题 (hlm. 96)","answer":1},{"explanation":"答案：线粒体和细胞质","display":"D. 线粒体和细胞质","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第30题 (hlm. 96)","answer":3},{"explanation":"答案：4","display":"D. 4","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第31题 (hlm. 96)","answer":3},{"explanation":"答案：延胡索酸","display":"C. 延胡索酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第32题 (hlm. 96)","answer":2},{"explanation":"答案：肝功能障碍","display":"B. 肝功能障碍","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第33题 (hlm. 97)","answer":1},{"explanation":"答案：三羧酸循环障碍","display":"E. 三羧酸循环障碍","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第34题 (hlm. 97)","answer":4},{"explanation":"答案：合成谷氨酰胺","display":"A. 合成谷氨酰胺","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第35题 (hlm. 97)","answer":0},{"explanation":"答案：转化为某些必需氨基酸","display":"E. 转化为某些必需氨基酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第36题 (hlm. 97)","answer":4},{"explanation":"答案：谷氨酸","display":"A. 谷氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第37题 (hlm. 97)","answer":0},{"explanation":"答案：赖氨酸和亮氨酸","display":"B. 赖氨酸和亮氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第38题 (hlm. 97)","answer":1},{"explanation":"答案：色氨酸","display":"B. 色氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第39题 (hlm. 98)","answer":1},{"explanation":"答案：谷氨酸","display":"D. 谷氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第40题 (hlm. 98)","answer":3},{"explanation":"答案：CO₂","display":"C. CO₂","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第41题 (hlm. 98)","answer":2},{"explanation":"答案：四氢叶酸","display":"C. 四氢叶酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第42题 (hlm. 98)","answer":2},{"explanation":"答案：巨幼红细胞性贫血","display":"E. 巨幼红细胞性贫血","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第43题 (hlm. 98)","answer":4},{"explanation":"答案：维生素B₁₂和叶酸","display":"B. 维生素B₁₂和叶酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第44题 (hlm. 98)","answer":1},{"explanation":"答案：通过甲硫氨酸循环提供甲基，参与重要甲基化合物的合成","display":"E. 通过甲硫氨酸循环提供甲基，参与重要甲基化合物的合成","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第45题 (hlm. 98)","answer":4},{"explanation":"答案：甲硫氨酸能直接提供甲基","display":"B. 甲硫氨酸能直接提供甲基","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第46题 (hlm. 99)","answer":1},{"explanation":"答案：牛磺酸","display":"B. 牛磺酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第47题 (hlm. 99)","answer":1},{"explanation":"答案：谷胱甘肽","display":"D. 谷胱甘肽","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第48题 (hlm. 99)","answer":3},{"explanation":"答案：苯丙氨酸","display":"D. 苯丙氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第49题 (hlm. 99)","answer":3},{"explanation":"答案：酪氨酸","display":"B. 酪氨酸","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第50题 (hlm. 99)","answer":1},{"explanation":"答案：苯丙酮尿症","display":"C. 苯丙酮尿症","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第51题 (hlm. 99)","answer":2},{"explanation":"答案：白化病","display":"A. 白化病","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第52题 (hlm. 100)","answer":0},{"explanation":"答案：呆小症","display":"C. 呆小症","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第53题 (hlm. 100)","answer":2},{"explanation":"答案：柠檬酸-丙酮酸循环","display":"E. 柠檬酸-丙酮酸循环","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第54题 (hlm. 100)","answer":4},{"explanation":"答案：CO₂、H₂O、NH","display":"C. CO₂、H₂O、NH","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第55题 (hlm. 100)","answer":2},{"explanation":"答案：乙酰辅酶A","display":"C. 乙酰辅酶A","source":"《生物化学习题精选》第2版 · 第十一章 单项选择题 第56题 (hlm. 100)","answer":2},{"explanation":"答案：苯丙氨酸；氨酸；亮氨酸","display":"A. 苯丙氨酸\nD. 氨酸\nE. 亮氨酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第1题 (hlm. 100)","answer":[0,3,4]},{"explanation":"答案：胰蛋白酶；糜蛋白酶；弹性蛋白酶","display":"B. 胰蛋白酶\nC. 糜蛋白酶\nD. 弹性蛋白酶","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第2题 (hlm. 100)","answer":[1,2,3]},{"explanation":"答案：食物蛋白消化吸收的；组织蛋白分解的；机体合成非必需氨基酸","display":"B. 食物蛋白消化吸收的\nC. 组织蛋白分解的\nE. 机体合成非必需氨基酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第3题 (hlm. 101)","answer":[1,2,4]},{"explanation":"答案：合成组织蛋白质；转变成重要的生物活性物质","display":"A. 合成组织蛋白质\nB. 转变成重要的生物活性物质","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第4题 (hlm. 101)","answer":[0,1]},{"explanation":"答案：脱氨基作用；脱羧基作用","display":"B. 脱氨基作用\nC. 脱羧基作用","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第5题 (hlm. 101)","answer":[1,2]},{"explanation":"答案：转氨基作用；谷氨酸的氧化脱氨基","display":"B. 转氨基作用\nE. 谷氨酸的氧化脱氨基","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第6题 (hlm. 101)","answer":[1,4]},{"explanation":"答案：主要在肝、肾组织中进行；是产生游离氨的主要方式；逆过程可以合成非必需氨基酸","display":"A. 主要在肝、肾组织中进行\nB. 是产生游离氨的主要方式\nD. 逆过程可以合成非必需氨基酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第7题 (hlm. 101)","answer":[0,1,3]},{"explanation":"答案：转氨基作用；谷丙转氨酶催化的反应","display":"B. 转氨基作用\nE. 谷丙转氨酶催化的反应","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第8题 (hlm. 101)","answer":[1,4]},{"explanation":"答案：肠道内蛋白质的腐败作用；胺类物质的氧化分解；氨基酸的脱氨基作用；肾小管细胞内谷氨酰胺的分解","display":"A. 肠道内蛋白质的腐败作用\nB. 胺类物质的氧化分解\nC. 氨基酸的脱氨基作用\nD. 肾小管细胞内谷氨酰胺的分解","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第9题 (hlm. 102)","answer":[0,1,2,3]},{"explanation":"答案：合成尿素；合成非必需氨基酸；合成谷氨酰胺；合成嘌呤、嘧啶","display":"A. 合成尿素\nB. 合成非必需氨基酸\nC. 合成谷氨酰胺\nE. 合成嘌呤、嘧啶","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第10题 (hlm. 102)","answer":[0,1,2,4]},{"explanation":"答案：丙氨酸；谷氨酰胺","display":"A. 丙氨酸\nC. 谷氨酰胺","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第11题 (hlm. 102)","answer":[0,2]},{"explanation":"答案：鸟氨酸；瓜氨酸；精氨酸","display":"A. 鸟氨酸\nB. 瓜氨酸\nC. 精氨酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第12题 (hlm. 102)","answer":[0,1,2]},{"explanation":"答案：游离氨；天冬氨酸","display":"B. 游离氨\nC. 天冬氨酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第13题 (hlm. 102)","answer":[1,2]},{"explanation":"答案：氨基甲酰磷酸的生成；鸟氨酸与氨基甲酰磷酸的反应","display":"A. 氨基甲酰磷酸的生成\nB. 鸟氨酸与氨基甲酰磷酸的反应","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第14题 (hlm. 102)","answer":[0,1]},{"explanation":"答案：生成葡萄糖；生成脂肪；生成酮体","display":"A. 生成葡萄糖\nC. 生成脂肪\nD. 生成酮体","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第15题 (hlm. 102)","answer":[0,2,3]},{"explanation":"答案：是合成蛋白质的20种氨基酸之一；是脑内暂时固定氨的方式；是暂时解氨毒的一种方式；参与嘌呤、嘧啶的合成","display":"A. 是合成蛋白质的20种氨基酸之一\nC. 是脑内暂时固定氨的方式\nD. 是暂时解氨毒的一种方式\nE. 参与嘌呤、嘧啶的合成","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第16题 (hlm. 103)","answer":[0,2,3,4]},{"explanation":"答案：在脑内是一种抑制性神经递质；在松果体转变为褪黑激素；在外周是一种强烈的血管收缩剂","display":"A. 在脑内是一种抑制性神经递质\nB. 在松果体转变为褪黑激素\nC. 在外周是一种强烈的血管收缩剂","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第17题 (hlm. 103)","answer":[0,1,2]},{"explanation":"答案：由半胱氨酸氧化脱羧基生成；参与胆汁酸盐的生成；是抑制性神经递质","display":"A. 由半胱氨酸氧化脱羧基生成\nB. 参与胆汁酸盐的生成\nC. 是抑制性神经递质","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第18题 (hlm. 103)","answer":[0,1,2]},{"explanation":"答案：脱氧胸苷酸；嘌呤核苷酸","display":"D. 脱氧胸苷酸\nE. 嘌呤核苷酸","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第19题 (hlm. 103)","answer":[3,4]},{"explanation":"答案：叶酸；维生素B2","display":"C. 叶酸\nE. 维生素B2","source":"《生物化学习题精选》第2版 · 第十一章 多项选择题 第20题 (hlm. 103)","answer":[2,4]}];
+const LETTERS = "ABCDEFGHIJ";
+const OPEN = ["istilah", "singkat", "uraian"];
+function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
+// New random order of options on every attempt; values keep the original index.
+function shuffled(n) {
+const a = [...Array(n).keys()];
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
+}
+function shownLetter(q, orig) { return LETTERS[q._perm.indexOf(orig)]; }
+function rightLetter(q, orig) { return LETTERS[q._rperm.indexOf(orig)]; }
+function keyText(q, k) {
+if (isSingle(q)) return shownLetter(q, k.answer) + ". " + q.options[k.answer];
+if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) - q._perm.indexOf(y))
+.map(i => shownLetter(q, i) + ". " + q.options[i]).join("\n");
+if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
+return k.display;
+}
+let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
+const HKEY = "bankKuisHistory";
+// Save each attempt in this browser so the bank home page can draw daily progress.
+function saveHistory(t) {
+try {
+const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+const parts = location.pathname.split("/").filter(Boolean);
+const file = parts[parts.length - 1] || "";
+const subj = parts.length >= 2 ? parts[parts.length - 2] : "";
+let e = attemptId && h.find(x => x.id === attemptId);
+if (!e) {
+attemptId = Date.now();
+e = {id: attemptId, t: new Date().toISOString(), title: D.title, subj, file};
+h.push(e);
+}
+e.pct = Math.round(t.earned / t.max * 100); e.earned = fmt(t.earned); e.max = t.max;
+localStorage.setItem(HKEY, JSON.stringify(h.slice(-3000)));
+} catch (err) {}
+}
+function el(tag, cls, text) {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text != null) e.textContent = text;
+return e;
+}
+function norm(s) {
+return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
+}
+function fmt(x) { return Math.round(x * 10) / 10; }
+function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function render() {
+const app = document.getElementById("app");
+app.innerHTML = "";
+submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
+const hero = el("div", "hero");
+hero.appendChild(el("div", "band"));
+const hin = el("div", "hin");
+const eyebrow = [D.subject, D.level].filter(Boolean).join(" · ");
+if (eyebrow) hin.appendChild(el("div", "eyebrow", eyebrow));
+hin.appendChild(el("h1", null, D.title));
+const chips = el("div", "chips");
+const totalPts = D.questions.reduce((s, q) => s + q.pts, 0);
+chips.appendChild(el("span", "chip", L.count + ": " + D.questions.length));
+chips.appendChild(el("span", "chip", L.total + ": " + totalPts + " " + L.points_word));
+hin.appendChild(chips);
+if (D.instructions) {
+const ins = el("div", "instr");
+ins.appendChild(el("b", null, L.instructions + ": "));
+ins.appendChild(document.createTextNode(D.instructions));
+hin.appendChild(ins);
+}
+hero.appendChild(hin);
+app.appendChild(hero);
+const score = el("div"); score.id = "score"; app.appendChild(score);
+const bar = el("div", "bar");
+const prog = el("div", "prog");
+const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
+const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
+prog.appendChild(ptxt); prog.appendChild(track);
+const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
+bar.appendChild(prog); bar.appendChild(sub);
+app.appendChild(bar);
+const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
+let curSec = -1;
+for (const q of D.questions) {
+if (q.sec !== curSec) {
+curSec = q.sec;
+const s = D.sections[curSec];
+const qs = D.questions.filter(x => x.sec === curSec);
+const head = el("div", "sec");
+head.appendChild(el("h2", null, s.title));
+head.appendChild(el("span", "sm", fill(L.sec_summary, {n: qs.length, p: qs.reduce((a, x) => a + x.pts, 0)})));
+app.appendChild(head);
+const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
+if (hint) app.appendChild(el("div", "hint", hint));
+}
+app.appendChild(renderQ(q));
+}
+const bottom = el("div", "srow-submit");
+const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
+bottom.appendChild(sub2);
+app.appendChild(bottom);
+app.appendChild(renderAI());
+if (!app.dataset.bound) {
+app.addEventListener("input", updateProgress);
+app.addEventListener("change", updateProgress);
+app.dataset.bound = "1";
+}
+updateProgress();
+}
+function option(type, name, value, mark, text) {
+const lab = el("label", "opt" + (type === "pgk" ? " multi" : ""));
+const inp = el("input"); inp.type = type === "pgk" ? "checkbox" : "radio"; inp.name = name; inp.value = value;
+lab.appendChild(inp);
+lab.appendChild(el("span", "ltr", mark));
+lab.appendChild(el("span", null, text));
+return lab;
+}
+function renderQ(q) {
+const box = el("div", "q"); box.id = "q" + q.n;
+const qh = el("div", "qh");
+qh.appendChild(el("span", "qn", String(q.n)));
+qh.appendChild(el("div", "qt", q.question));
+qh.appendChild(el("span", "pts", q.pts + " " + L.points_word));
+box.appendChild(qh);
+const body = el("div", "qb");
+const name = "q" + q.n;
+if (isSingle(q) || q.type === "pgk") {
+q._perm = shuffled(q.options.length);
+q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
+} else if (q.type === "bs") {
+const row = el("div", "bsrow");
+row.appendChild(option("bs", name, "1", "✓", L.true));
+row.appendChild(option("bs", name, "0", "✗", L.false));
+body.appendChild(row);
+} else if (q.type === "isian") {
+const inp = el("input"); inp.type = "text"; inp.name = name;
+body.appendChild(inp);
+} else if (q.type === "jodoh") {
+q._rperm = shuffled(q.right.length);
+const rl = el("div", "rlist");
+q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
+body.appendChild(rl);
+q.left.forEach((lft, i) => {
+const row = el("div", "mrow");
+row.appendChild(el("span", "lft", (i + 1) + ". " + lft));
+const sel = el("select"); sel.name = name + "_" + i;
+sel.appendChild(el("option", null, "—")).value = "";
+q._rperm.forEach((orig, pos) => { const o = el("option", null, LETTERS[pos]); o.value = orig; sel.appendChild(o); });
+row.appendChild(sel);
+row.appendChild(el("span", "mk"));
+body.appendChild(row);
+});
+} else {
+const ta = el("textarea"); ta.name = name; ta.rows = q.lines || 4;
+body.appendChild(ta);
+}
+box.appendChild(body);
+const res = el("div", "res"); res.style.display = "none"; box.appendChild(res);
+return box;
+}
+function getAnswer(q) {
+const name = "q" + q.n;
+if (isSingle(q)) { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? +c.value : null; }
+if (q.type === "pgk") { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => +c.value); }
+if (q.type === "bs") { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value === "1" : null; }
+if (q.type === "jodoh") { return q.left.map((_, i) => { const v = document.querySelector(`select[name="${name}_${i}"]`).value; return v === "" ? null : +v; }); }
+return (document.querySelector(`[name="${name}"]`).value || "").trim();
+}
+function isAnswered(q, a) {
+if (a == null) return false;
+if (Array.isArray(a)) return q.type === "jodoh" ? a.every(x => x != null) : a.length > 0;
+return a !== "";
+}
+function answerText(q, a) {
+if (!isAnswered(q, a) && !(q.type === "jodoh" && a && a.some(x => x != null))) return L.not_answered;
+if (isSingle(q)) return shownLetter(q, a) + ". " + q.options[a];
+if (q.type === "pgk") return a.map(i => shownLetter(q, i)).sort().join("");
+if (q.type === "bs") return a ? L.true : L.false;
+if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?" : rightLetter(q, x))).join(", ");
+return a;
+}
+function updateProgress() {
+if (submitted) return;
+const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
+const p = document.getElementById("ptxt");
+p.innerHTML = "";
+p.appendChild(document.createTextNode(L.progress + " "));
+p.appendChild(el("b", null, done + " / " + D.questions.length));
+document.getElementById("pfill").style.width = (done / D.questions.length * 100) + "%";
+}
+function grade(q, a, k) {
+if (isSingle(q)) return a === k.answer ? q.pts : 0;
+if (q.type === "bs") return a === k.answer ? q.pts : 0;
+if (q.type === "isian") return a !== "" && k.accept.includes(norm(a)) ? q.pts : 0;
+if (q.type === "pgk") {
+if (!a.length || a.some(i => !k.answer.includes(i))) return 0;
+return a.length === k.answer.length ? q.pts : q.pts / 2;
+}
+if (q.type === "jodoh") return a.filter((x, i) => x === k.answer[i]).length * q.per;
+return 0;
+}
+function status(q, earned) {
+if (OPEN.includes(q.type)) return "rev";
+if (earned >= q.pts) return "ok";
+if (earned > 0) return "part";
+return "bad";
+}
+function onSubmit() {
+if (submitted) return;
+const empty = D.questions.filter(q => !isAnswered(q, getAnswer(q))).length;
+const warn = document.getElementById("warn");
+if (empty > 0 && !confirmPending) {
+confirmPending = true;
+warn.textContent = L.unanswered.replace(/\{n\}/g, empty);
+warn.scrollIntoView({block: "center", behavior: "smooth"});
+return;
+}
+warn.textContent = "";
+submitted = true;
+K = KEY;
+document.querySelectorAll("#app input, #app select, #app textarea").forEach(e => {
+if (!e.closest("#ai")) e.disabled = true;
+});
+document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
+document.querySelector(".bar").style.display = "none";
+document.getElementById("submitBtn2").parentElement.style.display = "none";
+results = D.questions.map((q, i) => {
+const a = getAnswer(q), k = K[i];
+const earned = grade(q, a, k);
+return {q, a, k, earned, self: 0, st: status(q, earned)};
+});
+results.forEach(showResult);
+document.getElementById("ai").style.display = "block";
+fillAISelect();
+renderScore();
+if (window.openbotPage && openbotPage.setContext) {
+try { openbotPage.setContext(contextSummary()); } catch (e) {}
+}
+document.getElementById("score").scrollIntoView({block: "start", behavior: "smooth"});
+}
+function showResult(r) {
+const {q, a, k} = r;
+const box = document.getElementById("q" + q.n);
+box.classList.remove("ok", "bad", "part", "rev");
+box.classList.add(r.st);
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+const icon = {ok: "✓", bad: "✗", part: "◐", rev: "✎"}[r.st];
+const badgeText = {ok: L.correct, bad: L.wrong, part: L.partial, rev: L.review}[r.st];
+const head = el("div", "rhead");
+head.appendChild(el("span", "badge b-" + r.st, icon + " " + badgeText));
+const rp = el("span", "rpts", fmt(r.st === "rev" ? r.self : r.earned) + " / " + q.pts + " " + L.points_word);
+head.appendChild(rp);
+res.appendChild(head);
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const correctSet = isSingle(q) ? [k.answer] : q.type === "pgk" ? k.answer : [k.answer ? 0 : 1];
+const chosen = isSingle(q) ? (a == null ? [] : [a]) : q.type === "pgk" ? a : (a == null ? [] : [a ? 0 : 1]);
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (correctSet.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+}
+if (q.type === "jodoh") {
+box.querySelectorAll(".mrow").forEach((row, i) => {
+const good = a[i] === k.answer[i];
+const m = row.querySelector(".mk");
+m.className = "mk " + (good ? "ok" : "bad");
+m.textContent = good ? "✓" : "✗ → " + rightLetter(q, k.answer[i]);
+});
+}
+const yours = el("div", "kv"); yours.appendChild(el("b", null, L.yours + ":")); yours.appendChild(document.createTextNode(answerText(q, a)));
+res.appendChild(yours);
+const isOpen = OPEN.includes(q.type);
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (k.keywords && k.keywords.length) {
+// For written answers, mark which keywords the student already wrote.
+const kws = el("div", "kws");
+kws.appendChild(el("b", null, L.keywords + ":"));
+const said = isOpen ? norm(a) : "";
+k.keywords.forEach(w => {
+const hit = isOpen && said && said.includes(norm(w));
+kws.appendChild(el("span", "kw" + (isOpen ? (hit ? " hit" : " miss") : ""), (isOpen ? (hit ? "✓ " : "○ ") : "") + w));
+});
+res.appendChild(kws);
+}
+if (isOpen && k.points && k.points.length) {
+const chks = el("div", "chks");
+chks.appendChild(el("div", "kv", L.selfcheck));
+k.points.forEach(p => {
+const lab = el("label", "chk");
+const c = el("input"); c.type = "checkbox";
+c.onchange = () => {
+const n = chks.querySelectorAll("input:checked").length;
+r.self = q.pts * n / k.points.length;
+rp.textContent = fmt(r.self) + " / " + q.pts + " " + L.points_word;
+renderScore();
+};
+lab.appendChild(c); lab.appendChild(el("span", null, p));
+chks.appendChild(lab);
+});
+res.appendChild(chks);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+const ask = el("button", "qa", "✦ " + L.ask_ai);
+ask.onclick = () => {
+document.getElementById("aiSel").value = String(q.n);
+const t = document.getElementById("aiText");
+t.scrollIntoView({block: "center", behavior: "smooth"}); t.focus({preventScroll: true});
+};
+res.appendChild(ask);
+}
+function totals() {
+let earned = 0, max = 0;
+const bySec = D.sections.map(s => ({title: s.title, n: 0, ok: 0, e: 0, m: 0, open: OPEN.includes(s.type)}));
+for (const r of results) {
+const e = r.st === "rev" ? r.self : r.earned;
+earned += e; max += r.q.pts;
+const s = bySec[r.q.sec];
+s.n++; s.e += e; s.m += r.q.pts; if (r.st === "ok") s.ok++;
+}
+return {earned, max, bySec};
+}
+function renderScore() {
+const t = totals();
+saveHistory(t);
+const pct = Math.round(t.earned / t.max * 100);
+const g = pct >= 85 ? ["grade_a", "var(--ok)"] : pct >= 70 ? ["grade_b", "var(--pri)"] : pct >= 60 ? ["grade_c", "var(--warn)"] : ["grade_d", "var(--bad)"];
+const box = document.getElementById("score");
+box.style.display = "block"; box.innerHTML = "";
+box.appendChild(el("div", "band"));
+const sin = el("div", "sin");
+const sc = el("div", "sc");
+const ring = el("div", "ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", g[1]);
+const inner = el("div");
+inner.appendChild(el("div", "num", String(pct)));
+inner.appendChild(el("div", "of", "/ 100"));
+ring.appendChild(inner);
+sc.appendChild(ring);
+const info = el("div", "sinfo");
+info.appendChild(el("div", "eyebrow", L.score_title));
+const gr = el("div", "grade", L[g[0]]); gr.style.color = g[1];
+info.appendChild(gr);
+info.appendChild(el("div", "praw", fmt(t.earned) + " / " + t.max + " " + L.points_word));
+sc.appendChild(info);
+sin.appendChild(sc);
+const secs = el("div", "secs");
+t.bySec.forEach(s => {
+const row = el("div", "srow");
+row.appendChild(el("span", null, s.title));
+row.appendChild(el("span", "v", (s.open ? "✎ " : "✓ " + s.ok + "/" + s.n + "  ·  ") + fmt(s.e) + " / " + s.m));
+const b = el("div", "sbar"); const i = el("i"); i.style.width = (s.m ? s.e / s.m * 100 : 0) + "%"; b.appendChild(i);
+row.appendChild(b);
+secs.appendChild(row);
+});
+sin.appendChild(secs);
+const acts = el("div", "actions");
+if (results.some(r => r.st === "rev")) {
+const gb = el("button", "pri", "✦ " + L.grade_open); gb.onclick = askGradeOpen; acts.appendChild(gb);
+}
+const ai = el("button", null, L.ai_title); ai.onclick = () => document.getElementById("aiText").scrollIntoView({block: "center", behavior: "smooth"});
+const rt = el("button", null, "↻ " + L.retry); rt.onclick = () => { render(); window.scrollTo(0, 0); };
+acts.appendChild(ai); acts.appendChild(rt);
+sin.appendChild(acts);
+const note = el("div", "note"); note.id = "gradeNote"; sin.appendChild(note);
+box.appendChild(sin);
+}
+function contextSummary() {
+const t = totals();
+const wrong = results.filter(r => r.st === "bad" || r.st === "part").map(r => r.q.n);
+const s = `[Kuis: ${D.title}] Nilai ${Math.round(t.earned / t.max * 100)}/100 (${fmt(t.earned)}/${t.max}). ` +
+`Salah/sebagian: ${wrong.join(", ") || "-"}.`;
+return s.slice(0, 1900);
+}
+function deliver(text, noteEl) {
+if (window.openbotPage && openbotPage.sendMessage) {
+openbotPage.sendMessage(text);
+noteEl.textContent = L.ai_sent;
+return;
+}
+const manual = () => {
+noteEl.textContent = L.ai_manual;
+const ta = el("textarea"); ta.rows = 6; ta.value = text; ta.readOnly = true;
+noteEl.appendChild(ta); ta.select();
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => { noteEl.textContent = L.ai_copied; }, manual);
+} else manual();
+}
+function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+function askGradeOpen() {
+const parts = results.filter(r => r.st === "rev").map(r =>
+`Soal ${r.q.n} (${r.q.pts} poin): ${cut(r.q.question, 300)}\n` +
+`Poin penilaian: ${(r.k.points || []).join("; ") || "-"}\n` +
+`Jawabanku: ${cut(r.a, 700) || "(kosong)"}`);
+const text = `[Kuis: ${D.title}] Tolong nilai jawaban uraianku. Beri skor per soal dan masukan singkat (中文 + Bahasa Indonesia).\n\n` + parts.join("\n\n");
+deliver(text, document.getElementById("gradeNote"));
+}
+function renderAI() {
+const box = el("div"); box.id = "ai";
+const h = el("div", "aih");
+h.appendChild(el("span", "aii", "✦"));
+h.appendChild(el("span", null, L.ai_title));
+box.appendChild(h);
+const b = el("div", "aib");
+const sel = el("select"); sel.id = "aiSel";
+b.appendChild(sel);
+const ta = el("textarea"); ta.id = "aiText"; ta.rows = 3; ta.placeholder = L.ai_placeholder;
+b.appendChild(ta);
+const acts = el("div", "actions");
+const send = el("button", "pri", L.ai_send);
+const note = el("div", "note"); note.id = "aiNote";
+send.onclick = () => {
+const question = ta.value.trim();
+if (!question) { ta.focus(); return; }
+const n = sel.value;
+let text = `[Kuis: ${D.title}] ${contextSummary().replace(/^\[Kuis: [^\]]*\] /, "")}\n`;
+if (n) {
+const r = results.find(x => String(x.q.n) === n);
+text += `Soal ${n}: ${cut(r.q.question, 400)}\n`;
+if (r.q.options) text += r.q._perm.map((o, i) => LETTERS[i] + ". " + r.q.options[o]).join(" | ") + "\n";
+if (r.q.left) text += "Kiri: " + r.q.left.map((x, i) => (i + 1) + ". " + x).join(" | ") + "\nKanan: " + r.q._rperm.map((o, i) => LETTERS[i] + ". " + r.q.right[o]).join(" | ") + "\n";
+text += `Jawabanku: ${cut(answerText(r.q, r.a), 500)}\nKunci: ${cut(keyText(r.q, r.k), 400)}\n`;
+if (r.k.keywords) text += `Kata kunci: ${r.k.keywords.join(", ")}\n`;
+}
+text += `Pertanyaanku: ${question}`;
+deliver(text, note);
+};
+acts.appendChild(send);
+b.appendChild(acts);
+b.appendChild(note);
+box.appendChild(b);
+return box;
+}
+function fillAISelect() {
+const sel = document.getElementById("aiSel");
+sel.innerHTML = "";
+const g = el("option", null, L.ai_general); g.value = ""; sel.appendChild(g);
+for (const r of results) {
+const o = el("option", null, (r.st === "ok" ? "✓ " : r.st === "rev" ? "✎ " : "✗ ") + r.q.n + ". " + cut(r.q.question, 34));
+o.value = String(r.q.n); sel.appendChild(o);
+}
+}
+render();
+</script>
+</body>
+</html>
