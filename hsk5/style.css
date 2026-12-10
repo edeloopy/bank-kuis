@@ -166,3 +166,6 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:6px 8px
 .burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
 .burst i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+
+.cardex{text-align:left;margin-top:12px}
+.reader .w.key{color:var(--pri);font-weight:700}

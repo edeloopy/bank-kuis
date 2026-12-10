@@ -157,7 +157,8 @@ async function pageReview() {
     const tag = it.learn ? h("div", null, h("span", { class: "chip warn" }, "Kata baru")) : (it.again ? h("div", null, h("span", { class: "chip" }, "Ulang lagi")) : null);
     const backSide = h("div", { class: it.learn ? "" : "hide" },
       h("div", { class: "py" }, tonedPinyin(e.p)), h("div", { class: "mn" }, e.m), !e.m && e.en ? h("div", { class: "en" }, e.en) : null,
-      h("div", { class: "row", style: "justify-content:center;margin-top:8px" }, audioBtn(it.w), h("button", { class: "icon", onclick: () => wordPopup(it.w) }, "✍ Goresan & contoh")));
+      h("div", { class: "row", style: "justify-content:center;margin-top:8px" }, audioBtn(it.w), h("button", { class: "icon", onclick: () => wordPopup(it.w) }, "✍ Goresan & detail")),
+      e.exz ? h("div", { class: "cardex" }, exampleEl(e.exz, e.exi, it.w)) : null);
     card.append(tag, hz, backSide);
     stage.append(card);
     if (S.set.autoAudio) speak(it.w);
@@ -196,7 +197,7 @@ async function pageReview() {
         } }, t, h("small", null, g === 0 ? "lagi nanti" : iv + " hari"));
       }));
     const doReveal = () => { backSide.classList.remove("hide"); reveal.classList.add("hide"); grades.classList.remove("hide"); };
-    reveal.onclick = doReveal; card.onclick = e => { if (!e.target.closest("button")) doReveal(); };
+    reveal.onclick = doReveal; card.onclick = e => { if (!e.target.closest("button, .ex")) doReveal(); };
     stage.append(reveal, grades);
   };
   const finish = () => {
@@ -911,7 +912,7 @@ function pickMode(it, allow) {
 function quizCard(w, mode, onAnswer, opts = {}) {
   const e = entry(w), t0 = Date.now();
   const card = h("div", { class: "card fc qz" }), wrap = h("div", null, card);
-  const info = () => h("div", { class: "qinfo" }, h("span", { class: "zh hz2" }, w), " ", tonedPinyin(e.p), h("div", { class: "sm" }, e.m || e.en || ""));
+  const info = () => h("div", { class: "qinfo" }, h("span", { class: "zh hz2" }, w), " ", tonedPinyin(e.p), h("div", { class: "sm" }, e.m || e.en || ""), e.exz ? h("div", { class: "cardex" }, exampleEl(e.exz, e.exi, w)) : null);
   let answered = false;
   const finish = (ok, btn) => {
     if (answered) return; answered = true;

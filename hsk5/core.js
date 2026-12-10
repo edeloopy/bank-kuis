@@ -60,7 +60,8 @@ async function loadExtra() { try { return await load("extra"); } catch (e) { ret
 let VOC = null, VMAP = null;
 async function vocab() {
   if (VOC) return VOC;
-  VOC = await load("vocab"); VMAP = new Map(VOC.map((v, i) => [v[0], { w: v[0], p: v[1], m: v[2], en: v[3], t: v[4], i }]));
+  VOC = await load("vocab"); let ex = {}; try { ex = await load("examples"); } catch (e) {}  // every HSK 5 word has its own sentence: word -> [中文, arti]
+  VMAP = new Map(VOC.map((v, i) => [v[0], { w: v[0], p: v[1], m: v[2], en: v[3], t: v[4], i, exz: (ex[v[0]] || [])[0], exi: (ex[v[0]] || [])[1] }]));
   return VOC;
 }
 
@@ -72,7 +73,7 @@ async function dict() {
   const raw = await load("dict");
   DICT = new Map();
   for (const [w, p, m, lv] of raw) if (!DICT.has(w)) DICT.set(w, { p, m, lv });
-  for (const v of VMAP.values()) DICT.set(v.w, { p: v.p, m: v.m, en: v.en, lv: 5 });
+  for (const v of VMAP.values()) DICT.set(v.w, { p: v.p, m: v.m, en: v.en, lv: 5, exz: v.exz, exi: v.exi });
   for (const [w, x] of GLOSS) DICT.set(w, Object.assign({}, DICT.get(w), x, { gl: 1 }));
   for (const [w, x] of Object.entries(S.words)) if (!DICT.has(w)) DICT.set(w, { p: x.p, m: x.m, lv: 0 });
   try { for (const c of await load("chengyu")) { CY.set(c.w, c); DICT.set(c.w, { p: c.p, m: c.m + (c.lit ? " — " + c.lit : ""), exz: c.ez, exi: c.ei, gl: 1, kind: "cy", lv: 0 }); } } catch (e) {}
@@ -90,7 +91,9 @@ function addGloss(list, isName) {
 }
 
 /* greedy longest-match segmentation */
-function segment(text) {
+function segment(text, keep) {
+  // keep: a word that must stay one piece (the word an example sentence is about)
+  if (keep && text.includes(keep)) return text.split(keep).flatMap((t, i) => [...(i ? [{ t: keep, w: 1 }] : []), ...segment(t)]);
   const out = []; let i = 0;
   while (i < text.length) {
     const c = text[i];
@@ -113,7 +116,7 @@ function reader(text, opts = {}) {
   splitSentences(text).forEach((sen, si) => {
     if (sen === "\n") { box.append(h("br")); return; }
     const s = h("span", { class: "s", "data-i": si });
-    for (const seg of segment(sen)) {
+    for (const seg of segment(sen, opts.keep)) {
       if (!seg.w) { s.append(seg.t); continue; }
       const d = DICT.get(seg.t) || {};
       const cls = ["w"]; if (d.lv === 5) cls.push("h5"); if (d.gl) cls.push("gl"); if (S.words[seg.t]) cls.push("mine");
@@ -319,9 +322,11 @@ async function wordPopup(w, ctx) {
   if (sl) body.append(h("div", { class: "ex" }, h("b", null, "Bahasa gaul: "), sl.m, h("div", { class: "sm" }, sl.note || ""), h("div", { class: "zh", style: "margin-top:4px" }, sl.ez), h("div", { class: "mut sm" }, sl.ei)));
   // example
   const exBox = h("div"); body.append(h("hr"), h("h3", null, "Contoh"), exBox);
-  if (d && d.exz && d.exz.replace(/\s/g, "") !== (ctx || "").replace(/\s/g, "")) exBox.append(exampleEl(d.exz, d.exi));
+  const own = VMAP.get(w);
+  if (own && own.exz) exBox.append(exampleEl(own.exz, own.exi, w));
+  if (d && d.exz && d.exz !== (own && own.exz) && d.exz.replace(/\s/g, "") !== (ctx || "").replace(/\s/g, "")) exBox.append(exampleEl(d.exz, d.exi, w));
   const more = await examplesFor(w, ctx);
-  for (const [z, i] of more) if (!d || z !== d.exz) exBox.append(exampleEl(z, i));
+  for (const [z, i] of more) if (!d || z !== d.exz) exBox.append(exampleEl(z, i, w));
   if (!exBox.children.length) exBox.append(h("div", { class: "mut sm" }, "Belum ada contoh lain di aplikasi."));
   const note = h("div", { class: "mut sm" });
   exBox.append(h("button", { class: "ghost sm", onclick: () => deliver(`[HSK5 · Contoh kata] Beri 2 contoh kalimat sederhana (level HSK 4–5) dengan kata 「${w}」 (${py}). Untuk tiap kalimat: 中文, pinyin, arti Indonesia. ${ctx ? "Konteks saat aku menemukannya: " + ctx : ""}`, note) }, "✨ Minta contoh lain ke AI"), note);
@@ -356,8 +361,9 @@ Jangan panjang.`;
   catch (e) { note.textContent = "AI gagal: " + (e.message || e); }
   btn.disabled = false;
 }
-function exampleEl(z, i) {
-  const r = reader(z); r.style.fontSize = "1.08rem"; r.style.lineHeight = "1.8";
+function exampleEl(z, i, hl) {
+  const r = reader(z, { keep: hl });
+  if (hl) r.querySelectorAll(".w").forEach(x => { if (x.dataset.w === hl) x.classList.add("key"); }); r.style.fontSize = "1.08rem"; r.style.lineHeight = "1.8";
   return h("div", { class: "ex" }, h("div", { class: "row sp", style: "flex-wrap:nowrap;align-items:flex-start" }, r, audioBtn(z)), i ? h("div", { class: "mut sm" }, i) : null);
 }
 
