@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第十四章 蛋白质的生物合成 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"原核生物中起始氨基酰-tRNA是","pts":1,"sec":0,"options":["fMet-tRNAMet","Met-tRNAMet","Arg- tRNAArg","leu-tRNAleu","Asn-tRNAAsn"]},{"n":2,"type":"pg","question":"与mRNA上5'-ACG-3'密码子相应的tRNA反密码子（5'→3是）","pts":1,"sec":0,"options":["CGA","IGC","CIG","CGI","GGC"]},{"n":3,"type":"pg","question":"tRNA分子具有下列哪个结构特征？","pts":1,"sec":0,"options":["密码环","有5'端-CCA-OH末端","有反密码环和5端-CCA-OH末端","有多聚A尾","有3'端的-CCA-OH末端和反密码环"]},{"n":4,"type":"pg","question":"在蛋白质生物合成中催化氨基酸之间形成肽键的酶是","pts":1,"sec":0,"options":["氨基酸合成酶","羧基肽酶","转肽酶","氨基肽酶","氨基酸连接酶"]},{"n":5,"type":"pg","question":"原核生物翻译起始复合物有下列哪些组分？","pts":1,"sec":0,"options":["DNA模板+RNA+RNA聚合酶","翻译起始因子+核糖体","核糖体+fMet-tRNAMe+mRNA","核糖体+起始-tRNA","氨基酰-tRNA合成酶"]},{"n":6,"type":"pg","question":"催化氨基酸活化的酶是","pts":1,"sec":0,"options":["氨基酸-tRNA转移酶 每","氨基酰-tRNA合成酶","氨基肽酶","氨基酸转移酶","羧基肽酶"]},{"n":7,"type":"pg","question":"蛋白质生物合成的终止信号由下列哪种因子识别？","pts":1,"sec":0,"options":["σ","RF","EF","IF","ρ"]},{"n":8,"type":"pg","question":"翻译延长阶段所需的酶是","pts":1,"sec":0,"options":["转肽酶","磷酸化酶","肽链聚合酶","氨基酰-tRNA合成酶","氨基肽酶"]},{"n":9,"type":"pg","question":"肽链延长时接受氨基酰-tRNA的部位是","pts":1,"sec":0,"options":["小亚基","大亚基","A位","P位","肽位"]},{"n":10,"type":"pg","question":"氨基酸是通过哪种化学键与tRNA结合的？","pts":1,"sec":0,"options":["肽键","磷酸酯键","酐键","酯键","氢键"]},{"n":11,"type":"pg","question":"在mRNA分子的5端，下列哪项密码子具有起始信号作用？","pts":1,"sec":0,"options":["UAA","UAG","UGA","GUA","AUG"]},{"n":12,"type":"pg","question":"在蛋白质生物合成过程中，下列不参与肽链延长的物质是","pts":1,"sec":0,"options":["转肽酶","GTP","EF-Tu、EF-Ts","IF","EF-G"]},{"n":13,"type":"pg","question":"在翻译延长阶段中，成肽是指","pts":1,"sec":0,"options":["核糖体在mRMA上移动一个密码子","下一位氨基酸-tRMA进入核糖体A位","又称为进位","将P位上的肽酰基转移到A位形成一个肽键","又称转位"]},{"n":14,"type":"pg","question":"遗传密码的摆动配对是","pts":1,"sec":0,"options":["一个氨基酸有两个或两个以上密码子","从低等生物到人类都用同一套遗传密码","mRNA上的密码子与tRNA反密码子应完全配对","线粒体翻译系统有独立的密码子","mRNA上的密码子第3位碱基与tRNA反密码子第1位碱基不严格配对"]},{"n":15,"type":"pg","question":"遗传密码子的简并性是指","pts":1,"sec":0,"options":["一些三联体密码子可缺少一个碱基","一些密码子适用于一种以上的氨基酸","一种氨基酸具有两个或两个以上密码子","密码子中有许多稀有碱基","2~3种结构近似的氨基酸共用一个密码子"]},{"n":16,"type":"pg","question":"原核生物起始复合物的沉降系数是","pts":1,"sec":0,"options":["40S","70 S","80 S","60S","30S"]},{"n":17,"type":"pg","question":"在蛋白质生物合成中，由一个游离氨基酸掺入肽链中成为氨基酸残基，需消耗高能磷酸键的个数为","pts":1,"sec":0,"options":["2","3","4","5","6"]},{"n":18,"type":"pg","question":"下列哪种氨基酸是在翻译后加工过程中形成的？","pts":1,"sec":0,"options":["甲硫氨酸","羟脯氨酸","天冬氨酸","苯丙氨酸","赖氨酸"]},{"n":19,"type":"pgk","question":"不编码任何氨基酸的密码子是","pts":2,"sec":1,"options":["AUG","UGA","UUU","UAG","UAA"]},{"n":20,"type":"pgk","question":"参与蛋白质生物合成的物质有","pts":2,"sec":1,"options":["20种氨基酸","DNA","RNA","ATP和GTP","氨基酰-tRNA合成酶"]},{"n":21,"type":"pgk","question":"参与蛋白质生物合成的酶有","pts":2,"sec":1,"options":["转位酶","转氨酶","转肽酶","RNA聚合酶","氨基酰-tRNA合成酶"]},{"n":22,"type":"pgk","question":"下列哪些步骤伴有GTP的水解？","pts":2,"sec":1,"options":["进位","氨基酸的活化","成肽","转位","核糖体与mRNA的解离"]},{"n":23,"type":"pgk","question":"原核生物蛋白质生物合成的起始，需要下列哪些物质的参与？","pts":2,"sec":1,"options":["mRNA","fMet - tRNAMet","GTP供能","起始因子IF","核糖体的50S30S大小两类亚基"]},{"n":24,"type":"pgk","question":"参与蛋白质生物合成的蛋白质因子有","pts":2,"sec":1,"options":["起始因子","终止因子","释放因子","p因子","延长因子"]},{"n":25,"type":"pgk","question":"遗传密码具有下列哪些特点？","pts":2,"sec":1,"options":["通用性","连续性","方向性","不对称性","简并性"]},{"n":26,"type":"pgk","question":"RF-1所识别的密码子为","pts":2,"sec":1,"options":["AUG","UAA","UAG","UGA","UUA"]}]};
+const D = {"title":"第十四章 蛋白质的生物合成 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"原核生物中起始氨基酰-tRNA是","pts":1,"sec":0,"options":["fMet-tRNAfMet","Met-tRNAMet","Arg-tRNAArg","Leu-tRNALeu","Asn-tRNAAsn"]},{"n":2,"type":"pg","question":"与mRNA上5'-ACG-3'密码子相应的tRNA反密码子（5'→3'）是","pts":1,"sec":0,"options":["CGA","IGC","CIG","CGI","GGC"]},{"n":3,"type":"pg","question":"tRNA分子具有下列哪个结构特征？","pts":1,"sec":0,"options":["密码环","有5'端-CCA-OH末端","有反密码环和5'端-CCA-OH末端","有多聚A尾","有3'端的-CCA-OH末端和反密码环"]},{"n":4,"type":"pg","question":"在蛋白质生物合成中催化氨基酸之间形成肽键的酶是","pts":1,"sec":0,"options":["氨基酸合成酶","羧基肽酶","转肽酶","氨基肽酶","氨基酸连接酶"]},{"n":5,"type":"pg","question":"原核生物翻译起始复合物有下列哪些组分？","pts":1,"sec":0,"options":["DNA模板+RNA+RNA聚合酶","翻译起始因子+核糖体","核糖体+fMet-tRNAfMet+mRNA","核糖体+起始-tRNA","氨基酰-tRNA合成酶"]},{"n":6,"type":"pg","question":"催化氨基酸活化的酶是","pts":1,"sec":0,"options":["氨基酸-tRNA转移酶","氨基酰-tRNA合成酶","氨基肽酶","氨基酸转移酶","羧基肽酶"]},{"n":7,"type":"pg","question":"蛋白质生物合成的终止信号由下列哪种因子识别？","pts":1,"sec":0,"options":["σ","RF","EF","IF","ρ"]},{"n":8,"type":"pg","question":"翻译延长阶段所需的酶是","pts":1,"sec":0,"options":["转肽酶","磷酸化酶","肽链聚合酶","氨基酰-tRNA合成酶","氨基肽酶"]},{"n":9,"type":"pg","question":"肽链延长时接受氨基酰-tRNA的部位是","pts":1,"sec":0,"options":["小亚基","大亚基","A位","P位","肽位"]},{"n":10,"type":"pg","question":"氨基酸是通过哪种化学键与tRNA结合的？","pts":1,"sec":0,"options":["肽键","磷酸酯键","酐键","酯键","氢键"]},{"n":11,"type":"pg","question":"在mRNA分子的5'端，下列哪项密码子具有起始信号作用？","pts":1,"sec":0,"options":["UAA","UAG","UGA","GUA","AUG"]},{"n":12,"type":"pg","question":"在蛋白质生物合成过程中，下列不参与肽链延长的物质是","pts":1,"sec":0,"options":["转肽酶","GTP","EF-Tu、EF-Ts","IF","EF-G"]},{"n":13,"type":"pg","question":"在翻译延长阶段中，成肽是指","pts":1,"sec":0,"options":["核糖体在mRNA上移动一个密码子","下一位氨基酸-tRNA进入核糖体A位","又称为进位","将P位上的肽酰基转移到A位形成一个肽键","又称转位"]},{"n":14,"type":"pg","question":"遗传密码的摆动配对是","pts":1,"sec":0,"options":["一个氨基酸有两个或两个以上密码子","从低等生物到人类都用同一套遗传密码","mRNA上的密码子与tRNA反密码子应完全配对","线粒体翻译系统有独立的密码子","mRNA上的密码子第3位碱基与tRNA反密码子第1位碱基不严格配对"]},{"n":15,"type":"pg","question":"遗传密码子的简并性是指","pts":1,"sec":0,"options":["一些三联体密码子可缺少一个碱基","一些密码子适用于一种以上的氨基酸","一种氨基酸具有两个或两个以上密码子","密码子中有许多稀有碱基","2~3种结构近似的氨基酸共用一个密码子"]},{"n":16,"type":"pg","question":"原核生物起始复合物的沉降系数是","pts":1,"sec":0,"options":["40S","70 S","80 S","60S","30S"]},{"n":17,"type":"pg","question":"在蛋白质生物合成中，由一个游离氨基酸掺入肽链中成为氨基酸残基，需消耗高能磷酸键的个数为","pts":1,"sec":0,"options":["2","3","4","5","6"]},{"n":18,"type":"pg","question":"下列哪种氨基酸是在翻译后加工过程中形成的？","pts":1,"sec":0,"options":["甲硫氨酸","羟脯氨酸","天冬氨酸","苯丙氨酸","赖氨酸"]},{"n":19,"type":"pgk","question":"不编码任何氨基酸的密码子是","pts":2,"sec":1,"options":["AUG","UGA","UUU","UAG","UAA"]},{"n":20,"type":"pgk","question":"参与蛋白质生物合成的物质有","pts":2,"sec":1,"options":["20种氨基酸","DNA","RNA","ATP和GTP","氨基酰-tRNA合成酶"]},{"n":21,"type":"pgk","question":"参与蛋白质生物合成的酶有","pts":2,"sec":1,"options":["转位酶","转氨酶","转肽酶","RNA聚合酶","氨基酰-tRNA合成酶"]},{"n":22,"type":"pgk","question":"下列哪些步骤伴有GTP的水解？","pts":2,"sec":1,"options":["进位","氨基酸的活化","成肽","转位","核糖体与mRNA的解离"]},{"n":23,"type":"pgk","question":"原核生物蛋白质生物合成的起始，需要下列哪些物质的参与？","pts":2,"sec":1,"options":["mRNA","fMet-tRNAfMet","GTP供能","起始因子IF","核糖体的50S、30S大小两类亚基"]},{"n":24,"type":"pgk","question":"参与蛋白质生物合成的蛋白质因子有","pts":2,"sec":1,"options":["起始因子","终止因子","释放因子","ρ因子","延长因子"]},{"n":25,"type":"pgk","question":"遗传密码具有下列哪些特点？","pts":2,"sec":1,"options":["通用性","连续性","方向性","不对称性","简并性"]},{"n":26,"type":"pgk","question":"RF-1所识别的密码子为","pts":2,"sec":1,"options":["AUG","UAA","UAG","UGA","UUA"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：fMet-tRNAMet","display":"A. fMet-tRNAMet","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第1题 (hlm. 124)","answer":0},{"explanation":"答案：CGI","display":"D. CGI","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第2题 (hlm. 124)","answer":3},{"explanation":"答案：有3'端的-CCA-OH末端和反密码环","display":"E. 有3'端的-CCA-OH末端和反密码环","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第3题 (hlm. 124)","answer":4},{"explanation":"答案：转肽酶","display":"C. 转肽酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第4题 (hlm. 124)","answer":2},{"explanation":"答案：核糖体+fMet-tRNAMe+mRNA","display":"C. 核糖体+fMet-tRNAMe+mRNA","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第5题 (hlm. 125)","answer":2},{"explanation":"答案：氨基酰-tRNA合成酶","display":"B. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第6题 (hlm. 125)","answer":1},{"explanation":"答案：RF","display":"B. RF","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第7题 (hlm. 125)","answer":1},{"explanation":"答案：转肽酶","display":"A. 转肽酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第8题 (hlm. 125)","answer":0},{"explanation":"答案：A位","display":"C. A位","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第9题 (hlm. 125)","answer":2},{"explanation":"答案：酯键","display":"D. 酯键","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第10题 (hlm. 125)","answer":3},{"explanation":"答案：AUG","display":"E. AUG","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第11题 (hlm. 125)","answer":4},{"explanation":"答案：IF","display":"D. IF","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第12题 (hlm. 126)","answer":3},{"explanation":"答案：将P位上的肽酰基转移到A位形成一个肽键","display":"D. 将P位上的肽酰基转移到A位形成一个肽键","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第13题 (hlm. 126)","answer":3},{"explanation":"答案：mRNA上的密码子第3位碱基与tRNA反密码子第1位碱基不严格配对","display":"E. mRNA上的密码子第3位碱基与tRNA反密码子第1位碱基不严格配对","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第14题 (hlm. 126)","answer":4},{"explanation":"答案：一种氨基酸具有两个或两个以上密码子","display":"C. 一种氨基酸具有两个或两个以上密码子","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第15题 (hlm. 126)","answer":2},{"explanation":"答案：70 S","display":"B. 70 S","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第16题 (hlm. 126)","answer":1},{"explanation":"答案：4","display":"C. 4","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第17题 (hlm. 127)","answer":2},{"explanation":"答案：羟脯氨酸","display":"B. 羟脯氨酸","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第18题 (hlm. 127)","answer":1},{"explanation":"答案：UGA；UAG；UAA","display":"B. UGA\nD. UAG\nE. UAA","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第1题 (hlm. 127)","answer":[1,3,4]},{"explanation":"答案：20种氨基酸；RNA；ATP和GTP；氨基酰-tRNA合成酶","display":"A. 20种氨基酸\nC. RNA\nD. ATP和GTP\nE. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第2题 (hlm. 127)","answer":[0,2,3,4]},{"explanation":"答案：转肽酶；氨基酰-tRNA合成酶","display":"C. 转肽酶\nE. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第3题 (hlm. 127)","answer":[2,4]},{"explanation":"答案：进位；转位","display":"A. 进位\nD. 转位","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第4题 (hlm. 127)","answer":[0,3]},{"explanation":"答案：mRNA；fMet - tRNAMet；GTP供能；起始因子IF；核糖体的50S30S大小两类亚基","display":"A. mRNA\nB. fMet - tRNAMet\nC. GTP供能\nD. 起始因子IF\nE. 核糖体的50S30S大小两类亚基","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第5题 (hlm. 127)","answer":[0,1,2,3,4]},{"explanation":"答案：起始因子；释放因子；延长因子","display":"A. 起始因子\nC. 释放因子\nE. 延长因子","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第6题 (hlm. 128)","answer":[0,2,4]},{"explanation":"答案：通用性；连续性；方向性；简并性","display":"A. 通用性\nB. 连续性\nC. 方向性\nE. 简并性","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第7题 (hlm. 128)","answer":[0,1,2,4]},{"explanation":"答案：UAA；UAG","display":"B. UAA\nC. UAG","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第8题 (hlm. 128)","answer":[1,2]}];
+const KEY = [{"explanation":"Prokariot: formil-metionin. Eukariot: Met.","display":"A. fMet-tRNAfMet","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第1题 (hlm. 124)","keywords":["「原核生物」→ fMet-tRNA"],"answer":0},{"explanation":"Antiparalel: A–U/I, C–G, G–C. Kodon 5'-ACG-3' dibaca antikodon 5'-CG(U/I)-3'. Kunci buku: CGI.","display":"D. CGI","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第2题 (hlm. 124)","keywords":["「ACG」→ CGI"],"answer":3},{"explanation":"CCA selalu di ujung 3', bukan 5'.","display":"E. 有3'端的-CCA-OH末端和反密码环","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第3题 (hlm. 124)","keywords":["「tRNA」→ 3'-CCA-OH + 反密码环"],"answer":4},{"explanation":"Ada di subunit besar ribosom (aktivitas rRNA).","display":"C. 转肽酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第4题 (hlm. 124)","keywords":["「肽键」→ 转肽酶"],"answer":2},{"explanation":"Tiga komponen kompleks awal.","display":"C. 核糖体+fMet-tRNAfMet+mRNA","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第5题 (hlm. 125)","keywords":["「起始复合物」→ 核糖体 + fMet-tRNA + mRNA"],"answer":2},{"explanation":"Menempelkan asam amino ke tRNA, memakai ATP.","display":"B. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第6题 (hlm. 125)","keywords":["「活化」→ 氨基酰-tRNA合成酶"],"answer":1},{"explanation":"IF = awal, EF = pemanjangan, RF = pelepasan.","display":"B. RF","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第7题 (hlm. 125)","keywords":["「终止信号」→ RF"],"answer":1},{"explanation":"Pemanjangan: 进位, 成肽, 转位.","display":"A. 转肽酶","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第8题 (hlm. 125)","keywords":["「延长」→ 转肽酶"],"answer":0},{"explanation":"A位 = tempat masuk aminoasil-tRNA; P位 = tempat peptidil-tRNA.","display":"C. A位","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第9题 (hlm. 125)","keywords":["「接受」→ A位"],"answer":2},{"explanation":"Gugus karboksil asam amino + 3'-OH tRNA → ester.","display":"D. 酯键","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第10题 (hlm. 125)","keywords":["「化学键」→ 酯键"],"answer":3},{"explanation":"AUG = awal (Met). UAA, UAG, UGA = berhenti.","display":"E. AUG","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第11题 (hlm. 125)","keywords":["「起始信号」→ AUG"],"answer":4},{"explanation":"IF hanya di tahap awal.","display":"D. IF","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第12题 (hlm. 126)","keywords":["「不参与」→ IF"],"answer":3},{"explanation":"Masuk A位 = 进位; geser satu kodon = 转位.","display":"D. 将P位上的肽酰基转移到A位形成一个肽键","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第13题 (hlm. 126)","keywords":["「成肽」→ P位肽酰基转到A位"],"answer":3},{"explanation":"Pasangan di posisi ini longgar.","display":"E. mRNA上的密码子第3位碱基与tRNA反密码子第1位碱基不严格配对","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第14题 (hlm. 126)","keywords":["「摆动」→ 密码子第3位 – 反密码子第1位"],"answer":4},{"explanation":"Satu kodon tetap hanya untuk satu asam amino.","display":"C. 一种氨基酸具有两个或两个以上密码子","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第15题 (hlm. 126)","keywords":["「简并性」→ 一种氨基酸多个密码子"],"answer":2},{"explanation":"Prokariot 70S (30S + 50S); eukariot 80S (40S + 60S).","display":"B. 70 S","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第16题 (hlm. 126)","keywords":["「原核生物」→ 70S"],"answer":1},{"explanation":"Aktivasi 2 (ATP → AMP) + 进位 1 GTP + 转位 1 GTP = 4.","display":"C. 4","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第17题 (hlm. 127)","keywords":["「高能磷酸键」→ 4"],"answer":2},{"explanation":"Tidak punya kodon; dibuat dengan hidroksilasi 脯氨酸.","display":"B. 羟脯氨酸","source":"《生物化学习题精选》第2版 · 第十四章 单项选择题 第18题 (hlm. 127)","keywords":["「翻译后加工」→ 羟脯氨酸"],"answer":1},{"explanation":"Tiga kodon stop.","display":"B. UGA\nD. UAG\nE. UAA","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第1题 (hlm. 127)","keywords":["「不编码」→ UAA、UAG、UGA"],"answer":[1,3,4]},{"explanation":"DNA hanya cetakan tidak langsung.","display":"A. 20种氨基酸\nC. RNA\nD. ATP和GTP\nE. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第2题 (hlm. 127)","keywords":["「蛋白质生物合成」→ DNA 不直接参与"],"answer":[0,2,3,4]},{"explanation":"Menurut kunci buku, 转位酶 tidak dipilih di sini (aktivitas 转位 adalah milik faktor EF-G).","display":"C. 转肽酶\nE. 氨基酰-tRNA合成酶","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第3题 (hlm. 127)","keywords":["「酶」→ 转肽酶、氨基酰-tRNA合成酶"],"answer":[2,4]},{"explanation":"Aktivasi memakai ATP; 成肽 tidak butuh energi tambahan.","display":"A. 进位\nD. 转位","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第4题 (hlm. 127)","keywords":["「GTP」→ 进位、转位"],"answer":[0,3]},{"explanation":"mRNA, fMet-tRNA, GTP, IF, dua subunit ribosom.","display":"A. mRNA\nB. fMet-tRNAfMet\nC. GTP供能\nD. 起始因子IF\nE. 核糖体的50S、30S大小两类亚基","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第5题 (hlm. 127)","keywords":["「起始」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"ρ因子 untuk transkripsi.","display":"A. 起始因子\nC. 释放因子\nE. 延长因子","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第6题 (hlm. 128)","keywords":["「蛋白质因子」→ IF、EF、RF"],"answer":[0,2,4]},{"explanation":"Ditambah 摆动性. \"不对称\" adalah ciri transkripsi.","display":"A. 通用性\nB. 连续性\nC. 方向性\nE. 简并性","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第7题 (hlm. 128)","keywords":["「遗传密码」→ 通用、连续、方向、简并"],"answer":[0,1,2,4]},{"explanation":"RF-2: UAA, UGA.","display":"B. UAA\nC. UAG","source":"《生物化学习题精选》第2版 · 第十四章 多项选择题 第8题 (hlm. 128)","keywords":["「RF-1」→ UAA、UAG"],"answer":[1,2]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第十五章 基因表达调控 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"基因表达产物是","pts":1,"sec":0,"options":["RNA","DNA","蛋白质","DNA和蛋白质","RNA和蛋白质"]},{"n":2,"type":"pg","question":"基因表达调控可在多级水平上进行，但其基本控制点是","pts":1,"sec":0,"options":["基因活化","转录起始","转录后加工","翻译","翻译后加工"]},{"n":3,"type":"pg","question":"关于管家基因叙述错误的是","pts":1,"sec":0,"options":["在生物个体的几乎各生长阶段持续表达","在生物个体的几乎所有细胞中持续表达","在生物个体全生命过程的几乎所有细胞中表达","在生物个体的某一生长阶段持续表达","在一个物种的几乎所有个体中持续表达"]},{"n":4,"type":"pg","question":"下列这种情况不属于基因表达的阶段特异性：一个基因在","pts":1,"sec":0,"options":["胚胎发育过程不表达，在出生后表达","胚胎发育过程表达，在出生后不表达","在分化的骨骼肌细胞表达，在未分化的心肌细胞不表达","在分化的心肌细胞表达，在未分化的心肌细胞不表达","在分化的心肌细胞不表达，在未分化的心肌细胞表达"]},{"n":5,"type":"pg","question":"一个操纵子通常含有","pts":1,"sec":0,"options":["数个启动序列和一个结构基因","一个启动序列和数个结构基因","一个启动序列和一个结构基因","两个启动序列和数个结构基因","数个启动序列和数个结构基因"]},{"n":6,"type":"pg","question":"操纵子的基因表达调节系统属于","pts":1,"sec":0,"options":["复制水平调节","转录水平调节","逆转录水平调节","翻译水平调节","翻译后水平调节"]},{"n":7,"type":"pg","question":"在乳糖操纵子的基因表达调控中，别乳糖的作用是","pts":1,"sec":0,"options":["作为阻遏物结合于操纵基因","作为辅阻遏物结合于阻遏物","使阻遏物变构而失去结合DNA的能力","抑制阻遏基因的转录","使RNA聚合酶变构而活性增加"]},{"n":8,"type":"pg","question":"Lac操纵子的阻遏蛋白由","pts":1,"sec":0,"options":["Z基因编码","Y基因编码","A基因编码","I基因编码","L基因编码"]},{"n":9,"type":"pg","question":"阻遏蛋白识别操纵子的","pts":1,"sec":0,"options":["启动序列","结构基因","操纵序列","内含子","外显子"]},{"n":10,"type":"pg","question":"分解代谢物基因激活蛋白（CAP）对乳糖操纵子结构基因表达的影响是","pts":1,"sec":0,"options":["正性调控","负性调控","正/负调控","无控制作用","可有可无"]},{"n":11,"type":"pg","question":"cAMP与CAP结合、CAP介导正性调节发生在","pts":1,"sec":0,"options":["葡萄糖及cAMP浓度极高时","没有葡萄糖及cAMP较低时","没有葡萄糖及cAMP较高时","有葡萄糖及cAMP较低时","有葡萄糖及cAMP较高时"]},{"n":12,"type":"pg","question":"原核生物中，与DNA结合阻止转录进行的蛋白质是","pts":1,"sec":0,"options":["正调控蛋白","反式作用因子","诱导物","分解代谢基因活化蛋白","阻遏物"]},{"n":13,"type":"pg","question":"顺式作用元件是指","pts":1,"sec":0,"options":["非编码序列","TATA盒","GC盒","具有调节功能的特异DNA序列","具有调节功能的蛋白质"]},{"n":14,"type":"pg","question":"反式作用因子是指","pts":1,"sec":0,"options":["对自身基因具有激活功能的调节蛋白","对另一基因具有激活功能的调节蛋白","具有激活功能的调节蛋白","具有抑制功能的调节蛋白","对基因转录具有调控作用的一类调节蛋白"]},{"n":15,"type":"pg","question":"关于启动子的叙述下列哪一项是正确的？","pts":1,"sec":0,"options":["开始被翻译的DNA序列","开始转录成mRNA的DNA序列","RNA聚合酶开始识别和结合的DNA序列","产生阻遏物的基因","阻遏蛋白结合的DNA序列"]},{"n":16,"type":"pg","question":"构成最简单的启动子的常见功能组件是","pts":1,"sec":0,"options":["TATA盒","GC盒","CAAT盒","上游调控序列（UAS）","UPE元件"]},{"n":17,"type":"pg","question":"原核细胞中，识别基因转录起始点的是","pts":1,"sec":0,"options":["阻遏蛋白","转录激活蛋白","基础转录因子","特异转录因子","o因子"]},{"n":18,"type":"pg","question":"与RNA聚合酶相识别和结合的DNA片段是","pts":1,"sec":0,"options":["增强子","衰减子","沉默子","操纵子","启动子"]},{"n":19,"type":"pg","question":"真核生物中，影响RNA聚合酶转录活性的因素不包括","pts":1,"sec":0,"options":["启动子","增强子","通用转录因子","衰减子","共调节因子"]},{"n":20,"type":"pg","question":"小干扰RNA调节基因表达的主要机制是","pts":1,"sec":0,"options":["封闭mRNA上的核蛋白体结合位点","特异性降解靶mRNA","形成局部双链，抑制靶mRNA的模板活性","使翻译出的蛋白质进入泛素化降解途径","使翻译提早终止"]},{"n":21,"type":"pg","question":"辅调节因子的作用特点是","pts":1,"sec":0,"options":["直接与顺式作用元件结合","先结合其他转录因子并改变其构象和活性","直接结合RNA聚合酶","识别并结合TATA盒","具有细胞特异性"]},{"n":22,"type":"pg","question":"DNA甲基化主要发生在","pts":1,"sec":0,"options":["胞嘧啶碱基（C）上","腺嘌呤碱基（A)上）","胸腺嘧啶碱基（T）上","鸟嘌呤碱基(G)上","随机选择"]},{"n":23,"type":"pgk","question":"基因表达调控可以发生在","pts":2,"sec":1,"options":["转录水平","复制水平","转录起始","翻译水平","翻译后水平"]},{"n":24,"type":"pgk","question":"参与原核基因表达调控的有","pts":2,"sec":1,"options":["阻遏蛋白","激活蛋白","基本转录因子","特异因子","某些小分子化合物"]},{"n":25,"type":"pgk","question":"真核基因表达调控的特点是","pts":2,"sec":1,"options":["正性调控占主导","负性调控占主导","转录与翻译分隔进行","转录与翻译偶联进行","伴有染色体结构变化"]},{"n":26,"type":"pgk","question":"DNA甲基化修饰","pts":2,"sec":1,"options":["主要发生在CpG位点的胞嘧啶上","促进基因表达","需要DNA甲基转移酶的催化","属于表观遗传修饰调控","阻碍转录因子与DNA特异碱基序列的结合"]},{"n":27,"type":"pgk","question":"顺式作用元件必须被下列哪些因子特异结合才能发挥转录调节活性？","pts":2,"sec":1,"options":["启动子","增强子","沉默子","蛋白因子","反式作用因子"]},{"n":28,"type":"pgk","question":"一个操纵子必含有","pts":2,"sec":1,"options":["一个编码基因","数个编码基因","一个启动序列","一个操纵序列","数个启动序列"]},{"n":29,"type":"pgk","question":"在Lac操纵子中起调控作用的是","pts":2,"sec":1,"options":["I基因","P序列","Y基因","0序列","Z基因"]},{"n":30,"type":"pgk","question":"通常组成启动子的元件有","pts":2,"sec":1,"options":["TATA盒","UAS序列","CAAT盒","转录起始点","GC盒"]},{"n":31,"type":"pgk","question":"在乳糖操纵子中，促进基因转录的因素有","pts":2,"sec":1,"options":["阻遏蛋白去阻遏","cAMP水平升高","葡萄糖水平升高","cAMP水平降低","葡萄糖水平降低"]},{"n":32,"type":"pgk","question":"基因表达产物可以是","pts":2,"sec":1,"options":["tRNA","mRNA","rRNA","多肽链","蛋白质"]},{"n":33,"type":"pgk","question":"乳糖操纵子的诱导剂是","pts":2,"sec":1,"options":["葡萄糖","IPTG","β-半乳糖苷酶","透性酶","别乳糖"]},{"n":34,"type":"pgk","question":"下面关于启动子的描述，正确的是","pts":2,"sec":1,"options":["作为模板转录成RNA","属于顺式作用元件部分的特异碱基序列","具有多聚U尾和回文结构","作为RNA聚合酶结合并启动转录的碱基序列","是RNA上的特异碱基序列"]},{"n":35,"type":"pgk","question":"参与真核基因表达的反式作用因子，常有下列哪些类型？","pts":2,"sec":1,"options":["阻遏蛋白","激活蛋白","通用转录因子","转录调节因子","辅调节因子"]},{"n":36,"type":"pgk","question":"转录因子的作用机制包括","pts":2,"sec":1,"options":["DNA-DNA相互作用","DNA-RNA相互作用","DNA-蛋白质相互作用","RNA-蛋白质相互作用","蛋白质-蛋白质相互作用"]},{"n":37,"type":"pgk","question":"组蛋白赖氨酸残基发生乙酰化修饰后","pts":2,"sec":1,"options":["中和组蛋白的正电荷","增强与DNA的结合","有利于转录因子与DNA结合","促进基因转录","不可逆转"]}]};
+const D = {"title":"第十五章 基因表达调控 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"基因表达产物是","pts":1,"sec":0,"options":["RNA","DNA","蛋白质","DNA和蛋白质","RNA和蛋白质"]},{"n":2,"type":"pg","question":"基因表达调控可在多级水平上进行，但其基本控制点是","pts":1,"sec":0,"options":["基因活化","转录起始","转录后加工","翻译","翻译后加工"]},{"n":3,"type":"pg","question":"关于管家基因叙述错误的是","pts":1,"sec":0,"options":["在生物个体的几乎各生长阶段持续表达","在生物个体的几乎所有细胞中持续表达","在生物个体全生命过程的几乎所有细胞中表达","在生物个体的某一生长阶段持续表达","在一个物种的几乎所有个体中持续表达"]},{"n":4,"type":"pg","question":"下列这种情况不属于基因表达的阶段特异性：一个基因在","pts":1,"sec":0,"options":["胚胎发育过程不表达，在出生后表达","胚胎发育过程表达，在出生后不表达","在分化的骨骼肌细胞表达，在未分化的心肌细胞不表达","在分化的心肌细胞表达，在未分化的心肌细胞不表达","在分化的心肌细胞不表达，在未分化的心肌细胞表达"]},{"n":5,"type":"pg","question":"一个操纵子通常含有","pts":1,"sec":0,"options":["数个启动序列和一个结构基因","一个启动序列和数个结构基因","一个启动序列和一个结构基因","两个启动序列和数个结构基因","数个启动序列和数个结构基因"]},{"n":6,"type":"pg","question":"操纵子的基因表达调节系统属于","pts":1,"sec":0,"options":["复制水平调节","转录水平调节","逆转录水平调节","翻译水平调节","翻译后水平调节"]},{"n":7,"type":"pg","question":"在乳糖操纵子的基因表达调控中，别乳糖的作用是","pts":1,"sec":0,"options":["作为阻遏物结合于操纵基因","作为辅阻遏物结合于阻遏物","使阻遏物变构而失去结合DNA的能力","抑制阻遏基因的转录","使RNA聚合酶变构而活性增加"]},{"n":8,"type":"pg","question":"Lac操纵子的阻遏蛋白由","pts":1,"sec":0,"options":["Z基因编码","Y基因编码","A基因编码","I基因编码","L基因编码"]},{"n":9,"type":"pg","question":"阻遏蛋白识别操纵子的","pts":1,"sec":0,"options":["启动序列","结构基因","操纵序列","内含子","外显子"]},{"n":10,"type":"pg","question":"分解代谢物基因激活蛋白（CAP）对乳糖操纵子结构基因表达的影响是","pts":1,"sec":0,"options":["正性调控","负性调控","正/负调控","无控制作用","可有可无"]},{"n":11,"type":"pg","question":"cAMP与CAP结合、CAP介导正性调节发生在","pts":1,"sec":0,"options":["葡萄糖及cAMP浓度极高时","没有葡萄糖及cAMP较低时","没有葡萄糖及cAMP较高时","有葡萄糖及cAMP较低时","有葡萄糖及cAMP较高时"]},{"n":12,"type":"pg","question":"原核生物中，与DNA结合阻止转录进行的蛋白质是","pts":1,"sec":0,"options":["正调控蛋白","反式作用因子","诱导物","分解代谢基因活化蛋白","阻遏物"]},{"n":13,"type":"pg","question":"顺式作用元件是指","pts":1,"sec":0,"options":["非编码序列","TATA盒","GC盒","具有调节功能的特异DNA序列","具有调节功能的蛋白质"]},{"n":14,"type":"pg","question":"反式作用因子是指","pts":1,"sec":0,"options":["对自身基因具有激活功能的调节蛋白","对另一基因具有激活功能的调节蛋白","具有激活功能的调节蛋白","具有抑制功能的调节蛋白","对基因转录具有调控作用的一类调节蛋白"]},{"n":15,"type":"pg","question":"关于启动子的叙述下列哪一项是正确的？","pts":1,"sec":0,"options":["开始被翻译的DNA序列","开始转录成mRNA的DNA序列","RNA聚合酶开始识别和结合的DNA序列","产生阻遏物的基因","阻遏蛋白结合的DNA序列"]},{"n":16,"type":"pg","question":"构成最简单的启动子的常见功能组件是","pts":1,"sec":0,"options":["TATA盒","GC盒","CAAT盒","上游调控序列（UAS）","UPE元件"]},{"n":17,"type":"pg","question":"原核细胞中，识别基因转录起始点的是","pts":1,"sec":0,"options":["阻遏蛋白","转录激活蛋白","基础转录因子","特异转录因子","σ因子"]},{"n":18,"type":"pg","question":"与RNA聚合酶相识别和结合的DNA片段是","pts":1,"sec":0,"options":["增强子","衰减子","沉默子","操纵子","启动子"]},{"n":19,"type":"pg","question":"真核生物中，影响RNA聚合酶转录活性的因素不包括","pts":1,"sec":0,"options":["启动子","增强子","通用转录因子","衰减子","共调节因子"]},{"n":20,"type":"pg","question":"小干扰RNA调节基因表达的主要机制是","pts":1,"sec":0,"options":["封闭mRNA上的核蛋白体结合位点","特异性降解靶mRNA","形成局部双链，抑制靶mRNA的模板活性","使翻译出的蛋白质进入泛素化降解途径","使翻译提早终止"]},{"n":21,"type":"pg","question":"辅调节因子的作用特点是","pts":1,"sec":0,"options":["直接与顺式作用元件结合","先结合其他转录因子并改变其构象和活性","直接结合RNA聚合酶","识别并结合TATA盒","具有细胞特异性"]},{"n":22,"type":"pg","question":"DNA甲基化主要发生在","pts":1,"sec":0,"options":["胞嘧啶碱基（C）上","腺嘌呤碱基（A）上","胸腺嘧啶碱基（T）上","鸟嘌呤碱基（G）上","随机选择"]},{"n":23,"type":"pgk","question":"基因表达调控可以发生在","pts":2,"sec":1,"options":["转录水平","复制水平","转录起始","翻译水平","翻译后水平"]},{"n":24,"type":"pgk","question":"参与原核基因表达调控的有","pts":2,"sec":1,"options":["阻遏蛋白","激活蛋白","基本转录因子","特异因子","某些小分子化合物"]},{"n":25,"type":"pgk","question":"真核基因表达调控的特点是","pts":2,"sec":1,"options":["正性调控占主导","负性调控占主导","转录与翻译分隔进行","转录与翻译偶联进行","伴有染色体结构变化"]},{"n":26,"type":"pgk","question":"DNA甲基化修饰","pts":2,"sec":1,"options":["主要发生在CpG位点的胞嘧啶上","促进基因表达","需要DNA甲基转移酶的催化","属于表观遗传修饰调控","阻碍转录因子与DNA特异碱基序列的结合"]},{"n":27,"type":"pgk","question":"顺式作用元件必须被下列哪些因子特异结合才能发挥转录调节活性？","pts":2,"sec":1,"options":["启动子","增强子","沉默子","蛋白因子","反式作用因子"]},{"n":28,"type":"pgk","question":"一个操纵子必含有","pts":2,"sec":1,"options":["一个编码基因","数个编码基因","一个启动序列","一个操纵序列","数个启动序列"]},{"n":29,"type":"pgk","question":"在Lac操纵子中起调控作用的是","pts":2,"sec":1,"options":["I基因","P序列","Y基因","O序列","Z基因"]},{"n":30,"type":"pgk","question":"通常组成启动子的元件有","pts":2,"sec":1,"options":["TATA盒","UAS序列","CAAT盒","转录起始点","GC盒"]},{"n":31,"type":"pgk","question":"在乳糖操纵子中，促进基因转录的因素有","pts":2,"sec":1,"options":["阻遏蛋白去阻遏","cAMP水平升高","葡萄糖水平升高","cAMP水平降低","葡萄糖水平降低"]},{"n":32,"type":"pgk","question":"基因表达产物可以是","pts":2,"sec":1,"options":["tRNA","mRNA","rRNA","多肽链","蛋白质"]},{"n":33,"type":"pgk","question":"乳糖操纵子的诱导剂是","pts":2,"sec":1,"options":["葡萄糖","IPTG","β-半乳糖苷酶","透性酶","别乳糖"]},{"n":34,"type":"pgk","question":"下面关于启动子的描述，正确的是","pts":2,"sec":1,"options":["作为模板转录成RNA","属于顺式作用元件部分的特异碱基序列","具有多聚U尾和回文结构","作为RNA聚合酶结合并启动转录的碱基序列","是RNA上的特异碱基序列"]},{"n":35,"type":"pgk","question":"参与真核基因表达的反式作用因子，常有下列哪些类型？","pts":2,"sec":1,"options":["阻遏蛋白","激活蛋白","通用转录因子","转录调节因子","辅调节因子"]},{"n":36,"type":"pgk","question":"转录因子的作用机制包括","pts":2,"sec":1,"options":["DNA-DNA相互作用","DNA-RNA相互作用","DNA-蛋白质相互作用","RNA-蛋白质相互作用","蛋白质-蛋白质相互作用"]},{"n":37,"type":"pgk","question":"组蛋白赖氨酸残基发生乙酰化修饰后","pts":2,"sec":1,"options":["中和组蛋白的正电荷","增强与DNA的结合","有利于转录因子与DNA结合","促进基因转录","不可逆转"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：RNA和蛋白质","display":"E. RNA和蛋白质","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第1题 (hlm. 130)","answer":4},{"explanation":"答案：转录起始","display":"B. 转录起始","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第2题 (hlm. 130)","answer":1},{"explanation":"答案：在生物个体的某一生长阶段持续表达","display":"D. 在生物个体的某一生长阶段持续表达","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第3题 (hlm. 130)","answer":3},{"explanation":"答案：在分化的骨骼肌细胞表达，在未分化的心肌细胞不表达","display":"C. 在分化的骨骼肌细胞表达，在未分化的心肌细胞不表达","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第4题 (hlm. 130)","answer":2},{"explanation":"答案：一个启动序列和数个结构基因","display":"B. 一个启动序列和数个结构基因","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第5题 (hlm. 131)","answer":1},{"explanation":"答案：转录水平调节","display":"B. 转录水平调节","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第6题 (hlm. 131)","answer":1},{"explanation":"答案：使阻遏物变构而失去结合DNA的能力","display":"C. 使阻遏物变构而失去结合DNA的能力","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第7题 (hlm. 131)","answer":2},{"explanation":"答案：I基因编码","display":"D. I基因编码","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第8题 (hlm. 131)","answer":3},{"explanation":"答案：操纵序列","display":"C. 操纵序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第9题 (hlm. 131)","answer":2},{"explanation":"答案：正性调控","display":"A. 正性调控","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第10题 (hlm. 131)","answer":0},{"explanation":"答案：没有葡萄糖及cAMP较高时","display":"C. 没有葡萄糖及cAMP较高时","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第11题 (hlm. 132)","answer":2},{"explanation":"答案：阻遏物","display":"E. 阻遏物","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第12题 (hlm. 132)","answer":4},{"explanation":"答案：具有调节功能的特异DNA序列","display":"D. 具有调节功能的特异DNA序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第13题 (hlm. 132)","answer":3},{"explanation":"答案：对基因转录具有调控作用的一类调节蛋白","display":"E. 对基因转录具有调控作用的一类调节蛋白","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第14题 (hlm. 132)","answer":4},{"explanation":"答案：RNA聚合酶开始识别和结合的DNA序列","display":"C. RNA聚合酶开始识别和结合的DNA序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第15题 (hlm. 132)","answer":2},{"explanation":"答案：TATA盒","display":"A. TATA盒","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第16题 (hlm. 133)","answer":0},{"explanation":"答案：o因子","display":"E. o因子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第17题 (hlm. 133)","answer":4},{"explanation":"答案：启动子","display":"E. 启动子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第18题 (hlm. 133)","answer":4},{"explanation":"答案：衰减子","display":"D. 衰减子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第19题 (hlm. 133)","answer":3},{"explanation":"答案：特异性降解靶mRNA","display":"B. 特异性降解靶mRNA","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第20题 (hlm. 133)","answer":1},{"explanation":"答案：先结合其他转录因子并改变其构象和活性","display":"B. 先结合其他转录因子并改变其构象和活性","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第21题 (hlm. 133)","answer":1},{"explanation":"答案：胞嘧啶碱基（C）上","display":"A. 胞嘧啶碱基（C）上","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第22题 (hlm. 134)","answer":0},{"explanation":"答案：转录水平；转录起始；翻译水平；翻译后水平","display":"A. 转录水平\nC. 转录起始\nD. 翻译水平\nE. 翻译后水平","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第1题 (hlm. 134)","answer":[0,2,3,4]},{"explanation":"答案：阻遏蛋白；激活蛋白；特异因子；某些小分子化合物","display":"A. 阻遏蛋白\nB. 激活蛋白\nD. 特异因子\nE. 某些小分子化合物","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第2题 (hlm. 134)","answer":[0,1,3,4]},{"explanation":"答案：正性调控占主导；转录与翻译分隔进行；伴有染色体结构变化","display":"A. 正性调控占主导\nC. 转录与翻译分隔进行\nE. 伴有染色体结构变化","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第3题 (hlm. 134)","answer":[0,2,4]},{"explanation":"答案：主要发生在CpG位点的胞嘧啶上；需要DNA甲基转移酶的催化；属于表观遗传修饰调控；阻碍转录因子与DNA特异碱基序列的结合","display":"A. 主要发生在CpG位点的胞嘧啶上\nC. 需要DNA甲基转移酶的催化\nD. 属于表观遗传修饰调控\nE. 阻碍转录因子与DNA特异碱基序列的结合","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第4题 (hlm. 134)","answer":[0,2,3,4]},{"explanation":"答案：蛋白因子；反式作用因子","display":"D. 蛋白因子\nE. 反式作用因子","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第5题 (hlm. 135)","answer":[3,4]},{"explanation":"答案：数个编码基因；一个启动序列；一个操纵序列","display":"B. 数个编码基因\nC. 一个启动序列\nD. 一个操纵序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第6题 (hlm. 135)","answer":[1,2,3]},{"explanation":"答案：I基因；P序列；0序列","display":"A. I基因\nB. P序列\nD. 0序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第7题 (hlm. 135)","answer":[0,1,3]},{"explanation":"答案：TATA盒；UAS序列；CAAT盒；转录起始点；GC盒","display":"A. TATA盒\nB. UAS序列\nC. CAAT盒\nD. 转录起始点\nE. GC盒","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第8题 (hlm. 135)","answer":[0,1,2,3,4]},{"explanation":"答案：阻遏蛋白去阻遏；cAMP水平升高；葡萄糖水平降低","display":"A. 阻遏蛋白去阻遏\nB. cAMP水平升高\nE. 葡萄糖水平降低","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第9题 (hlm. 135)","answer":[0,1,4]},{"explanation":"答案：tRNA；mRNA；rRNA；多肽链；蛋白质","display":"A. tRNA\nB. mRNA\nC. rRNA\nD. 多肽链\nE. 蛋白质","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第10题 (hlm. 135)","answer":[0,1,2,3,4]},{"explanation":"答案：IPTG；别乳糖","display":"B. IPTG\nE. 别乳糖","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第11题 (hlm. 135)","answer":[1,4]},{"explanation":"答案：属于顺式作用元件部分的特异碱基序列；作为RNA聚合酶结合并启动转录的碱基序列","display":"B. 属于顺式作用元件部分的特异碱基序列\nD. 作为RNA聚合酶结合并启动转录的碱基序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第12题 (hlm. 135)","answer":[1,3]},{"explanation":"答案：通用转录因子；转录调节因子；辅调节因子","display":"C. 通用转录因子\nD. 转录调节因子\nE. 辅调节因子","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第13题 (hlm. 136)","answer":[2,3,4]},{"explanation":"答案：DNA-蛋白质相互作用；蛋白质-蛋白质相互作用","display":"C. DNA-蛋白质相互作用\nE. 蛋白质-蛋白质相互作用","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第14题 (hlm. 136)","answer":[2,4]},{"explanation":"答案：中和组蛋白的正电荷；有利于转录因子与DNA结合；促进基因转录","display":"A. 中和组蛋白的正电荷\nC. 有利于转录因子与DNA结合\nD. 促进基因转录","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第15题 (hlm. 136)","answer":[0,2,3]}];
+const KEY = [{"explanation":"Sebagian gen berakhir di RNA (rRNA, tRNA).","display":"E. RNA和蛋白质","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第1题 (hlm. 130)","keywords":["「基因表达产物」→ RNA 和蛋白质"],"answer":4},{"explanation":"Titik kontrol paling penting dan paling hemat.","display":"B. 转录起始","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第2题 (hlm. 130)","keywords":["「基本控制点」→ 转录起始"],"answer":1},{"explanation":"管家基因 aktif hampir di semua sel dan sepanjang hidup.","display":"D. 在生物个体的某一生长阶段持续表达","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第3题 (hlm. 130)","keywords":["「错误」→ 持续表达，不限阶段"],"answer":3},{"explanation":"Membandingkan otot rangka dan jantung = 组织特异性, bukan tahap.","display":"C. 在分化的骨骼肌细胞表达，在未分化的心肌细胞不表达","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第4题 (hlm. 130)","keywords":["「阶段特异性」→ 同一种细胞不同时期"],"answer":2},{"explanation":"Ditambah 操纵序列.","display":"B. 一个启动序列和数个结构基因","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第5题 (hlm. 131)","keywords":["「操纵子」→ 1 启动序列 + 数个结构基因"],"answer":1},{"explanation":"Operon mengatur mulai atau tidaknya transkripsi.","display":"B. 转录水平调节","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第6题 (hlm. 131)","keywords":["「操纵子」→ 转录水平"],"answer":1},{"explanation":"Represor lepas dari O → gen menyala.","display":"C. 使阻遏物变构而失去结合DNA的能力","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第7题 (hlm. 131)","keywords":["「别乳糖」→ 使阻遏物变构失活"],"answer":2},{"explanation":"Z: β-半乳糖苷酶; Y: 透酶; A: 乙酰基转移酶.","display":"D. I基因编码","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第8题 (hlm. 131)","keywords":["「阻遏蛋白」→ I 基因"],"answer":3},{"explanation":"RNA-pol di P, represor di O, CAP di situs CAP.","display":"C. 操纵序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第9题 (hlm. 131)","keywords":["「阻遏蛋白」→ 操纵序列 (O)"],"answer":2},{"explanation":"Represor = negatif; CAP = positif.","display":"A. 正性调控","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第10题 (hlm. 131)","keywords":["「CAP」→ 正性调控"],"answer":0},{"explanation":"Glukosa turun → cAMP naik → CAP aktif.","display":"C. 没有葡萄糖及cAMP较高时","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第11题 (hlm. 132)","keywords":["「cAMP」→ 无葡萄糖、cAMP 高"],"answer":2},{"explanation":"Protein pengatur negatif.","display":"E. 阻遏物","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第12题 (hlm. 132)","keywords":["「阻止转录」→ 阻遏物"],"answer":4},{"explanation":"顺式 = DNA; 反式 = protein.","display":"D. 具有调节功能的特异DNA序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第13题 (hlm. 132)","keywords":["「顺式作用元件」→ 有调节功能的 DNA 序列"],"answer":3},{"explanation":"Bisa mengaktifkan atau menghambat.","display":"E. 对基因转录具有调控作用的一类调节蛋白","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第14题 (hlm. 132)","keywords":["「反式作用因子」→ 调控转录的蛋白"],"answer":4},{"explanation":"Bukan bagian yang ditranskripsi atau diterjemahkan.","display":"C. RNA聚合酶开始识别和结合的DNA序列","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第15题 (hlm. 132)","keywords":["「启动子」→ RNA聚合酶识别和结合"],"answer":2},{"explanation":"TATA盒 + titik awal transkripsi = promotor paling sederhana.","display":"A. TATA盒","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第16题 (hlm. 133)","keywords":["「最简单」→ TATA盒"],"answer":0},{"explanation":"Di prokariot σ; di eukariot faktor transkripsi (TFⅡD).","display":"E. σ因子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第17题 (hlm. 133)","keywords":["「识别」→ σ 因子"],"answer":4},{"explanation":"增强子 memperkuat, 沉默子 menekan.","display":"E. 启动子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第18题 (hlm. 133)","keywords":["「RNA聚合酶」→ 启动子"],"answer":4},{"explanation":"衰减子 ada di prokariot (operon Trp).","display":"D. 衰减子","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第19题 (hlm. 133)","keywords":["「不包括」→ 衰减子"],"answer":3},{"explanation":"siRNA memotong mRNA; miRNA terutama menghambat translasi.","display":"B. 特异性降解靶mRNA","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第20题 (hlm. 133)","keywords":["「小干扰RNA」→ 降解靶mRNA"],"answer":1},{"explanation":"Tidak menempel langsung ke DNA.","display":"B. 先结合其他转录因子并改变其构象和活性","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第21题 (hlm. 133)","keywords":["「辅调节因子」→ 先结合其他转录因子"],"answer":1},{"explanation":"Di situs CpG → 5-甲基胞嘧啶.","display":"A. 胞嘧啶碱基（C）上","source":"《生物化学习题精选》第2版 · 第十五章 单项选择题 第22题 (hlm. 134)","keywords":["「甲基化」→ 胞嘧啶 C"],"answer":0},{"explanation":"Transkripsi, pascatranskripsi, translasi, pascatranslasi.","display":"A. 转录水平\nC. 转录起始\nD. 翻译水平\nE. 翻译后水平","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第1题 (hlm. 134)","keywords":["「基因表达调控」→ 复制水平不算"],"answer":[0,2,3,4]},{"explanation":"基本转录因子 milik eukariot.","display":"A. 阻遏蛋白\nB. 激活蛋白\nD. 特异因子\nE. 某些小分子化合物","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第2题 (hlm. 134)","keywords":["「原核」→ 阻遏、激活、特异因子、小分子"],"answer":[0,1,3,4]},{"explanation":"Di prokariot transkripsi dan translasi berlangsung bersamaan.","display":"A. 正性调控占主导\nC. 转录与翻译分隔进行\nE. 伴有染色体结构变化","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第3题 (hlm. 134)","keywords":["「真核」→ 正性主导、转录翻译分隔、染色体变化"],"answer":[0,2,4]},{"explanation":"Metilasi umumnya mematikan gen.","display":"A. 主要发生在CpG位点的胞嘧啶上\nC. 需要DNA甲基转移酶的催化\nD. 属于表观遗传修饰调控\nE. 阻碍转录因子与DNA特异碱基序列的结合","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第4题 (hlm. 134)","keywords":["「DNA甲基化」→ 抑制表达"],"answer":[0,2,3,4]},{"explanation":"启动子, 增强子, 沉默子 sendiri adalah 顺式作用元件.","display":"D. 蛋白因子\nE. 反式作用因子","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第5题 (hlm. 135)","keywords":["「特异结合」→ 蛋白因子、反式作用因子"],"answer":[3,4]},{"explanation":"Banyak gen, satu saklar.","display":"B. 数个编码基因\nC. 一个启动序列\nD. 一个操纵序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第6题 (hlm. 135)","keywords":["「操纵子」→ 数个编码基因、1 启动、1 操纵序列"],"answer":[1,2,3]},{"explanation":"Z dan Y adalah gen struktural.","display":"A. I基因\nB. P序列\nD. O序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第7题 (hlm. 135)","keywords":["「起调控作用」→ I、P、O"],"answer":[0,1,3]},{"explanation":"TATA盒, CAAT盒, GC盒, UAS, dan titik awal transkripsi.","display":"A. TATA盒\nB. UAS序列\nC. CAAT盒\nD. 转录起始点\nE. GC盒","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第8题 (hlm. 135)","keywords":["「启动子」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"Ada laktosa dan tidak ada glukosa → operon menyala penuh.","display":"A. 阻遏蛋白去阻遏\nB. cAMP水平升高\nE. 葡萄糖水平降低","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第9题 (hlm. 135)","keywords":["「促进基因转录」→ 去阻遏、cAMP↑、葡萄糖↓"],"answer":[0,1,4]},{"explanation":"RNA apa pun, polipeptida, dan protein.","display":"A. tRNA\nB. mRNA\nC. rRNA\nD. 多肽链\nE. 蛋白质","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第10题 (hlm. 135)","keywords":["「表达产物」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"IPTG = penginduksi buatan, tidak dipecah sel.","display":"B. IPTG\nE. 别乳糖","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第11题 (hlm. 135)","keywords":["「诱导剂」→ 别乳糖、IPTG"],"answer":[1,4]},{"explanation":"Ekor poli-U dan struktur palindrom adalah ciri terminator.","display":"B. 属于顺式作用元件部分的特异碱基序列\nD. 作为RNA聚合酶结合并启动转录的碱基序列","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第12题 (hlm. 135)","keywords":["「启动子」→ DNA 序列、结合 RNA 聚合酶"],"answer":[1,3]},{"explanation":"阻遏蛋白 dan 激活蛋白 adalah istilah prokariot.","display":"C. 通用转录因子\nD. 转录调节因子\nE. 辅调节因子","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第13题 (hlm. 136)","keywords":["「真核」→ 通用、调节、辅调节因子"],"answer":[2,3,4]},{"explanation":"Menempel ke DNA lalu berinteraksi dengan protein lain.","display":"C. DNA-蛋白质相互作用\nE. 蛋白质-蛋白质相互作用","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第14题 (hlm. 136)","keywords":["「转录因子」→ DNA-蛋白、蛋白-蛋白"],"answer":[2,4]},{"explanation":"Ikatan histon–DNA melonggar; prosesnya bisa balik (去乙酰化酶).","display":"A. 中和组蛋白的正电荷\nC. 有利于转录因子与DNA结合\nD. 促进基因转录","source":"《生物化学习题精选》第2版 · 第十五章 多项选择题 第15题 (hlm. 136)","keywords":["「乙酰化」→ 中和正电荷→促进转录"],"answer":[0,2,3]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

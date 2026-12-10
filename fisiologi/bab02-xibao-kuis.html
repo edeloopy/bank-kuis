@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -147,7 +157,7 @@ h1{font-size:1.25rem}
 <script>
 const D = {"title":"第二章 细胞的基本功能 测验","subject":"生理学 · Fisiologi","level":"大二 · 中西医结合","instructions":"请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"},{"type":"jodoh","title":"三、配对题 · Menjodohkan"},{"type":"istilah","title":"四、名词解释 · Definisi istilah"},{"type":"singkat","title":"五、简答题 · Jawaban singkat"},{"type":"uraian","title":"六、问答题 · Uraian"},{"type":"bs","title":"七、判断题 · Benar/Salah"}],"questions":[{"n":1,"type":"pg","question":"下列物质中，主要以单纯扩散方式通过细胞膜的是：","pts":1,"sec":0,"options":["葡萄糖","Na⁺","O₂ 和 CO₂","氨基酸"]},{"n":2,"type":"pg","question":"葡萄糖进入红细胞的方式是：","pts":1,"sec":0,"options":["载体介导的易化扩散","单纯扩散","原发性主动转运","入胞"]},{"n":3,"type":"pg","question":"载体介导的易化扩散的特点不包括：","pts":1,"sec":0,"options":["特异性","饱和现象","竞争性抑制","逆浓度梯度、消耗能量"]},{"n":4,"type":"pg","question":"钠-钾泵每分解 1 分子 ATP，可以：","pts":1,"sec":0,"options":["移出 2 个 Na⁺，移入 3 个 K⁺","移出 3 个 Na⁺，移入 2 个 K⁺","移出 3 个 K⁺，移入 2 个 Na⁺","移入 3 个 Na⁺，移出 2 个 K⁺"]},{"n":5,"type":"pg","question":"关于钠-钾泵的生理意义，错误的是：","pts":1,"sec":0,"options":["维持细胞内高 K⁺","直接为单纯扩散提供能量","维持细胞内渗透压和细胞容积","为继发性主动转运提供势能储备"]},{"n":6,"type":"pg","question":"小肠上皮细胞吸收葡萄糖的方式是：","pts":1,"sec":0,"options":["单纯扩散","通道介导的易化扩散","原发性主动转运","继发性主动转运"]},{"n":7,"type":"pg","question":"细菌、大分子蛋白质进入细胞的方式是：","pts":1,"sec":0,"options":["入胞","出胞","易化扩散","单纯扩散"]},{"n":8,"type":"pg","question":"静息时细胞膜两侧的电位状态是：","pts":1,"sec":0,"options":["内正外负","内外电位相等","内负外正（极化）","内负外负"]},{"n":9,"type":"pg","question":"静息电位的数值接近于：","pts":1,"sec":0,"options":["Na⁺ 平衡电位","Cl⁻ 平衡电位","Ca²⁺ 平衡电位","K⁺ 平衡电位"]},{"n":10,"type":"pg","question":"细胞外液 K⁺ 浓度升高时，静息电位：","pts":1,"sec":0,"options":["绝对值增大","绝对值减小","不变","先增大后减小"]},{"n":11,"type":"pg","question":"神经纤维动作电位上升支（除极相）主要是由于：","pts":1,"sec":0,"options":["Na⁺ 内流","K⁺ 外流","Cl⁻ 内流","Ca²⁺ 内流"]},{"n":12,"type":"pg","question":"神经纤维动作电位下降支（复极相）主要是由于：","pts":1,"sec":0,"options":["Na⁺ 内流","Ca²⁺ 内流","K⁺ 外流","Cl⁻ 外流"]},{"n":13,"type":"pg","question":"阈电位是指：","pts":1,"sec":0,"options":["引起动作电位的最小刺激强度","膜去极化达到能引发动作电位的临界膜电位","细胞静息时的膜电位","动作电位的超射值"]},{"n":14,"type":"pg","question":"衡量组织兴奋性高低的常用指标是：","pts":1,"sec":0,"options":["静息电位","动作电位幅度","阈电位","阈强度（阈值）"]},{"n":15,"type":"pg","question":"下列哪项不是动作电位的特点：","pts":1,"sec":0,"options":["全或无","不衰减性传导","可以总和（叠加）","可以向远处传播"]},{"n":16,"type":"pg","question":"局部电位的特点是：","pts":1,"sec":0,"options":["可以总和，衰减性扩布","全或无","不衰减性传导","有不应期"]},{"n":17,"type":"pg","question":"细胞在绝对不应期内，兴奋性为：","pts":1,"sec":0,"options":["零","低于正常","高于正常","正常"]},{"n":18,"type":"pg","question":"有髓神经纤维的兴奋传导方式是：","pts":1,"sec":0,"options":["在每一点依次传导","以电紧张方式衰减扩布","化学传递","跳跃式传导"]},{"n":19,"type":"pg","question":"神经-肌接头处的化学递质是：","pts":1,"sec":0,"options":["去甲肾上腺素","乙酰胆碱","多巴胺","5-羟色胺"]},{"n":20,"type":"pg","question":"触发神经末梢释放 ACh 的关键离子是：","pts":1,"sec":0,"options":["Na⁺","K⁺","Ca²⁺","Cl⁻"]},{"n":21,"type":"pg","question":"终板膜上与 ACh 结合的受体是：","pts":1,"sec":0,"options":["M 型胆碱能受体","α 肾上腺素能受体","β 肾上腺素能受体","N₂ 型胆碱能受体"]},{"n":22,"type":"pg","question":"箭毒引起肌肉松弛的机制是：","pts":1,"sec":0,"options":["阻断终板膜上的 ACh 受体","抑制胆碱酯酶","促进 ACh 释放","阻断神经末梢钙通道"]},{"n":23,"type":"pg","question":"新斯的明可使肌肉收缩增强，原因是：","pts":1,"sec":0,"options":["阻断 N₂ 受体","促进 Ca²⁺ 内流","抑制胆碱酯酶，ACh 作用增强","阻断钠通道"]},{"n":24,"type":"pg","question":"兴奋-收缩耦联的结构基础是：","pts":1,"sec":0,"options":["肌节","三联管","横桥","运动终板"]},{"n":25,"type":"pg","question":"在整体内，骨骼肌的收缩形式基本上都是：","pts":1,"sec":0,"options":["完全强直收缩","单收缩","不完全强直收缩","一连串单收缩"]},{"n":26,"type":"pgk","question":"下列属于被动转运的是（多选）：","pts":2,"sec":1,"options":["单纯扩散","易化扩散","钠-钾泵转运","渗透","入胞"]},{"n":27,"type":"pgk","question":"载体介导的易化扩散的特点有（多选）：","pts":2,"sec":1,"options":["特异性","饱和现象","竞争性抑制","逆浓度梯度","门控性"]},{"n":28,"type":"pgk","question":"通道介导的易化扩散的特点有（多选）：","pts":2,"sec":1,"options":["选择性","门控性","饱和现象","消耗 ATP"]},{"n":29,"type":"pgk","question":"关于钠-钾泵，正确的是（多选）：","pts":2,"sec":1,"options":["逆浓度梯度转运","消耗能量","具有生电性","维持细胞内高 K⁺","顺浓度梯度转运"]},{"n":30,"type":"pgk","question":"静息电位形成的条件包括（多选）：","pts":2,"sec":1,"options":["细胞内高 K⁺、细胞外高 Na⁺","静息时膜对 K⁺ 的通透性较大","静息时膜对 Na⁺ 的通透性较大","膜对细胞内蛋白质不通透"]},{"n":31,"type":"pgk","question":"电压门控钠通道的功能状态有（多选）：","pts":2,"sec":1,"options":["备用状态","激活状态","失活状态","饱和状态"]},{"n":32,"type":"pgk","question":"刺激引起兴奋的条件包括（多选）：","pts":2,"sec":1,"options":["刺激强度","刺激持续时间","刺激强度对时间的变化率","细胞体积大小"]},{"n":33,"type":"pgk","question":"神经-肌接头处兴奋传递的特点有（多选）：","pts":2,"sec":1,"options":["单向传递","时间延搁","一对一传递","易受药物和缺氧影响","双向传递"]},{"n":34,"type":"pgk","question":"构成细肌丝的蛋白质有（多选）：","pts":2,"sec":1,"options":["肌动蛋白","原肌球蛋白","肌钙蛋白","肌球蛋白"]},{"n":35,"type":"pgk","question":"骨骼肌收缩时（多选）：","pts":2,"sec":1,"options":["暗带长度不变","明带变窄","H 带变窄","粗肌丝缩短","肌节缩短"]},{"n":36,"type":"jodoh","question":"把蛋白质/酶与其作用配对。","pts":5,"sec":2,"left":["肌球蛋白","肌动蛋白","原肌球蛋白","肌钙蛋白","胆碱酯酶"],"right":["水解 ACh，终止其作用","与 Ca²⁺ 结合，引起构象改变","提供与横桥结合的位点","形成横桥，具有 ATP 酶活性","安静时掩盖结合位点"],"per":1},{"n":37,"type":"istilah","question":"静息电位","pts":3,"sec":3,"lines":3},{"n":38,"type":"istilah","question":"动作电位","pts":3,"sec":3,"lines":3},{"n":39,"type":"istilah","question":"阈电位","pts":3,"sec":3,"lines":2},{"n":40,"type":"istilah","question":"兴奋-收缩耦联","pts":3,"sec":3,"lines":3},{"n":41,"type":"istilah","question":"终板电位","pts":3,"sec":3,"lines":3},{"n":42,"type":"singkat","question":"简述钠-钾泵的生理意义。","pts":5,"sec":4,"lines":5},{"n":43,"type":"singkat","question":"简述神经-肌接头处兴奋传递的过程。","pts":5,"sec":4,"lines":5},{"n":44,"type":"uraian","question":"论述神经纤维动作电位的产生机制（离子机制）。","pts":8,"sec":5,"lines":7},{"n":45,"type":"uraian","question":"论述骨骼肌兴奋-收缩耦联的基本过程及肌丝滑行的机制。","pts":8,"sec":5,"lines":8},{"n":46,"type":"bs","question":"静息电位表现为膜内负、膜外正。","pts":1,"sec":6},{"n":47,"type":"bs","question":"局部电位具有“全或无”的特点。","pts":1,"sec":6},{"n":48,"type":"bs","question":"单纯扩散需要消耗能量。","pts":1,"sec":6},{"n":49,"type":"bs","question":"钠通道处于失活状态时，即使给予很强的刺激也不能再次激活。","pts":1,"sec":6},{"n":50,"type":"bs","question":"有髓神经纤维的传导速度比无髓神经纤维慢。","pts":1,"sec":6}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"单纯扩散转运脂溶性小分子，如 O₂、CO₂、甾体类激素。Glukosa dan asam amino butuh 载体 (karier), Na⁺ butuh 通道.","display":"C. O₂ 和 CO₂","source":"Bab 2 §1","answer":2},{"explanation":"葡萄糖顺浓度梯度、借助载体进入红细胞，属于载体介导的易化扩散。Tidak pakai energi, jadi bukan transport aktif.","display":"A. 载体介导的易化扩散","source":"Bab 2 §1","answer":0},{"explanation":"易化扩散属于被动转运，顺浓度梯度、不耗能。Ciri karier: 特异性、饱和、竞争性抑制.","display":"D. 逆浓度梯度、消耗能量","source":"Bab 2 §1","answer":3},{"explanation":"钠泵：3 Na⁺ 出、2 K⁺ 进，所以有生电性。Ingat: \"3 keluar, 2 masuk\" — Na⁺ dibuang, K⁺ disimpan di dalam sel.","display":"B. 移出 3 个 Na⁺，移入 2 个 K⁺","source":"Bab 2 §1","answer":1},{"explanation":"单纯扩散不需要能量。钠泵意义：细胞内高钾、维持渗透压和容积、继发性主动转运的动力、生物电的基础。","display":"B. 直接为单纯扩散提供能量","source":"Bab 2 §1","answer":1},{"explanation":"葡萄糖与 Na⁺ 同向转运，能量间接来自钠泵造成的 Na⁺ 浓度差，所以是继发性主动转运。Energi \"pinjam\" dari gradien Na⁺.","display":"D. 继发性主动转运","source":"Bab 2 §1","answer":3},{"explanation":"大分子或颗粒物质以囊泡形式进入细胞，称为入胞 (endositosis)。出胞 adalah kebalikannya, misalnya sekresi.","display":"A. 入胞","source":"Bab 2 §1","answer":0},{"explanation":"静息电位表现为内负外正，称为极化状态。Ini \"posisi diam\" sel.","display":"C. 内负外正（极化）","source":"Bab 2 §2","answer":2},{"explanation":"静息时膜对 K⁺ 通透性最大，K⁺ 外流形成静息电位，所以静息电位≈钾平衡电位（略小于 E_K，因为也有少量 Na⁺ 内流）。","display":"D. K⁺ 平衡电位","source":"Bab 2 §2","keywords":["「静息电位」→ K⁺ 平衡电位"],"answer":3},{"explanation":"细胞外 K⁺↑ → 膜内外 K⁺ 浓度差↓ → K⁺ 外流减少 → 静息电位绝对值减小。Beda konsentrasi kecil, dorongan K⁺ keluar melemah.","display":"B. 绝对值减小","source":"Bab 2 §2","answer":1},{"explanation":"膜去极化达阈电位 → 电压门控钠通道开放 → 大量 Na⁺ 内流，形成上升支。K⁺ 外流 justru membentuk fase turun.","display":"A. Na⁺ 内流","source":"Bab 2 §2","keywords":["「上升支 / 除极」→ Na⁺ 内流"],"answer":0},{"explanation":"复极时钠通道失活，电压门控钾通道开放，K⁺ 外流形成下降支。","display":"C. K⁺ 外流","source":"Bab 2 §2","answer":2},{"explanation":"阈电位 = 细胞膜除极达到产生动作电位的膜电位水平。\"最小刺激强度\" itu 阈强度 (阈值), bukan 阈电位 — jangan tertukar.","display":"B. 膜去极化达到能引发动作电位的临界膜电位","source":"Bab 2 §2","answer":1},{"explanation":"阈强度是衡量兴奋性的常用指标：阈值越小，兴奋性越高（反比关系）。","display":"D. 阈强度（阈值）","source":"Bab 2 §2","answer":3},{"explanation":"动作电位：全或无、不衰减、不叠加。可以总和是局部电位的特点。","display":"C. 可以总和（叠加）","source":"Bab 2 §2","answer":2},{"explanation":"阈下刺激产生局部电位：等级性（非全或无）、衰减性扩布、可总和（时间总和与空间总和）。例：终板电位、EPSP。","display":"A. 可以总和，衰减性扩布","source":"Bab 2 §2","answer":0},{"explanation":"绝对不应期钠通道处于失活状态，无论刺激多强都不能产生动作电位，兴奋性为零。Lalu berurutan: 相对不应期 (di bawah normal) → 超常期 → 低常期.","display":"A. 零","source":"Bab 2 §2","answer":0},{"explanation":"有髓纤维在郎飞结之间跳跃式传导：传导快、耗能低。无髓纤维 memakai 局部电流, menjalar titik demi titik.","display":"D. 跳跃式传导","source":"Bab 2 §2","answer":3},{"explanation":"运动神经末梢释放乙酰胆碱 (ACh)，作用于终板膜 N₂ 型胆碱能受体。","display":"B. 乙酰胆碱","source":"Bab 2 §3","answer":1},{"explanation":"末梢动作电位 → 电压门控钙通道开放 → Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放。","display":"C. Ca²⁺","source":"Bab 2 §3","keywords":["「递质释放」→ Ca²⁺ 内流"],"answer":2},{"explanation":"终板膜上是 N₂ 型胆碱能受体（配体门控通道），结合 ACh 后 Na⁺ 内流产生终板电位。","display":"D. N₂ 型胆碱能受体","source":"Bab 2 §3","answer":3},{"explanation":"箭毒阻断 ACh 受体，ACh 无法作用 → 不产生终板电位 → 肌肉松弛。抑制胆碱酯酶 adalah cara kerja 新斯的明, bukan 箭毒.","display":"A. 阻断终板膜上的 ACh 受体","source":"Bab 2 §3","keywords":["「箭毒」→ 阻断 N₂ 受体"],"answer":0},{"explanation":"新斯的明是抗胆碱酯酶药，ACh 不被分解，在接头间隙积聚，作用增强。","display":"C. 抑制胆碱酯酶，ACh 作用增强","source":"Bab 2 §3","answer":2},{"explanation":"三联管 = 1 个横管 + 2 个终池，把横管的电变化转变为终池释放 Ca²⁺。Kunci (关键因子)-nya adalah Ca²⁺.","display":"B. 三联管","source":"Bab 2 §4","keywords":["「耦联的结构基础」→ 三联管"],"answer":1},{"explanation":"运动神经发放的冲动频率高，整体内骨骼肌收缩都属于（完全）强直收缩，可产生更大的张力。Poin merah di PDF.","display":"A. 完全强直收缩","source":"Bab 2 §4","answer":0},{"explanation":"被动转运：顺浓度梯度、不耗能，包括单纯扩散、易化扩散、渗透（水）。钠泵是主动转运，入胞是囊泡转运。","display":"A. 单纯扩散\nB. 易化扩散\nD. 渗透","source":"Bab 2 §1","answer":[0,1,3]},{"explanation":"载体：特异性、饱和、竞争性抑制。门控性是通道的特点；逆浓度梯度属于主动转运。","display":"A. 特异性\nB. 饱和现象\nC. 竞争性抑制","source":"Bab 2 §1","answer":[0,1,2]},{"explanation":"通道：选择性（特异性）和门控性（电压、化学、机械门控）。饱和是载体的特点；易化扩散不耗 ATP。","display":"A. 选择性\nB. 门控性","source":"Bab 2 §1","answer":[0,1]},{"explanation":"钠泵是原发性主动转运：逆浓度梯度、耗能（钠钾 ATP 酶）、生电性（3 出 2 进），维持细胞内高钾、细胞外高钠。","display":"A. 逆浓度梯度转运\nB. 消耗能量\nC. 具有生电性\nD. 维持细胞内高 K⁺","source":"Bab 2 §1","answer":[0,1,2,3]},{"explanation":"两条件：① 离子分布不均（内高钾、外高钠）；② 膜的选择通透性（对 K⁺ 大、对 Na⁺ 小、对蛋白质不通透）。","display":"A. 细胞内高 K⁺、细胞外高 Na⁺\nB. 静息时膜对 K⁺ 的通透性较大\nD. 膜对细胞内蛋白质不通透","source":"Bab 2 §2","answer":[0,1,3]},{"explanation":"钠通道三种状态：备用 (closed) → 激活 (open) → 失活 (inactivation) → 再回到备用。\"饱和\" bukan status kanal.","display":"A. 备用状态\nB. 激活状态\nC. 失活状态","source":"Bab 2 §2","answer":[0,1,2]},{"explanation":"刺激三要素：强度、持续时间、强度-时间变化率。","display":"A. 刺激强度\nB. 刺激持续时间\nC. 刺激强度对时间的变化率","source":"Bab 2 §2","answer":[0,1,2]},{"explanation":"接头传递特点：单方向、突触延搁、一对一、易受缺氧及药物影响。Bukan dua arah.","display":"A. 单向传递\nB. 时间延搁\nC. 一对一传递\nD. 易受药物和缺氧影响","source":"Bab 2 §3","answer":[0,1,2,3]},{"explanation":"细肌丝 = 肌动蛋白 + 原肌球蛋白 + 肌钙蛋白。肌球蛋白 membentuk 粗肌丝 (filamen tebal).","display":"A. 肌动蛋白\nB. 原肌球蛋白\nC. 肌钙蛋白","source":"Bab 2 §4","answer":[0,1,2]},{"explanation":"肌丝滑行：细肌丝滑向 M 线，肌丝本身长度不变，所以暗带不变；明带、H 带变窄，肌节缩短。","display":"A. 暗带长度不变\nB. 明带变窄\nC. H 带变窄\nE. 肌节缩短","source":"Bab 2 §4","answer":[0,1,2,4]},{"explanation":"收缩蛋白：肌球蛋白、肌动蛋白；调节蛋白：原肌球蛋白、肌钙蛋白。胆碱酯酶 di 终板 memecah ACh menjadi 胆碱 + 乙酸.","display":"1. 肌球蛋白 → D. 形成横桥，具有 ATP 酶活性\n2. 肌动蛋白 → C. 提供与横桥结合的位点\n3. 原肌球蛋白 → E. 安静时掩盖结合位点\n4. 肌钙蛋白 → B. 与 Ca²⁺ 结合，引起构象改变\n5. 胆碱酯酶 → A. 水解 ACh，终止其作用","source":"Bab 2 §3-4","answer":[3,2,4,1,0]},{"explanation":"Tiga kata kunci: 静息、电位差、内负外正 (≈ E_K).","display":"细胞在静息状态下（未受刺激时）存在于细胞膜内外两侧的电位差，表现为内负外正，其数值近似于 K⁺ 平衡电位。","source":"Bab 2 §2","points":["静息状态（未受刺激）","膜内外两侧的电位差","内负外正 / 近似 K⁺ 平衡电位"]},{"explanation":"动作电位是兴奋的标志 (tanda eksitasi).","display":"细胞膜受刺激后，在静息电位基础上发生的一次膜两侧电位快速的倒转和复原（先除极后复极），并可向远处传播。","source":"Bab 2 §2","points":["受刺激后在静息电位基础上","快速倒转和复原（除极、复极）","可向远处传播"]},{"explanation":"Jangan tertukar dengan 阈强度 (kekuatan rangsang minimal).","display":"细胞膜去极化达到能引发动作电位的临界膜电位水平。","source":"Bab 2 §2","points":["膜去极化","能引发动作电位的临界膜电位"]},{"explanation":"Poin ★ di PDF dan merah di PPT.","display":"把肌细胞膜的电兴奋（动作电位）和肌丝滑行的机械收缩联系起来的中介过程。结构基础是三联管，关键因子是 Ca²⁺。","source":"Bab 2 §4","points":["电兴奋（动作电位）与机械收缩之间的中介过程","结构基础：三联管","关键因子：Ca²⁺"]},{"explanation":"终板电位 (EPP) adalah contoh 局部电位.","display":"ACh 与终板膜 N₂ 受体结合，使终板膜 Na⁺ 内流而产生的局部去极化电位；属于局部电位，可总和，达阈电位后引起肌膜动作电位。","source":"Bab 2 §3","points":["ACh 与终板膜 N₂ 受体结合","终板膜去极化（Na⁺ 内流）","局部电位，可总和"]},{"explanation":"Trik: \"K-tinggi, Volume, Pinjaman energi, Listrik\".","display":"① 造成细胞内高 K⁺（胞内代谢反应所需）；② 维持细胞内渗透压和细胞容积；③ 建立 Na⁺ 浓度势能储备，为继发性主动转运提供动力；④ 造成膜内外 Na⁺、K⁺ 不均匀分布，是生物电产生的基础；⑤ 生电性，参与静息电位。","source":"Bab 2 §1","points":["细胞内高 K⁺","维持渗透压和细胞容积","继发性主动转运的动力","生物电产生的基础"]},{"explanation":"Trik: \"Listrik → Kalsium → ACh → Reseptor → EPP → AP\".","display":"神经冲动到达末梢，接头前膜去极化 → 电压门控 Ca²⁺ 通道开放，Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放到接头间隙 → ACh 与终板膜 N₂ 受体结合，Na⁺ 内流 → 终板电位 → 终板电位扩布使邻近肌膜达阈电位，爆发动作电位 → ACh 被胆碱酯酶水解。","source":"Bab 2 §3","points":["末梢去极化，Ca²⁺ 内流","ACh 释放（出胞）","ACh 与 N₂ 受体结合，产生终板电位","肌膜达阈电位产生动作电位；胆碱酯酶水解 ACh"]},{"explanation":"Inti: Na⁺ masuk = naik, K⁺ keluar = turun, pompa membereskan.","display":"① 刺激使膜去极化达阈电位，电压门控钠通道大量开放（再生性激活），Na⁺ 顺浓度差和电位差快速内流，形成上升支（除极），膜电位接近 Na⁺ 平衡电位（超射）；② 钠通道很快失活关闭，电压门控钾通道开放，K⁺ 外流，形成下降支（复极）；③ 动作电位之后，钠-钾泵活动增强，排出 Na⁺、摄回 K⁺，恢复静息时的离子分布。","source":"Bab 2 §2","points":["达阈电位，钠通道开放，Na⁺ 内流 → 上升支","钠通道失活，钾通道开放，K⁺ 外流 → 下降支","钠泵排 Na⁺ 摄 K⁺，恢复离子分布","上升支接近 Na⁺ 平衡电位（超射）"]},{"explanation":"Analogi: T 管 = lift, 终池 = gudang Ca²⁺, 肌钙蛋白 = gembok, 横桥 = dayung, ATP = tenaga.","display":"兴奋-收缩耦联：① 肌膜动作电位沿横管传向细胞深部；② 三联管处把电信号转变为终池释放 Ca²⁺，胞质 Ca²⁺ 升高；③ 肌浆网钙泵回收 Ca²⁺，肌肉舒张。肌丝滑行：Ca²⁺ 与肌钙蛋白结合 → 肌钙蛋白构象改变 → 原肌球蛋白移位，暴露肌动蛋白结合位点 → 横桥与肌动蛋白结合，分解 ATP，向 M 线摆动 → 细肌丝向粗肌丝中央滑行，肌节缩短；Ca²⁺ 回收后肌肉舒张。","source":"Bab 2 §4","points":["横管传导兴奋至细胞深部","三联管：终池释放 Ca²⁺（结构基础三联管，关键 Ca²⁺）","Ca²⁺ 与肌钙蛋白结合，原肌球蛋白移位，横桥结合、摆动（ATP）","钙泵回收 Ca²⁺ → 舒张"]},{"explanation":"正确。静息电位 = 内负外正，称极化状态。","display":"对 Benar","source":"Bab 2 §2","answer":true},{"explanation":"错误。全或无是动作电位的特点；局部电位是等级性的，可以总和。","display":"错 Salah","source":"Bab 2 §2","answer":false},{"explanation":"错误。单纯扩散属被动转运，顺浓度梯度，不耗能。","display":"错 Salah","source":"Bab 2 §1","answer":false},{"explanation":"正确。这就是绝对不应期，兴奋性为零。","display":"对 Benar","source":"Bab 2 §2","answer":true},{"explanation":"错误。有髓纤维跳跃式传导：更快、耗能更低。","display":"错 Salah","source":"Bab 2 §2","answer":false}];
+const KEY = [{"explanation":"单纯扩散转运脂溶性小分子，如 O₂、CO₂、甾体类激素。Glukosa dan asam amino butuh 载体 (karier), Na⁺ butuh 通道.","display":"C. O₂ 和 CO₂","source":"Bab 2 §1","answer":2,"keywords":["「单纯扩散」→ O₂、CO₂ (脂溶性小分子)"]},{"explanation":"葡萄糖顺浓度梯度、借助载体进入红细胞，属于载体介导的易化扩散。Tidak pakai energi, jadi bukan transport aktif.","display":"A. 载体介导的易化扩散","source":"Bab 2 §1","answer":0,"keywords":["「进入红细胞」→ 载体易化扩散"]},{"explanation":"易化扩散属于被动转运，顺浓度梯度、不耗能。Ciri karier: 特异性、饱和、竞争性抑制.","display":"D. 逆浓度梯度、消耗能量","source":"Bab 2 §1","answer":3,"keywords":["「不包括」→ 逆浓度、耗能 (那是主动转运)"]},{"explanation":"钠泵：3 Na⁺ 出、2 K⁺ 进，所以有生电性。Ingat: \"3 keluar, 2 masuk\" — Na⁺ dibuang, K⁺ disimpan di dalam sel.","display":"B. 移出 3 个 Na⁺，移入 2 个 K⁺","source":"Bab 2 §1","answer":1,"keywords":["「钠-钾泵」→ 3 Na⁺ 出, 2 K⁺ 入"]},{"explanation":"单纯扩散不需要能量。钠泵意义：细胞内高钾、维持渗透压和容积、继发性主动转运的动力、生物电的基础。","display":"B. 直接为单纯扩散提供能量","source":"Bab 2 §1","answer":1,"keywords":["「错误」→ 单纯扩散不需能量"]},{"explanation":"葡萄糖与 Na⁺ 同向转运，能量间接来自钠泵造成的 Na⁺ 浓度差，所以是继发性主动转运。Energi \"pinjam\" dari gradien Na⁺.","display":"D. 继发性主动转运","source":"Bab 2 §1","answer":3,"keywords":["「小肠上皮」→ 继发性主动转运"]},{"explanation":"大分子或颗粒物质以囊泡形式进入细胞，称为入胞 (endositosis)。出胞 adalah kebalikannya, misalnya sekresi.","display":"A. 入胞","source":"Bab 2 §1","answer":0,"keywords":["「大分子」→ 入胞"]},{"explanation":"静息电位表现为内负外正，称为极化状态。Ini \"posisi diam\" sel.","display":"C. 内负外正（极化）","source":"Bab 2 §2","answer":2,"keywords":["「静息」→ 内负外正"]},{"explanation":"静息时膜对 K⁺ 通透性最大，K⁺ 外流形成静息电位，所以静息电位≈钾平衡电位（略小于 E_K，因为也有少量 Na⁺ 内流）。","display":"D. K⁺ 平衡电位","source":"Bab 2 §2","keywords":["「静息电位」→ K⁺ 平衡电位"],"answer":3},{"explanation":"细胞外 K⁺↑ → 膜内外 K⁺ 浓度差↓ → K⁺ 外流减少 → 静息电位绝对值减小。Beda konsentrasi kecil, dorongan K⁺ keluar melemah.","display":"B. 绝对值减小","source":"Bab 2 §2","answer":1,"keywords":["「K⁺ 浓度升高」→ 静息电位绝对值减小"]},{"explanation":"膜去极化达阈电位 → 电压门控钠通道开放 → 大量 Na⁺ 内流，形成上升支。K⁺ 外流 justru membentuk fase turun.","display":"A. Na⁺ 内流","source":"Bab 2 §2","keywords":["「上升支 / 除极」→ Na⁺ 内流"],"answer":0},{"explanation":"复极时钠通道失活，电压门控钾通道开放，K⁺ 外流形成下降支。","display":"C. K⁺ 外流","source":"Bab 2 §2","answer":2,"keywords":["「下降支」→ K⁺ 外流"]},{"explanation":"阈电位 = 细胞膜除极达到产生动作电位的膜电位水平。\"最小刺激强度\" itu 阈强度 (阈值), bukan 阈电位 — jangan tertukar.","display":"B. 膜去极化达到能引发动作电位的临界膜电位","source":"Bab 2 §2","answer":1,"keywords":["「阈电位」→ 引发动作电位的临界膜电位"]},{"explanation":"阈强度是衡量兴奋性的常用指标：阈值越小，兴奋性越高（反比关系）。","display":"D. 阈强度（阈值）","source":"Bab 2 §2","answer":3,"keywords":["「兴奋性高低」→ 阈强度 (成反比)"]},{"explanation":"动作电位：全或无、不衰减、不叠加。可以总和是局部电位的特点。","display":"C. 可以总和（叠加）","source":"Bab 2 §2","answer":2,"keywords":["「不是」→ 可总和 (那是局部电位)"]},{"explanation":"阈下刺激产生局部电位：等级性（非全或无）、衰减性扩布、可总和（时间总和与空间总和）。例：终板电位、EPSP。","display":"A. 可以总和，衰减性扩布","source":"Bab 2 §2","answer":0,"keywords":["「局部电位」→ 可总和、衰减"]},{"explanation":"绝对不应期钠通道处于失活状态，无论刺激多强都不能产生动作电位，兴奋性为零。Lalu berurutan: 相对不应期 (di bawah normal) → 超常期 → 低常期.","display":"A. 零","source":"Bab 2 §2","answer":0,"keywords":["「绝对不应期」→ 零"]},{"explanation":"有髓纤维在郎飞结之间跳跃式传导：传导快、耗能低。无髓纤维 memakai 局部电流, menjalar titik demi titik.","display":"D. 跳跃式传导","source":"Bab 2 §2","answer":3,"keywords":["「有髓」→ 跳跃式传导"]},{"explanation":"运动神经末梢释放乙酰胆碱 (ACh)，作用于终板膜 N₂ 型胆碱能受体。","display":"B. 乙酰胆碱","source":"Bab 2 §3","answer":1,"keywords":["「神经-肌接头」→ 乙酰胆碱"]},{"explanation":"末梢动作电位 → 电压门控钙通道开放 → Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放。","display":"C. Ca²⁺","source":"Bab 2 §3","keywords":["「递质释放」→ Ca²⁺ 内流"],"answer":2},{"explanation":"终板膜上是 N₂ 型胆碱能受体（配体门控通道），结合 ACh 后 Na⁺ 内流产生终板电位。","display":"D. N₂ 型胆碱能受体","source":"Bab 2 §3","answer":3,"keywords":["「终板膜」→ N₂ 受体"]},{"explanation":"箭毒阻断 ACh 受体，ACh 无法作用 → 不产生终板电位 → 肌肉松弛。抑制胆碱酯酶 adalah cara kerja 新斯的明, bukan 箭毒.","display":"A. 阻断终板膜上的 ACh 受体","source":"Bab 2 §3","keywords":["「箭毒」→ 阻断 N₂ 受体"],"answer":0},{"explanation":"新斯的明是抗胆碱酯酶药，ACh 不被分解，在接头间隙积聚，作用增强。","display":"C. 抑制胆碱酯酶，ACh 作用增强","source":"Bab 2 §3","answer":2,"keywords":["「新斯的明」→ 抑制胆碱酯酶"]},{"explanation":"三联管 = 1 个横管 + 2 个终池，把横管的电变化转变为终池释放 Ca²⁺。Kunci (关键因子)-nya adalah Ca²⁺.","display":"B. 三联管","source":"Bab 2 §4","keywords":["「耦联的结构基础」→ 三联管"],"answer":1},{"explanation":"运动神经发放的冲动频率高，整体内骨骼肌收缩都属于（完全）强直收缩，可产生更大的张力。Poin merah di PDF.","display":"A. 完全强直收缩","source":"Bab 2 §4","answer":0,"keywords":["「整体内」→ 完全强直收缩"]},{"explanation":"被动转运：顺浓度梯度、不耗能，包括单纯扩散、易化扩散、渗透（水）。钠泵是主动转运，入胞是囊泡转运。","display":"A. 单纯扩散\nB. 易化扩散\nD. 渗透","source":"Bab 2 §1","answer":[0,1,3],"keywords":["「被动转运」→ 单纯扩散、易化扩散、渗透"]},{"explanation":"载体：特异性、饱和、竞争性抑制。门控性是通道的特点；逆浓度梯度属于主动转运。","display":"A. 特异性\nB. 饱和现象\nC. 竞争性抑制","source":"Bab 2 §1","answer":[0,1,2],"keywords":["「载体介导」→ 特异、饱和、竞争"]},{"explanation":"通道：选择性（特异性）和门控性（电压、化学、机械门控）。饱和是载体的特点；易化扩散不耗 ATP。","display":"A. 选择性\nB. 门控性","source":"Bab 2 §1","answer":[0,1],"keywords":["「通道介导」→ 选择性、门控性"]},{"explanation":"钠泵是原发性主动转运：逆浓度梯度、耗能（钠钾 ATP 酶）、生电性（3 出 2 进），维持细胞内高钾、细胞外高钠。","display":"A. 逆浓度梯度转运\nB. 消耗能量\nC. 具有生电性\nD. 维持细胞内高 K⁺","source":"Bab 2 §1","answer":[0,1,2,3],"keywords":["「钠-钾泵」→ 逆浓度、耗能、生电、胞内高 K⁺"]},{"explanation":"两条件：① 离子分布不均（内高钾、外高钠）；② 膜的选择通透性（对 K⁺ 大、对 Na⁺ 小、对蛋白质不通透）。","display":"A. 细胞内高 K⁺、细胞外高 Na⁺\nB. 静息时膜对 K⁺ 的通透性较大\nD. 膜对细胞内蛋白质不通透","source":"Bab 2 §2","answer":[0,1,3],"keywords":["「静息电位」→ K⁺ 浓度差 + 对 K⁺ 通透"]},{"explanation":"钠通道三种状态：备用 (closed) → 激活 (open) → 失活 (inactivation) → 再回到备用。\"饱和\" bukan status kanal.","display":"A. 备用状态\nB. 激活状态\nC. 失活状态","source":"Bab 2 §2","answer":[0,1,2],"keywords":["「钠通道」→ 备用、激活、失活"]},{"explanation":"刺激三要素：强度、持续时间、强度-时间变化率。","display":"A. 刺激强度\nB. 刺激持续时间\nC. 刺激强度对时间的变化率","source":"Bab 2 §2","answer":[0,1,2],"keywords":["「条件」→ 强度、时间、强度变化率"]},{"explanation":"接头传递特点：单方向、突触延搁、一对一、易受缺氧及药物影响。Bukan dua arah.","display":"A. 单向传递\nB. 时间延搁\nC. 一对一传递\nD. 易受药物和缺氧影响","source":"Bab 2 §3","answer":[0,1,2,3],"keywords":["「特点」→ 单向、延搁、一对一、易受影响"]},{"explanation":"细肌丝 = 肌动蛋白 + 原肌球蛋白 + 肌钙蛋白。肌球蛋白 membentuk 粗肌丝 (filamen tebal).","display":"A. 肌动蛋白\nB. 原肌球蛋白\nC. 肌钙蛋白","source":"Bab 2 §4","answer":[0,1,2],"keywords":["「细肌丝」→ 肌动、原肌球、肌钙蛋白"]},{"explanation":"肌丝滑行：细肌丝滑向 M 线，肌丝本身长度不变，所以暗带不变；明带、H 带变窄，肌节缩短。","display":"A. 暗带长度不变\nB. 明带变窄\nC. H 带变窄\nE. 肌节缩短","source":"Bab 2 §4","answer":[0,1,2,4],"keywords":["「收缩时」→ 暗带不变, 明带和 H 带变窄"]},{"explanation":"收缩蛋白：肌球蛋白、肌动蛋白；调节蛋白：原肌球蛋白、肌钙蛋白。胆碱酯酶 di 终板 memecah ACh menjadi 胆碱 + 乙酸.","display":"1. 肌球蛋白 → D. 形成横桥，具有 ATP 酶活性\n2. 肌动蛋白 → C. 提供与横桥结合的位点\n3. 原肌球蛋白 → E. 安静时掩盖结合位点\n4. 肌钙蛋白 → B. 与 Ca²⁺ 结合，引起构象改变\n5. 胆碱酯酶 → A. 水解 ACh，终止其作用","source":"Bab 2 §3-4","answer":[3,2,4,1,0]},{"explanation":"Tiga kata kunci: 静息、电位差、内负外正 (≈ E_K).","display":"细胞在静息状态下（未受刺激时）存在于细胞膜内外两侧的电位差，表现为内负外正，其数值近似于 K⁺ 平衡电位。","source":"Bab 2 §2","points":["静息状态（未受刺激）","膜内外两侧的电位差","内负外正 / 近似 K⁺ 平衡电位"]},{"explanation":"动作电位是兴奋的标志 (tanda eksitasi).","display":"细胞膜受刺激后，在静息电位基础上发生的一次膜两侧电位快速的倒转和复原（先除极后复极），并可向远处传播。","source":"Bab 2 §2","points":["受刺激后在静息电位基础上","快速倒转和复原（除极、复极）","可向远处传播"]},{"explanation":"Jangan tertukar dengan 阈强度 (kekuatan rangsang minimal).","display":"细胞膜去极化达到能引发动作电位的临界膜电位水平。","source":"Bab 2 §2","points":["膜去极化","能引发动作电位的临界膜电位"]},{"explanation":"Poin ★ di PDF dan merah di PPT.","display":"把肌细胞膜的电兴奋（动作电位）和肌丝滑行的机械收缩联系起来的中介过程。结构基础是三联管，关键因子是 Ca²⁺。","source":"Bab 2 §4","points":["电兴奋（动作电位）与机械收缩之间的中介过程","结构基础：三联管","关键因子：Ca²⁺"]},{"explanation":"终板电位 (EPP) adalah contoh 局部电位.","display":"ACh 与终板膜 N₂ 受体结合，使终板膜 Na⁺ 内流而产生的局部去极化电位；属于局部电位，可总和，达阈电位后引起肌膜动作电位。","source":"Bab 2 §3","points":["ACh 与终板膜 N₂ 受体结合","终板膜去极化（Na⁺ 内流）","局部电位，可总和"]},{"explanation":"Trik: \"K-tinggi, Volume, Pinjaman energi, Listrik\".","display":"① 造成细胞内高 K⁺（胞内代谢反应所需）；② 维持细胞内渗透压和细胞容积；③ 建立 Na⁺ 浓度势能储备，为继发性主动转运提供动力；④ 造成膜内外 Na⁺、K⁺ 不均匀分布，是生物电产生的基础；⑤ 生电性，参与静息电位。","source":"Bab 2 §1","points":["细胞内高 K⁺","维持渗透压和细胞容积","继发性主动转运的动力","生物电产生的基础"]},{"explanation":"Trik: \"Listrik → Kalsium → ACh → Reseptor → EPP → AP\".","display":"神经冲动到达末梢，接头前膜去极化 → 电压门控 Ca²⁺ 通道开放，Ca²⁺ 内流 → 囊泡与前膜融合，ACh 释放到接头间隙 → ACh 与终板膜 N₂ 受体结合，Na⁺ 内流 → 终板电位 → 终板电位扩布使邻近肌膜达阈电位，爆发动作电位 → ACh 被胆碱酯酶水解。","source":"Bab 2 §3","points":["末梢去极化，Ca²⁺ 内流","ACh 释放（出胞）","ACh 与 N₂ 受体结合，产生终板电位","肌膜达阈电位产生动作电位；胆碱酯酶水解 ACh"]},{"explanation":"Inti: Na⁺ masuk = naik, K⁺ keluar = turun, pompa membereskan.","display":"① 刺激使膜去极化达阈电位，电压门控钠通道大量开放（再生性激活），Na⁺ 顺浓度差和电位差快速内流，形成上升支（除极），膜电位接近 Na⁺ 平衡电位（超射）；② 钠通道很快失活关闭，电压门控钾通道开放，K⁺ 外流，形成下降支（复极）；③ 动作电位之后，钠-钾泵活动增强，排出 Na⁺、摄回 K⁺，恢复静息时的离子分布。","source":"Bab 2 §2","points":["达阈电位，钠通道开放，Na⁺ 内流 → 上升支","钠通道失活，钾通道开放，K⁺ 外流 → 下降支","钠泵排 Na⁺ 摄 K⁺，恢复离子分布","上升支接近 Na⁺ 平衡电位（超射）"]},{"explanation":"Analogi: T 管 = lift, 终池 = gudang Ca²⁺, 肌钙蛋白 = gembok, 横桥 = dayung, ATP = tenaga.","display":"兴奋-收缩耦联：① 肌膜动作电位沿横管传向细胞深部；② 三联管处把电信号转变为终池释放 Ca²⁺，胞质 Ca²⁺ 升高；③ 肌浆网钙泵回收 Ca²⁺，肌肉舒张。肌丝滑行：Ca²⁺ 与肌钙蛋白结合 → 肌钙蛋白构象改变 → 原肌球蛋白移位，暴露肌动蛋白结合位点 → 横桥与肌动蛋白结合，分解 ATP，向 M 线摆动 → 细肌丝向粗肌丝中央滑行，肌节缩短；Ca²⁺ 回收后肌肉舒张。","source":"Bab 2 §4","points":["横管传导兴奋至细胞深部","三联管：终池释放 Ca²⁺（结构基础三联管，关键 Ca²⁺）","Ca²⁺ 与肌钙蛋白结合，原肌球蛋白移位，横桥结合、摆动（ATP）","钙泵回收 Ca²⁺ → 舒张"]},{"explanation":"正确。静息电位 = 内负外正，称极化状态。","display":"对 Benar","source":"Bab 2 §2","answer":true,"keywords":["「膜内负」→ 对"]},{"explanation":"错误。全或无是动作电位的特点；局部电位是等级性的，可以总和。","display":"错 Salah","source":"Bab 2 §2","answer":false,"keywords":["「全或无」→ 错 (那是动作电位)"]},{"explanation":"错误。单纯扩散属被动转运，顺浓度梯度，不耗能。","display":"错 Salah","source":"Bab 2 §1","answer":false,"keywords":["「消耗能量」→ 错 (单纯扩散是被动)"]},{"explanation":"正确。这就是绝对不应期，兴奋性为零。","display":"对 Benar","source":"Bab 2 §2","answer":true,"keywords":["「失活状态」→ 对 (不能再激活)"]},{"explanation":"错误。有髓纤维跳跃式传导：更快、耗能更低。","display":"错 Salah","source":"Bab 2 §2","answer":false,"keywords":["「慢」→ 错 (有髓更快)"]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第十章 脂类代谢 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"下列主要在线粒体中进行的生化反应是","pts":1,"sec":0,"options":["脂肪酸合成","脂肪酸β-氧化","三酰甘油合成","甘油磷脂合成","胆固醇合成"]},{"n":2,"type":"pg","question":"三酰甘油的主要功能是","pts":1,"sec":0,"options":["构成生物膜的成分","体液的主要成分","储能供能","构成神经组织的成分","遗传物质"]},{"n":3,"type":"pg","question":"下列哪种化合物不是血脂的主要成分？","pts":1,"sec":0,"options":["三酰甘油","磷脂","游离脂肪酸","糖脂","胆固醇"]},{"n":4,"type":"pg","question":"下列哪种物质与脂类的消化吸收无关？","pts":1,"sec":0,"options":["胆汁酸盐","胰脂酶","胆固醇酯酶","脂蛋白酯酶","磷脂酶"]},{"n":5,"type":"pg","question":"下列有关类脂生理功能的叙述，正确的是","pts":1,"sec":0,"options":["体内理想的供能和储能物质","保持体温","保护和固定重要脏器","构成机体各种生物膜的重要成分","协助脂溶性维生素的吸收、运输和储存"]},{"n":6,"type":"pg","question":"血浆中脂类物质的运输形式是","pts":1,"sec":0,"options":["球蛋白","脂蛋白","糖蛋白","核蛋白","血红蛋白"]},{"n":7,"type":"pg","question":"催化体内储存的三酰甘油水解的脂肪酶是","pts":1,"sec":0,"options":["激素敏感性脂肪酶","脂蛋白脂肪酶","肝脂肪酶","胰脂酶","磷脂酶"]},{"n":8,"type":"pg","question":"能促进脂肪动员的激素是","pts":1,"sec":0,"options":["肾上腺素","胰高血糖素","生长素","去甲肾上腺素","以上都是"]},{"n":9,"type":"pg","question":"下列具有抗脂解作用的激素是","pts":1,"sec":0,"options":["肾上腺素","胰高血糖素","生长素","胰岛素","去甲肾上腺素"]},{"n":10,"type":"pg","question":"下列属于必需脂肪酸的是","pts":1,"sec":0,"options":["软脂酸","油酸","亚油酸","二十碳脂肪酸","硬脂酸"]},{"n":11,"type":"pg","question":"同量的下列物质在体内经彻底氧化后，释放能量最多的是","pts":1,"sec":0,"options":["葡萄糖","糖原","蛋白质","脂肪","胆固醇"]},{"n":12,"type":"pg","question":"乳糜微粒中含量最多的成分是","pts":1,"sec":0,"options":["磷脂","胆固醇","蛋白质","三酰甘油","游离脂肪酸"]},{"n":13,"type":"pg","question":"脂肪酸在血中运输的方式是","pts":1,"sec":0,"options":["直接由血液运输","与清蛋白结合运输","与α-球蛋白结合运输","与β-球蛋白结合运输","与载脂蛋白结合运输"]},{"n":14,"type":"pg","question":"血脂的去路不包括","pts":1,"sec":0,"options":["氧化分解供能","转化为胆色素","进入脂库储存","构成生物膜","转变成其他物质"]},{"n":15,"type":"pg","question":"下列哪一种酶是脂肪酸活化的关键酶？","pts":1,"sec":0,"options":["脂酰辅酶A合成酶","肉碱脂酰转移酶I","肉碱脂酰转移酶Ⅱ","脂酰辅酶A脱氢酶","水化酶"]},{"n":16,"type":"pg","question":"下列哪一种组织中缺乏高活性的甘油激酶，不能很好地利用甘油？","pts":1,"sec":0,"options":["肝","心","肾","肠","脂肪组织"]},{"n":17,"type":"pg","question":"脂肪动员的限速酶是","pts":1,"sec":0,"options":["单酰甘油脂肪酶","二酰甘油脂肪酶","脂蛋白脂肪酶","组织脂肪酶","三酰甘油脂肪酶"]},{"n":18,"type":"pg","question":"脂肪酸3-氧化包括连续的4步反应，其反应顺序是","pts":1,"sec":0,"options":["脱氢、加水、再脱氢、硫解","加水、脱氢、再脱氢、硫解","硫解、脱氢、加水、再脱氢","加水、脱氢、硫解、再脱氢","硫解、加水、脱氢、再脱氢"]},{"n":19,"type":"pg","question":"乙酰CoA不能由下列哪种物质生成？","pts":1,"sec":0,"options":["葡萄糖","脂肪酸","酮体","糖原","胆固醇"]},{"n":20,"type":"pg","question":"下列与脂肪酸氧化无关的物质是","pts":1,"sec":0,"options":["肉碱","CoASH","NAD⁺","FAD","NADP⁺"]},{"n":21,"type":"pg","question":"三酰甘油的合成与下列哪种物质无关？","pts":1,"sec":0,"options":["脂酰CoA","甘油-3-磷酸","二酰甘油","CDP-二酰甘油","磷脂酸"]},{"n":22,"type":"pg","question":"在肝脏中生成乙酰乙酸的直接前体是","pts":1,"sec":0,"options":["乙酰乙酰CoA","β-羟丁酸","HMG-CoA","β-羟丁酰CoA","甲羟戊酸"]},{"n":23,"type":"pg","question":"下列关于酮体的叙述，不正确的是","pts":1,"sec":0,"options":["酮体包括乙酰乙酸、β-羟丁酸和丙酮","酮体是脂肪酸在肝中氧化分解的正常中间产物","饥饿时可引起血酮体升高","低糖高脂饮食时酮体生成减少","酮体可以随尿液排出体外"]},{"n":24,"type":"pg","question":"乙酰辅酶A化酶的辅酶是","pts":1,"sec":0,"options":["TPP","NAD⁺","NADP⁺","生物素","吡哆醛磷酸"]},{"n":25,"type":"pg","question":"1分子硬脂酰辅酶A经1次β-氧化后，其产物（除十六碳脂酰辅酶A外的其他产物）彻底氧化可净生成多少分子ATP？","pts":1,"sec":0,"options":["2","6","9","12","14"]},{"n":26,"type":"pg","question":"胆固醇合成的限速酶是","pts":1,"sec":0,"options":["HMG-CoA还原酶","HMG-CoA合成酶","乙酰乙酸硫激酶","乙酰乙酰CoA硫解酶","HMG-CoA裂解酶"]},{"n":27,"type":"pg","question":"下列化合物中，以胆固醇为前体的是","pts":1,"sec":0,"options":["维生素A","维生素E","维生素D₃","维生素K","维生素C"]},{"n":28,"type":"pg","question":"下列化合物中，不以胆固醇为合成原料的是","pts":1,"sec":0,"options":["皮质醇","雌二醇","胆汁酸","胆红素","维生素D₃"]},{"n":29,"type":"pg","question":"下列化合物中，可转化成胆汁酸的是","pts":1,"sec":0,"options":["胆红素","胆固醇","类固醇激素","维生素D","磷脂"]},{"n":30,"type":"pg","question":"1分子软脂酸彻底氧化分解，净产生多少分子ATP？","pts":1,"sec":0,"options":["88","99","106","101","102"]},{"n":31,"type":"pgk","question":"下列哪些血浆脂蛋白的主要功能是运输胆固醇？","pts":2,"sec":1,"options":["CM","VLDL","LDL","HDL","IDL"]},{"n":32,"type":"pgk","question":"脂肪酸β-氧化所需的受氢体包括","pts":2,"sec":1,"options":["FMN","FAD",".NAD⁺","NADP⁺","CoASH"]},{"n":33,"type":"pgk","question":"参与三酰甘油合成的物质有","pts":2,"sec":1,"options":["脂酰辅酶A","磷酸","甘油-3-磷酸","胆碱","肌醇"]},{"n":34,"type":"pgk","question":"下列有对应关系的脂蛋白是","pts":2,"sec":1,"options":["HDL","VLDL","CM","α-脂蛋白","β-脂蛋白"]},{"n":35,"type":"pgk","question":"与胆固醇合成有关的亚细胞部位是","pts":2,"sec":1,"options":["细胞质","线粒体","内质网","高尔基体","溶酶体"]},{"n":36,"type":"pgk","question":"肝外组织能够利用酮体，是由于具有哪些酶？","pts":2,"sec":1,"options":["乙酰乙酸硫激酶","脂肪酸硫激酶","琥珀酰CoA转硫酶","HMG-CoA合成酶","HMG-CoA裂解酶"]},{"n":37,"type":"pgk","question":"以乙酰CoA为原料的合成途径有","pts":2,"sec":1,"options":["脂肪酸合成","糖原合成","酮体合成","胆固醇合成","核酸合成"]},{"n":38,"type":"pgk","question":"胆固醇可转化为","pts":2,"sec":1,"options":["胆汁酸","雌二醇","糖皮质激素","维生素D₃","睾酮"]},{"n":39,"type":"pgk","question":"与脂肪酸氧化有关的维生素是","pts":2,"sec":1,"options":["维生素PP","泛酸","维生素B₂","生物素","维生素B₆"]},{"n":40,"type":"pgk","question":"下列哪些因素易导致血中酮体水平增高？","pts":2,"sec":1,"options":["糖尿病","高蛋白低脂饮食","高脂低糖饮食","高糖低脂饮食","长期饥饿"]},{"n":41,"type":"pgk","question":"参与脂肪酸合成的物质有","pts":2,"sec":1,"options":["乙酰CoA","NADPH+H⁺","NADH+H","ATP","生物素"]},{"n":42,"type":"pgk","question":"能产生乙酰CoA的物质是","pts":2,"sec":1,"options":["脂肪酸","葡萄糖","胆固醇","甘油","酮体"]},{"n":43,"type":"pgk","question":"脂肪酸的氧化分解过程包括下列哪些步骤？","pts":2,"sec":1,"options":["脂肪酸的活化","脂酰CoA进入线粒体","β-氧化","乙酰CoA羧化","乙酰CoA的彻底氧化"]},{"n":44,"type":"pgk","question":"下列哪些血浆脂蛋白增高可引起高脂蛋白血症？","pts":2,"sec":1,"options":["CM","VLDL","LDL","HDL","FFA"]},{"n":45,"type":"pgk","question":"导致肥胖的因素有","pts":2,"sec":1,"options":["营养过剩","活动过少","瘦素抵抗","内分泌失调","中枢神经系统异常"]},{"n":46,"type":"pgk","question":"1分子乙酰乙酸彻底氧化分解，可以产生多少分子ATP？","pts":2,"sec":1,"options":["16","18","20","22","24"]}]};
+const D = {"title":"第十章 脂类代谢 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"下列主要在线粒体中进行的生化反应是","pts":1,"sec":0,"options":["脂肪酸合成","脂肪酸β-氧化","三酰甘油合成","甘油磷脂合成","胆固醇合成"]},{"n":2,"type":"pg","question":"三酰甘油的主要功能是","pts":1,"sec":0,"options":["构成生物膜的成分","体液的主要成分","储能供能","构成神经组织的成分","遗传物质"]},{"n":3,"type":"pg","question":"下列哪种化合物不是血脂的主要成分？","pts":1,"sec":0,"options":["三酰甘油","磷脂","游离脂肪酸","糖脂","胆固醇"]},{"n":4,"type":"pg","question":"下列哪种物质与脂类的消化吸收无关？","pts":1,"sec":0,"options":["胆汁酸盐","胰脂酶","胆固醇酯酶","脂蛋白酯酶","磷脂酶"]},{"n":5,"type":"pg","question":"下列有关类脂生理功能的叙述，正确的是","pts":1,"sec":0,"options":["体内理想的供能和储能物质","保持体温","保护和固定重要脏器","构成机体各种生物膜的重要成分","协助脂溶性维生素的吸收、运输和储存"]},{"n":6,"type":"pg","question":"血浆中脂类物质的运输形式是","pts":1,"sec":0,"options":["球蛋白","脂蛋白","糖蛋白","核蛋白","血红蛋白"]},{"n":7,"type":"pg","question":"催化体内储存的三酰甘油水解的脂肪酶是","pts":1,"sec":0,"options":["激素敏感性脂肪酶","脂蛋白脂肪酶","肝脂肪酶","胰脂酶","磷脂酶"]},{"n":8,"type":"pg","question":"能促进脂肪动员的激素是","pts":1,"sec":0,"options":["肾上腺素","胰高血糖素","生长素","去甲肾上腺素","以上都是"]},{"n":9,"type":"pg","question":"下列具有抗脂解作用的激素是","pts":1,"sec":0,"options":["肾上腺素","胰高血糖素","生长素","胰岛素","去甲肾上腺素"]},{"n":10,"type":"pg","question":"下列属于必需脂肪酸的是","pts":1,"sec":0,"options":["软脂酸","油酸","亚油酸","二十碳脂肪酸","硬脂酸"]},{"n":11,"type":"pg","question":"同量的下列物质在体内经彻底氧化后，释放能量最多的是","pts":1,"sec":0,"options":["葡萄糖","糖原","蛋白质","脂肪","胆固醇"]},{"n":12,"type":"pg","question":"乳糜微粒中含量最多的成分是","pts":1,"sec":0,"options":["磷脂","胆固醇","蛋白质","三酰甘油","游离脂肪酸"]},{"n":13,"type":"pg","question":"脂肪酸在血中运输的方式是","pts":1,"sec":0,"options":["直接由血液运输","与清蛋白结合运输","与α-球蛋白结合运输","与β-球蛋白结合运输","与载脂蛋白结合运输"]},{"n":14,"type":"pg","question":"血脂的去路不包括","pts":1,"sec":0,"options":["氧化分解供能","转化为胆色素","进入脂库储存","构成生物膜","转变成其他物质"]},{"n":15,"type":"pg","question":"下列哪一种酶是脂肪酸活化的关键酶？","pts":1,"sec":0,"options":["脂酰辅酶A合成酶","肉碱脂酰转移酶Ⅰ","肉碱脂酰转移酶Ⅱ","脂酰辅酶A脱氢酶","水化酶"]},{"n":16,"type":"pg","question":"下列哪一种组织中缺乏高活性的甘油激酶，不能很好地利用甘油？","pts":1,"sec":0,"options":["肝","心","肾","肠","脂肪组织"]},{"n":17,"type":"pg","question":"脂肪动员的限速酶是","pts":1,"sec":0,"options":["单酰甘油脂肪酶","二酰甘油脂肪酶","脂蛋白脂肪酶","组织脂肪酶","三酰甘油脂肪酶"]},{"n":18,"type":"pg","question":"脂肪酸β-氧化包括连续的4步反应，其反应顺序是","pts":1,"sec":0,"options":["脱氢、加水、再脱氢、硫解","加水、脱氢、再脱氢、硫解","硫解、脱氢、加水、再脱氢","加水、脱氢、硫解、再脱氢","硫解、加水、脱氢、再脱氢"]},{"n":19,"type":"pg","question":"乙酰CoA不能由下列哪种物质生成？","pts":1,"sec":0,"options":["葡萄糖","脂肪酸","酮体","糖原","胆固醇"]},{"n":20,"type":"pg","question":"下列与脂肪酸氧化无关的物质是","pts":1,"sec":0,"options":["肉碱","CoASH","NAD⁺","FAD","NADP⁺"]},{"n":21,"type":"pg","question":"三酰甘油的合成与下列哪种物质无关？","pts":1,"sec":0,"options":["脂酰CoA","甘油-3-磷酸","二酰甘油","CDP-二酰甘油","磷脂酸"]},{"n":22,"type":"pg","question":"在肝脏中生成乙酰乙酸的直接前体是","pts":1,"sec":0,"options":["乙酰乙酰CoA","β-羟丁酸","HMG-CoA","β-羟丁酰CoA","甲羟戊酸"]},{"n":23,"type":"pg","question":"下列关于酮体的叙述，不正确的是","pts":1,"sec":0,"options":["酮体包括乙酰乙酸、β-羟丁酸和丙酮","酮体是脂肪酸在肝中氧化分解的正常中间产物","饥饿时可引起血酮体升高","低糖高脂饮食时酮体生成减少","酮体可以随尿液排出体外"]},{"n":24,"type":"pg","question":"乙酰辅酶A羧化酶的辅酶是","pts":1,"sec":0,"options":["TPP","NAD⁺","NADP⁺","生物素","吡哆醛磷酸"]},{"n":25,"type":"pg","question":"1分子硬脂酰辅酶A经1次β-氧化后，其产物（除十六碳脂酰辅酶A外的其他产物）彻底氧化可净生成多少分子ATP？","pts":1,"sec":0,"options":["2","6","9","12","14"]},{"n":26,"type":"pg","question":"胆固醇合成的限速酶是","pts":1,"sec":0,"options":["HMG-CoA还原酶","HMG-CoA合成酶","乙酰乙酸硫激酶","乙酰乙酰CoA硫解酶","HMG-CoA裂解酶"]},{"n":27,"type":"pg","question":"下列化合物中，以胆固醇为前体的是","pts":1,"sec":0,"options":["维生素A","维生素E","维生素D₃","维生素K","维生素C"]},{"n":28,"type":"pg","question":"下列化合物中，不以胆固醇为合成原料的是","pts":1,"sec":0,"options":["皮质醇","雌二醇","胆汁酸","胆红素","维生素D₃"]},{"n":29,"type":"pg","question":"下列化合物中，可转化成胆汁酸的是","pts":1,"sec":0,"options":["胆红素","胆固醇","类固醇激素","维生素D","磷脂"]},{"n":30,"type":"pg","question":"1分子软脂酸彻底氧化分解，净产生多少分子ATP？","pts":1,"sec":0,"options":["88","99","106","101","102"]},{"n":31,"type":"pgk","question":"下列哪些血浆脂蛋白的主要功能是运输胆固醇？","pts":2,"sec":1,"options":["CM","VLDL","LDL","HDL","IDL"]},{"n":32,"type":"pgk","question":"脂肪酸β-氧化所需的受氢体包括","pts":2,"sec":1,"options":["FMN","FAD","NAD⁺","NADP⁺","CoASH"]},{"n":33,"type":"pgk","question":"参与三酰甘油合成的物质有","pts":2,"sec":1,"options":["脂酰辅酶A","磷酸","甘油-3-磷酸","胆碱","肌醇"]},{"n":34,"type":"pgk","question":"下列有对应关系的脂蛋白是","pts":2,"sec":1,"options":["HDL","VLDL","CM","α-脂蛋白","β-脂蛋白"]},{"n":35,"type":"pgk","question":"与胆固醇合成有关的亚细胞部位是","pts":2,"sec":1,"options":["细胞质","线粒体","内质网","高尔基体","溶酶体"]},{"n":36,"type":"pgk","question":"肝外组织能够利用酮体，是由于具有哪些酶？","pts":2,"sec":1,"options":["乙酰乙酸硫激酶","脂肪酸硫激酶","琥珀酰CoA转硫酶","HMG-CoA合成酶","HMG-CoA裂解酶"]},{"n":37,"type":"pgk","question":"以乙酰CoA为原料的合成途径有","pts":2,"sec":1,"options":["脂肪酸合成","糖原合成","酮体合成","胆固醇合成","核酸合成"]},{"n":38,"type":"pgk","question":"胆固醇可转化为","pts":2,"sec":1,"options":["胆汁酸","雌二醇","糖皮质激素","维生素D₃","睾酮"]},{"n":39,"type":"pgk","question":"与脂肪酸氧化有关的维生素是","pts":2,"sec":1,"options":["维生素PP","泛酸","维生素B₂","生物素","维生素B₆"]},{"n":40,"type":"pgk","question":"下列哪些因素易导致血中酮体水平增高？","pts":2,"sec":1,"options":["糖尿病","高蛋白低脂饮食","高脂低糖饮食","高糖低脂饮食","长期饥饿"]},{"n":41,"type":"pgk","question":"参与脂肪酸合成的物质有","pts":2,"sec":1,"options":["乙酰CoA","NADPH+H⁺","NADH+H⁺","ATP","生物素"]},{"n":42,"type":"pgk","question":"能产生乙酰CoA的物质是","pts":2,"sec":1,"options":["脂肪酸","葡萄糖","胆固醇","甘油","酮体"]},{"n":43,"type":"pgk","question":"脂肪酸的氧化分解过程包括下列哪些步骤？","pts":2,"sec":1,"options":["脂肪酸的活化","脂酰CoA进入线粒体","β-氧化","乙酰CoA羧化","乙酰CoA的彻底氧化"]},{"n":44,"type":"pgk","question":"下列哪些血浆脂蛋白增高可引起高脂蛋白血症？","pts":2,"sec":1,"options":["CM","VLDL","LDL","HDL","FFA"]},{"n":45,"type":"pgk","question":"导致肥胖的因素有","pts":2,"sec":1,"options":["营养过剩","活动过少","瘦素抵抗","内分泌失调","中枢神经系统异常"]},{"n":46,"type":"pgk","question":"1分子乙酰乙酸彻底氧化分解，可以产生多少分子ATP？","pts":2,"sec":1,"options":["16","18","20","22","24"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：脂肪酸β-氧化","display":"B. 脂肪酸β-氧化","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第1题 (hlm. 82)","answer":1},{"explanation":"答案：储能供能","display":"C. 储能供能","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第2题 (hlm. 82)","answer":2},{"explanation":"答案：糖脂","display":"D. 糖脂","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第3题 (hlm. 82)","answer":3},{"explanation":"答案：脂蛋白酯酶","display":"D. 脂蛋白酯酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第4题 (hlm. 82)","answer":3},{"explanation":"答案：构成机体各种生物膜的重要成分","display":"D. 构成机体各种生物膜的重要成分","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第5题 (hlm. 82)","answer":3},{"explanation":"答案：脂蛋白","display":"B. 脂蛋白","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第6题 (hlm. 83)","answer":1},{"explanation":"答案：激素敏感性脂肪酶","display":"A. 激素敏感性脂肪酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第7题 (hlm. 83)","answer":0},{"explanation":"答案：以上都是","display":"E. 以上都是","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第8题 (hlm. 83)","answer":4},{"explanation":"答案：胰岛素","display":"D. 胰岛素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第9题 (hlm. 83)","answer":3},{"explanation":"答案：亚油酸","display":"C. 亚油酸","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第10题 (hlm. 83)","answer":2},{"explanation":"答案：脂肪","display":"D. 脂肪","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第11题 (hlm. 83)","answer":3},{"explanation":"答案：三酰甘油","display":"D. 三酰甘油","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第12题 (hlm. 83)","answer":3},{"explanation":"答案：与清蛋白结合运输","display":"B. 与清蛋白结合运输","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第13题 (hlm. 84)","answer":1},{"explanation":"答案：转化为胆色素","display":"B. 转化为胆色素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第14题 (hlm. 84)","answer":1},{"explanation":"答案：脂酰辅酶A合成酶","display":"A. 脂酰辅酶A合成酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第15题 (hlm. 84)","answer":0},{"explanation":"答案：脂肪组织","display":"E. 脂肪组织","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第16题 (hlm. 84)","answer":4},{"explanation":"答案：三酰甘油脂肪酶","display":"E. 三酰甘油脂肪酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第17题 (hlm. 84)","answer":4},{"explanation":"答案：脱氢、加水、再脱氢、硫解","display":"A. 脱氢、加水、再脱氢、硫解","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第18题 (hlm. 84)","answer":0},{"explanation":"答案：胆固醇","display":"E. 胆固醇","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第19题 (hlm. 84)","answer":4},{"explanation":"答案：NADP⁺","display":"E. NADP⁺","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第20题 (hlm. 85)","answer":4},{"explanation":"答案：CDP-二酰甘油","display":"D. CDP-二酰甘油","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第21题 (hlm. 85)","answer":3},{"explanation":"答案：HMG-CoA","display":"C. HMG-CoA","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第22题 (hlm. 85)","answer":2},{"explanation":"答案：低糖高脂饮食时酮体生成减少","display":"D. 低糖高脂饮食时酮体生成减少","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第23题 (hlm. 85)","answer":3},{"explanation":"答案：生物素","display":"D. 生物素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第24题 (hlm. 85)","answer":3},{"explanation":"答案：14","display":"E. 14","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第25题 (hlm. 85)","answer":4},{"explanation":"答案：HMG-CoA还原酶","display":"A. HMG-CoA还原酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第26题 (hlm. 85)","answer":0},{"explanation":"答案：维生素D₃","display":"C. 维生素D₃","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第27题 (hlm. 86)","answer":2},{"explanation":"答案：胆红素","display":"D. 胆红素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第28题 (hlm. 86)","answer":3},{"explanation":"答案：胆固醇","display":"B. 胆固醇","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第29题 (hlm. 86)","answer":1},{"explanation":"答案：106","display":"C. 106","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第30题 (hlm. 86)","answer":2},{"explanation":"答案：LDL；HDL","display":"C. LDL\nD. HDL","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第1题 (hlm. 86)","answer":[2,3]},{"explanation":"答案：FAD；.NAD⁺","display":"B. FAD\nC. .NAD⁺","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第2题 (hlm. 86)","answer":[1,2]},{"explanation":"答案：脂酰辅酶A；甘油-3-磷酸","display":"A. 脂酰辅酶A\nC. 甘油-3-磷酸","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第3题 (hlm. 86)","answer":[0,2]},{"explanation":"答案：HDL；α-脂蛋白","display":"A. HDL\nD. α-脂蛋白","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第4题 (hlm. 86)","answer":[0,3]},{"explanation":"答案：细胞质；内质网","display":"A. 细胞质\nC. 内质网","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第5题 (hlm. 87)","answer":[0,2]},{"explanation":"答案：乙酰乙酸硫激酶；琥珀酰CoA转硫酶","display":"A. 乙酰乙酸硫激酶\nC. 琥珀酰CoA转硫酶","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第6题 (hlm. 87)","answer":[0,2]},{"explanation":"答案：脂肪酸合成；酮体合成；胆固醇合成","display":"A. 脂肪酸合成\nC. 酮体合成\nD. 胆固醇合成","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第7题 (hlm. 87)","answer":[0,2,3]},{"explanation":"答案：胆汁酸；雌二醇；糖皮质激素；维生素D₃；睾酮","display":"A. 胆汁酸\nB. 雌二醇\nC. 糖皮质激素\nD. 维生素D₃\nE. 睾酮","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第8题 (hlm. 87)","answer":[0,1,2,3,4]},{"explanation":"答案：维生素PP；泛酸；维生素B₂","display":"A. 维生素PP\nB. 泛酸\nC. 维生素B₂","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第9题 (hlm. 87)","answer":[0,1,2]},{"explanation":"答案：糖尿病；高脂低糖饮食；长期饥饿","display":"A. 糖尿病\nC. 高脂低糖饮食\nE. 长期饥饿","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第10题 (hlm. 87)","answer":[0,2,4]},{"explanation":"答案：乙酰CoA；NADPH+H⁺；ATP；生物素","display":"A. 乙酰CoA\nB. NADPH+H⁺\nD. ATP\nE. 生物素","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第11题 (hlm. 87)","answer":[0,1,3,4]},{"explanation":"答案：脂肪酸；葡萄糖；甘油；酮体","display":"A. 脂肪酸\nB. 葡萄糖\nD. 甘油\nE. 酮体","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第12题 (hlm. 87)","answer":[0,1,3,4]},{"explanation":"答案：脂肪酸的活化；脂酰CoA进入线粒体；β-氧化；乙酰CoA的彻底氧化","display":"A. 脂肪酸的活化\nB. 脂酰CoA进入线粒体\nC. β-氧化\nE. 乙酰CoA的彻底氧化","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第13题 (hlm. 88)","answer":[0,1,2,4]},{"explanation":"答案：CM；VLDL；LDL","display":"A. CM\nB. VLDL\nC. LDL","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第14题 (hlm. 88)","answer":[0,1,2]},{"explanation":"答案：营养过剩；活动过少；瘦素抵抗；内分泌失调；中枢神经系统异常","display":"A. 营养过剩\nB. 活动过少\nC. 瘦素抵抗\nD. 内分泌失调\nE. 中枢神经系统异常","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第15题 (hlm. 88)","answer":[0,1,2,3,4]},{"explanation":"答案：18；20","display":"B. 18\nC. 20","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第16题 (hlm. 88)","answer":[1,2]}];
+const KEY = [{"explanation":"Sintesis asam lemak: sitoplasma. β-氧化: mitokondria. Kolesterol: sitoplasma + 内质网.","display":"B. 脂肪酸β-氧化","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第1题 (hlm. 82)","keywords":["「线粒体」→ β-氧化"],"answer":1},{"explanation":"Lemak = gudang energi. Yang membentuk membran = 类脂 (fosfolipid, kolesterol).","display":"C. 储能供能","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第2题 (hlm. 82)","keywords":["「三酰甘油」→ 储能供能"],"answer":2},{"explanation":"血脂: 三酰甘油, 磷脂, 胆固醇 (dan esternya), 游离脂肪酸.","display":"D. 糖脂","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第3题 (hlm. 82)","keywords":["「不是血脂」→ 糖脂"],"answer":3},{"explanation":"LPL bekerja di dinding kapiler darah, bukan di usus.","display":"D. 脂蛋白酯酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第4题 (hlm. 82)","keywords":["「消化吸收无关」→ 脂蛋白脂肪酶 (LPL)"],"answer":3},{"explanation":"Empat pilihan lain adalah fungsi 脂肪 (三酰甘油).","display":"D. 构成机体各种生物膜的重要成分","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第5题 (hlm. 82)","keywords":["「类脂」→ 构成生物膜"],"answer":3},{"explanation":"Lemak tidak larut air, jadi dibungkus 载脂蛋白. (Khusus asam lemak bebas: 清蛋白.)","display":"B. 脂蛋白","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第6题 (hlm. 83)","keywords":["「运输形式」→ 脂蛋白"],"answer":1},{"explanation":"HSL memecah lemak di jaringan adiposa (脂肪动员).","display":"A. 激素敏感性脂肪酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第7题 (hlm. 83)","keywords":["「储存的三酰甘油」→ 激素敏感性脂肪酶"],"answer":0},{"explanation":"脂解激素: 肾上腺素, 去甲肾上腺素, 胰高血糖素, 生长素.","display":"E. 以上都是","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第8题 (hlm. 83)","keywords":["「促进脂肪动员」→ 以上都是"],"answer":4},{"explanation":"Insulin menyimpan energi, jadi menghambat pemecahan lemak.","display":"D. 胰岛素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第9题 (hlm. 83)","keywords":["「抗脂解」→ 胰岛素"],"answer":3},{"explanation":"必需: 亚油酸, 亚麻酸, 花生四烯酸.","display":"C. 亚油酸","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第10题 (hlm. 83)","keywords":["「必需脂肪酸」→ 亚油酸"],"answer":2},{"explanation":"Lemak ±9 kkal/g; gula dan protein ±4 kkal/g. Kolesterol tidak bisa dioksidasi untuk energi.","display":"D. 脂肪","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第11题 (hlm. 83)","keywords":["「能量最多」→ 脂肪"],"answer":3},{"explanation":"CM mengangkut lemak makanan (80–95% 三酰甘油).","display":"D. 三酰甘油","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第12题 (hlm. 83)","keywords":["「乳糜微粒」→ 三酰甘油"],"answer":3},{"explanation":"游离脂肪酸 diangkut terikat 清蛋白 (albumin).","display":"B. 与清蛋白结合运输","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第13题 (hlm. 84)","keywords":["「脂肪酸」→ 清蛋白"],"answer":1},{"explanation":"胆色素 berasal dari hem, bukan lemak.","display":"B. 转化为胆色素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第14题 (hlm. 84)","keywords":["「不包括」→ 胆色素 ✗"],"answer":1},{"explanation":"Aktivasi asam lemak di sitoplasma, memakai 2 ikatan berenergi tinggi. (Pembatas laju β-氧化 = 肉碱脂酰转移酶Ⅰ.)","display":"A. 脂酰辅酶A合成酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第15题 (hlm. 84)","keywords":["「活化」→ 脂酰CoA合成酶"],"answer":0},{"explanation":"Gliserol dari adiposa harus dikirim ke hati/ginjal.","display":"E. 脂肪组织","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第16题 (hlm. 84)","keywords":["「甘油激酶」→ 脂肪组织缺乏"],"answer":4},{"explanation":"Nama lain: 激素敏感性脂肪酶.","display":"E. 三酰甘油脂肪酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第17题 (hlm. 84)","keywords":["「脂肪动员」→ 三酰甘油脂肪酶"],"answer":4},{"explanation":"Hafalan: 脱-水-脱-硫. FAD di langkah 1, NAD⁺ di langkah 3.","display":"A. 脱氢、加水、再脱氢、硫解","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第18题 (hlm. 84)","keywords":["「反应顺序」→ 脱氢、加水、再脱氢、硫解"],"answer":0},{"explanation":"Kolesterol dibuat dari 乙酰CoA, tetapi tidak bisa dipecah kembali.","display":"E. 胆固醇","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第19题 (hlm. 84)","keywords":["「不能」→ 胆固醇"],"answer":4},{"explanation":"β-氧化 memakai FAD dan NAD⁺. NADPH untuk SINTESIS.","display":"E. NADP⁺","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第20题 (hlm. 85)","keywords":["「无关」→ NADP⁺"],"answer":4},{"explanation":"CDP-二酰甘油 untuk sintesis fosfolipid.","display":"D. CDP-二酰甘油","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第21题 (hlm. 85)","keywords":["「无关」→ CDP-二酰甘油"],"answer":3},{"explanation":"HMG-CoA → 乙酰乙酸 oleh HMG-CoA裂解酶 (hati).","display":"C. HMG-CoA","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第22题 (hlm. 85)","keywords":["「乙酰乙酸」→ HMG-CoA"],"answer":2},{"explanation":"Gula rendah lemak tinggi → pemecahan lemak naik → 酮体 naik.","display":"D. 低糖高脂饮食时酮体生成减少","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第23题 (hlm. 85)","keywords":["「不正确」→ 应增加"],"answer":3},{"explanation":"Pembatas laju sintesis asam lemak; semua 羧化酶 memakai 生物素.","display":"D. 生物素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第24题 (hlm. 85)","keywords":["「乙酰辅酶A羧化酶」→ 生物素"],"answer":3},{"explanation":"1 FADH₂ (1.5) + 1 NADH (2.5) + 1 乙酰CoA (10) = 14.","display":"E. 14","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第25题 (hlm. 85)","keywords":["「1次β-氧化」→ 14"],"answer":4},{"explanation":"Sasaran obat statin. HMG-CoA裂解酶 untuk 酮体.","display":"A. HMG-CoA还原酶","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第26题 (hlm. 85)","keywords":["「胆固醇合成」→ HMG-CoA还原酶"],"answer":0},{"explanation":"Kolesterol → 7-脱氢胆固醇 → D₃.","display":"C. 维生素D₃","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第27题 (hlm. 86)","keywords":["「胆固醇为前体」→ 维生素D₃"],"answer":2},{"explanation":"胆红素 berasal dari hem. Yang dari kolesterol: 胆汁酸, 类固醇激素, D₃.","display":"D. 胆红素","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第28题 (hlm. 86)","keywords":["「不以胆固醇」→ 胆红素"],"answer":3},{"explanation":"Jalur utama pembuangan kolesterol, di hati.","display":"B. 胆固醇","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第29题 (hlm. 86)","keywords":["「胆汁酸」→ 胆固醇"],"answer":1},{"explanation":"7 kali β-氧化 (7×4 = 28) + 8 乙酰CoA (80) − 2 aktivasi = 106.","display":"C. 106","source":"《生物化学习题精选》第2版 · 第十章 单项选择题 第30题 (hlm. 86)","keywords":["「软脂酸」→ 106"],"answer":2},{"explanation":"CM dan VLDL mengangkut 三酰甘油.","display":"C. LDL\nD. HDL","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第1题 (hlm. 86)","keywords":["「运输胆固醇」→ LDL (肝→外)、HDL (外→肝)"],"answer":[2,3]},{"explanation":"Dehidrogenasi pertama FAD, kedua NAD⁺.","display":"B. FAD\nC. NAD⁺","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第2题 (hlm. 86)","keywords":["「受氢体」→ FAD、NAD⁺"],"answer":[1,2]},{"explanation":"胆碱 dan 肌醇 untuk fosfolipid.","display":"A. 脂酰辅酶A\nC. 甘油-3-磷酸","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第3题 (hlm. 86)","keywords":["「三酰甘油合成」→ 脂酰CoA + 甘油-3-磷酸"],"answer":[0,2]},{"explanation":"LDL = β; VLDL = 前β; CM = tetap di titik awal.","display":"A. HDL\nD. α-脂蛋白","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第4题 (hlm. 86)","keywords":["「对应关系」→ HDL = α-脂蛋白"],"answer":[0,3]},{"explanation":"Berbeda dengan 酮体 yang dibuat di mitokondria hati.","display":"A. 细胞质\nC. 内质网","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第5题 (hlm. 87)","keywords":["「胆固醇合成」→ 细胞质、内质网"],"answer":[0,2]},{"explanation":"Hati membuat 酮体 tetapi tidak punya enzim ini: \"肝内生成, 肝外利用\".","display":"A. 乙酰乙酸硫激酶\nC. 琥珀酰CoA转硫酶","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第6题 (hlm. 87)","keywords":["「利用酮体」→ 乙酰乙酸硫激酶、琥珀酰CoA转硫酶"],"answer":[0,2]},{"explanation":"乙酰CoA tidak bisa jadi glukosa atau glikogen.","display":"A. 脂肪酸合成\nC. 酮体合成\nD. 胆固醇合成","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第7题 (hlm. 87)","keywords":["「乙酰CoA」→ 脂肪酸、酮体、胆固醇"],"answer":[0,2,3]},{"explanation":"胆汁酸, hormon steroid, vitamin D₃.","display":"A. 胆汁酸\nB. 雌二醇\nC. 糖皮质激素\nD. 维生素D₃\nE. 睾酮","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第8题 (hlm. 87)","keywords":["「胆固醇」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"生物素 untuk sintesis asam lemak.","display":"A. 维生素PP\nB. 泛酸\nC. 维生素B₂","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第9题 (hlm. 87)","keywords":["「脂肪酸氧化」→ PP (NAD)、B₂ (FAD)、泛酸 (CoA)"],"answer":[0,1,2]},{"explanation":"Semuanya memaksa tubuh membakar lemak.","display":"A. 糖尿病\nC. 高脂低糖饮食\nE. 长期饥饿","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第10题 (hlm. 87)","keywords":["「酮体水平增高」→ 糖尿病、高脂低糖、长期饥饿"],"answer":[0,2,4]},{"explanation":"Pemberi hidrogennya NADPH, bukan NADH.","display":"A. 乙酰CoA\nB. NADPH+H⁺\nD. ATP\nE. 生物素","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第11题 (hlm. 87)","keywords":["「脂肪酸合成」→ 乙酰CoA、NADPH、ATP、生物素"],"answer":[0,1,3,4]},{"explanation":"Kolesterol tidak bisa dipecah jadi 乙酰CoA.","display":"A. 脂肪酸\nB. 葡萄糖\nD. 甘油\nE. 酮体","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第12题 (hlm. 87)","keywords":["「产生乙酰CoA」→ 除胆固醇外"],"answer":[0,1,3,4]},{"explanation":"乙酰CoA羧化 adalah langkah sintesis.","display":"A. 脂肪酸的活化\nB. 脂酰CoA进入线粒体\nC. β-氧化\nE. 乙酰CoA的彻底氧化","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第13题 (hlm. 88)","keywords":["「氧化分解」→ 活化、入线粒体、β-氧化、TCA"],"answer":[0,1,2,4]},{"explanation":"HDL tinggi justru melindungi pembuluh darah.","display":"A. CM\nB. VLDL\nC. LDL","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第14题 (hlm. 88)","keywords":["「高脂蛋白血症」→ CM、VLDL、LDL"],"answer":[0,1,2]},{"explanation":"Makan berlebih, kurang gerak, resistensi leptin, hormon, saraf pusat.","display":"A. 营养过剩\nB. 活动过少\nC. 瘦素抵抗\nD. 内分泌失调\nE. 中枢神经系统异常","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第15题 (hlm. 88)","keywords":["「肥胖」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"Menjadi 2 乙酰CoA = 20; jika diaktifkan lewat 硫激酶 dipotong 2 → 18. (Angka menurut buku.)","display":"B. 18\nC. 20","source":"《生物化学习题精选》第2版 · 第十章 多项选择题 第16题 (hlm. 88)","keywords":["「乙酰乙酸」→ 18 或 20"],"answer":[1,2]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

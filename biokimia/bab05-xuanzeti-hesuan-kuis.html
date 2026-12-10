@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第五章 核酸化学 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"关于核酸分子组成下列哪项是正确的？","pts":1,"sec":0,"options":["组成核酸的基本单位是三磷酸核苷","组成DNA和RNA的戊糖相同","组成DNA和RNA的碱基是相同的","氮元素含量相对恒定","NMP或dNMP通过磷酸二酯键连接组成核酸"]},{"n":2,"type":"pg","question":"关于DNA的组成特点，以下不正确的是","pts":1,"sec":0,"options":["都含有脱氧核糖","都含有U","磷元素含量为9%~10%","同一DNA中，A与T的摩尔数相等","同一DNA中，G与C的摩尔数相等"]},{"n":3,"type":"pg","question":"下列哪个是核酸的基本结构单位","pts":1,"sec":0,"options":["核苷","磷酸戊糖","单核苷酸","多核苷酸","碱基"]},{"n":4,"type":"pg","question":"下列含有甲基的碱基是","pts":1,"sec":0,"options":["腺嘌呤","鸟嘌呤","胞嘧啶","胸腺嘧啶","尿嘧啶"]},{"n":5,"type":"pg","question":"组成DNA分子的磷酸戊糖是","pts":1,"sec":0,"options":["3'-磷酸脱氧核糖","5'-磷酸脱氧核糖","3'-磷酸核糖","2'-磷酸核糖","5'-磷酸核糖"]},{"n":6,"type":"pg","question":"嘌呤核苷酸中嘌呤与戊糖在下列哪一对原子间形成糖苷键？","pts":1,"sec":0,"options":["N-9-C-1","N-8-C-1'","N-1-C-1'","N-3-C-1'","N-7-C-1'"]},{"n":7,"type":"pg","question":"关于ATP生理功能的叙述下列哪项是错误的？","pts":1,"sec":0,"options":["是生物体内直接供能物质","可生成环腺苷一磷酸（cAMP）","作为物质代谢调节剂","RNA的合成原料","是生物体内能量储存形式"]},{"n":8,"type":"pg","question":"核酸分子中，相邻核苷酸通过下列哪种化学键连接？","pts":1,"sec":0,"options":["氢键","糖苷键","3'，5'-磷酸二酯键","疏水键","2',5'-磷酸二酯键"]},{"n":9,"type":"pg","question":"关于多核苷酸链结构的描述，以下正确的是","pts":1,"sec":0,"options":["磷酸二酯键连接相邻核苷酸的碱基","主链骨架为碱基戊糖交替相连","磷酸二酯键由核苷酸的C-3'磷酸基与另一核苷酸的C-5羟基缩合而成","具有3'→5的方向性","可用简化式碱基序列表示"]},{"n":10,"type":"pg","question":"下列关于DNA分子一级结构的含义，描述正确的是","pts":1,"sec":0,"options":["脱氧核糖核苷酸残基的排列顺序","各种单核苷酸的连接方式","双螺旋结构","连接单核苷酸间的磷酸二酯键","核糖核苷酸的排列顺序"]},{"n":11,"type":"pg","question":"关于DNA二级结构的论述下列哪项是错误的？","pts":1,"sec":0,"options":["两条多核苷酸链互相平行、方向相反","两条链碱基之间形成氢键","碱基按A=T和G=C配对","磷酸和脱氧核糖在内侧，碱基在外侧","围绕同一中心轴形成双螺旋结构"]},{"n":12,"type":"pg","question":"有关tRNA结构的叙述，下列哪项是错误的？","pts":1,"sec":0,"options":["其一级结构是单链分子","其二级结构通常为三叶草形","分子中含有较多的稀有碱基","3'末端是活化氨基酸的结合部位","tRNA三级结构呈“正L形”"]},{"n":13,"type":"pg","question":"下列哪个结构存在于真核生物mRNA5端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA一OH序列"]},{"n":14,"type":"pg","question":"下列哪个结构存在于tRNA3端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA一OH序列"]},{"n":15,"type":"pg","question":"下列哪个结构存在于真核生物mRNA3端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA-OH序列"]},{"n":16,"type":"pg","question":"下列哪种构型是溶液中DNA分子最稳定的构型？","pts":1,"sec":0,"options":["A型","B型","C型","D型","Z型"]},{"n":17,"type":"pg","question":"下列分子中，作为蛋白质多肽链直接模板的是","pts":1,"sec":0,"options":["DNA","RNA","mRNA","rRNA","tRNA"]},{"n":18,"type":"pg","question":"下列分子中，作为蛋白质生物合成“装配机”组成成分的是","pts":1,"sec":0,"options":["DNA","RNA","mRNA","rRNA","tRNA"]},{"n":19,"type":"pgk","question":"下列选项中，维系DNA双螺旋结构稳定的主要因素有","pts":2,"sec":1,"options":["盐键","磷酸二酯键","糖苷键","氢键","碱基堆积力"]},{"n":20,"type":"pgk","question":"核糖体具有下列哪些结构？","pts":2,"sec":1,"options":["密码子","反密码子","反密码环","大亚基","小亚基"]},{"n":21,"type":"pgk","question":"变性核酸的理化性质改变包括","pts":2,"sec":1,"options":["黏度增加","黏度降低","紫外吸收值增加","紫外吸收值降低","磷酸二酯键断裂"]},{"n":22,"type":"pgk","question":"组成核小体的成分有","pts":2,"sec":1,"options":["DNA","RNA","组蛋白","非组蛋白","酸性蛋白"]},{"n":23,"type":"pgk","question":"三叶草形的tRNA含有下列哪些结构？","pts":2,"sec":1,"options":["密码子","大亚基","反密码环","-CCA—OH序列","氨基酸结合臂"]}]};
+const D = {"title":"第五章 核酸化学 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"关于核酸分子组成下列哪项是正确的？","pts":1,"sec":0,"options":["组成核酸的基本单位是三磷酸核苷","组成DNA和RNA的戊糖相同","组成DNA和RNA的碱基是相同的","氮元素含量相对恒定","NMP或dNMP通过磷酸二酯键连接组成核酸"]},{"n":2,"type":"pg","question":"关于DNA的组成特点，以下不正确的是","pts":1,"sec":0,"options":["都含有脱氧核糖","都含有U","磷元素含量为9%~10%","同一DNA中，A与T的摩尔数相等","同一DNA中，G与C的摩尔数相等"]},{"n":3,"type":"pg","question":"下列哪个是核酸的基本结构单位","pts":1,"sec":0,"options":["核苷","磷酸戊糖","单核苷酸","多核苷酸","碱基"]},{"n":4,"type":"pg","question":"下列含有甲基的碱基是","pts":1,"sec":0,"options":["腺嘌呤","鸟嘌呤","胞嘧啶","胸腺嘧啶","尿嘧啶"]},{"n":5,"type":"pg","question":"组成DNA分子的磷酸戊糖是","pts":1,"sec":0,"options":["3'-磷酸脱氧核糖","5'-磷酸脱氧核糖","3'-磷酸核糖","2'-磷酸核糖","5'-磷酸核糖"]},{"n":6,"type":"pg","question":"嘌呤核苷酸中嘌呤与戊糖在下列哪一对原子间形成糖苷键？","pts":1,"sec":0,"options":["N-9—C-1'","N-8—C-1'","N-1—C-1'","N-3—C-1'","N-7—C-1'"]},{"n":7,"type":"pg","question":"关于ATP生理功能的叙述下列哪项是错误的？","pts":1,"sec":0,"options":["是生物体内直接供能物质","可生成环腺苷一磷酸（cAMP）","作为物质代谢调节剂","RNA的合成原料","是生物体内能量储存形式"]},{"n":8,"type":"pg","question":"核酸分子中，相邻核苷酸通过下列哪种化学键连接？","pts":1,"sec":0,"options":["氢键","糖苷键","3'，5'-磷酸二酯键","疏水键","2',5'-磷酸二酯键"]},{"n":9,"type":"pg","question":"关于多核苷酸链结构的描述，以下正确的是","pts":1,"sec":0,"options":["磷酸二酯键连接相邻核苷酸的碱基","主链骨架为碱基戊糖交替相连","磷酸二酯键由核苷酸的C-3'磷酸基与另一核苷酸的C-5'羟基缩合而成","具有3'→5'的方向性","可用简化式碱基序列表示"]},{"n":10,"type":"pg","question":"下列关于DNA分子一级结构的含义，描述正确的是","pts":1,"sec":0,"options":["脱氧核糖核苷酸残基的排列顺序","各种单核苷酸的连接方式","双螺旋结构","连接单核苷酸间的磷酸二酯键","核糖核苷酸的排列顺序"]},{"n":11,"type":"pg","question":"关于DNA二级结构的论述下列哪项是错误的？","pts":1,"sec":0,"options":["两条多核苷酸链互相平行、方向相反","两条链碱基之间形成氢键","碱基按A=T和G≡C配对","磷酸和脱氧核糖在内侧，碱基在外侧","围绕同一中心轴形成双螺旋结构"]},{"n":12,"type":"pg","question":"有关tRNA结构的叙述，下列哪项是错误的？","pts":1,"sec":0,"options":["其一级结构是单链分子","其二级结构通常为三叶草形","分子中含有较多的稀有碱基","3'末端是活化氨基酸的结合部位","tRNA三级结构呈“正L形”"]},{"n":13,"type":"pg","question":"下列哪个结构存在于真核生物mRNA 5'端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA-OH序列"]},{"n":14,"type":"pg","question":"下列哪个结构存在于tRNA 3'端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA-OH序列"]},{"n":15,"type":"pg","question":"下列哪个结构存在于真核生物mRNA 3'端？","pts":1,"sec":0,"options":["多聚A尾","帽子结构","超螺旋结构","核小体","-CCA-OH序列"]},{"n":16,"type":"pg","question":"下列哪种构型是溶液中DNA分子最稳定的构型？","pts":1,"sec":0,"options":["A型","B型","C型","D型","Z型"]},{"n":17,"type":"pg","question":"下列分子中，作为蛋白质多肽链直接模板的是","pts":1,"sec":0,"options":["DNA","RNA","mRNA","rRNA","tRNA"]},{"n":18,"type":"pg","question":"下列分子中，作为蛋白质生物合成“装配机”组成成分的是","pts":1,"sec":0,"options":["DNA","RNA","mRNA","rRNA","tRNA"]},{"n":19,"type":"pgk","question":"下列选项中，维系DNA双螺旋结构稳定的主要因素有","pts":2,"sec":1,"options":["盐键","磷酸二酯键","糖苷键","氢键","碱基堆积力"]},{"n":20,"type":"pgk","question":"核糖体具有下列哪些结构？","pts":2,"sec":1,"options":["密码子","反密码子","反密码环","大亚基","小亚基"]},{"n":21,"type":"pgk","question":"变性核酸的理化性质改变包括","pts":2,"sec":1,"options":["黏度增加","黏度降低","紫外吸收值增加","紫外吸收值降低","磷酸二酯键断裂"]},{"n":22,"type":"pgk","question":"组成核小体的成分有","pts":2,"sec":1,"options":["DNA","RNA","组蛋白","非组蛋白","酸性蛋白"]},{"n":23,"type":"pgk","question":"三叶草形的tRNA含有下列哪些结构？","pts":2,"sec":1,"options":["密码子","大亚基","反密码环","-CCA-OH序列","氨基酸结合臂"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：NMP或dNMP通过磷酸二酯键连接组成核酸","display":"E. NMP或dNMP通过磷酸二酯键连接组成核酸","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第1题 (hlm. 26)","answer":4},{"explanation":"答案：都含有U","display":"B. 都含有U","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第2题 (hlm. 26)","answer":1},{"explanation":"答案：单核苷酸","display":"C. 单核苷酸","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第3题 (hlm. 26)","answer":2},{"explanation":"答案：胸腺嘧啶","display":"D. 胸腺嘧啶","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第4题 (hlm. 26)","answer":3},{"explanation":"答案：5'-磷酸脱氧核糖","display":"B. 5'-磷酸脱氧核糖","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第5题 (hlm. 27)","answer":1},{"explanation":"答案：N-9-C-1","display":"A. N-9-C-1","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第6题 (hlm. 27)","answer":0},{"explanation":"答案：是生物体内能量储存形式","display":"E. 是生物体内能量储存形式","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第7题 (hlm. 27)","answer":4},{"explanation":"答案：3'，5'-磷酸二酯键","display":"C. 3'，5'-磷酸二酯键","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第8题 (hlm. 27)","answer":2},{"explanation":"答案：可用简化式碱基序列表示","display":"E. 可用简化式碱基序列表示","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第9题 (hlm. 27)","answer":4},{"explanation":"答案：脱氧核糖核苷酸残基的排列顺序","display":"A. 脱氧核糖核苷酸残基的排列顺序","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第10题 (hlm. 27)","answer":0},{"explanation":"答案：磷酸和脱氧核糖在内侧，碱基在外侧","display":"D. 磷酸和脱氧核糖在内侧，碱基在外侧","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第11题 (hlm. 28)","answer":3},{"explanation":"答案：tRNA三级结构呈“正L形”","display":"E. tRNA三级结构呈“正L形”","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第12题 (hlm. 28)","answer":4},{"explanation":"答案：帽子结构","display":"B. 帽子结构","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第13题 (hlm. 28)","answer":1},{"explanation":"答案：-CCA一OH序列","display":"E. -CCA一OH序列","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第14题 (hlm. 28)","answer":4},{"explanation":"答案：多聚A尾","display":"A. 多聚A尾","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第15题 (hlm. 28)","answer":0},{"explanation":"答案：B型","display":"B. B型","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第16题 (hlm. 29)","answer":1},{"explanation":"答案：mRNA","display":"C. mRNA","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第17题 (hlm. 29)","answer":2},{"explanation":"答案：rRNA","display":"D. rRNA","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第18题 (hlm. 29)","answer":3},{"explanation":"答案：氢键；碱基堆积力","display":"D. 氢键\nE. 碱基堆积力","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第1题 (hlm. 29)","answer":[3,4]},{"explanation":"答案：大亚基；小亚基","display":"D. 大亚基\nE. 小亚基","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第2题 (hlm. 29)","answer":[3,4]},{"explanation":"答案：黏度降低；紫外吸收值增加","display":"B. 黏度降低\nC. 紫外吸收值增加","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第3题 (hlm. 29)","answer":[1,2]},{"explanation":"答案：DNA；组蛋白","display":"A. DNA\nC. 组蛋白","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第4题 (hlm. 29)","answer":[0,2]},{"explanation":"答案：反密码环；-CCA—OH序列；氨基酸结合臂","display":"C. 反密码环\nD. -CCA—OH序列\nE. 氨基酸结合臂","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第5题 (hlm. 30)","answer":[2,3,4]}];
+const KEY = [{"explanation":"Unit dasarnya nukleosida MONOfosfat (bukan trifosfat). DNA dan RNA beda gula (脱氧核糖/核糖) dan basa (T/U). Yang kadarnya relatif tetap adalah P, bukan N.","display":"E. NMP或dNMP通过磷酸二酯键连接组成核酸","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第1题 (hlm. 26)","keywords":["「核酸分子组成」→ NMP/dNMP + 磷酸二酯键"],"answer":4},{"explanation":"DNA memakai T, RNA memakai U.","display":"B. 都含有U","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第2题 (hlm. 26)","keywords":["「不正确」→ U 只在 RNA"],"answer":1},{"explanation":"核苷 = basa + gula; 核苷酸 = 核苷 + fosfat. Asam nukleat tersusun dari 单核苷酸.","display":"C. 单核苷酸","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第3题 (hlm. 26)","keywords":["「基本结构单位」→ 单核苷酸"],"answer":2},{"explanation":"T = 5-甲基尿嘧啶, yaitu U yang diberi gugus metil.","display":"D. 胸腺嘧啶","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第4题 (hlm. 26)","keywords":["「甲基」→ 胸腺嘧啶 (T)"],"answer":3},{"explanation":"DNA = 脱氧核糖, fosfat menempel di C-5'.","display":"B. 5'-磷酸脱氧核糖","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第5题 (hlm. 27)","keywords":["「DNA」→ 5'-磷酸脱氧核糖"],"answer":1},{"explanation":"Purin: N-9; pirimidin: N-1. Keduanya ke C-1' gula.","display":"A. N-9—C-1'","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第6题 (hlm. 27)","keywords":["「嘌呤」→ N-9 – C-1'"],"answer":0},{"explanation":"ATP adalah pemberi energi langsung. Bentuk simpanan energi di otot dan otak = 磷酸肌酸.","display":"E. 是生物体内能量储存形式","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第7题 (hlm. 27)","keywords":["「ATP」→ 不是储存形式"],"answer":4},{"explanation":"Menghubungkan 3'-OH satu nukleotida dengan 5'-fosfat berikutnya.","display":"C. 3'，5'-磷酸二酯键","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第8题 (hlm. 27)","keywords":["「相邻核苷酸」→ 3',5'-磷酸二酯键"],"answer":2},{"explanation":"Rangka utama = gula–fosfat berselang-seling, arah 5'→3', cukup ditulis urutan basanya.","display":"E. 可用简化式碱基序列表示","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第9题 (hlm. 27)","keywords":["「多核苷酸链」→ 碱基序列表示"],"answer":4},{"explanation":"Struktur primer DNA = urutan 脱氧核苷酸 (urutan basa).","display":"A. 脱氧核糖核苷酸残基的排列顺序","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第10题 (hlm. 27)","keywords":["「一级结构」→ 排列顺序"],"answer":0},{"explanation":"Yang benar: rangka fosfat-gula di luar, basa di dalam.","display":"D. 磷酸和脱氧核糖在内侧，碱基在外侧","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第11题 (hlm. 28)","keywords":["「错误」→ 碱基在内侧"],"answer":3},{"explanation":"Tersier tRNA berbentuk 倒L形 (L terbalik), bukan \"正L形\". Sekunder: 三叶草形.","display":"E. tRNA三级结构呈“正L形”","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第12题 (hlm. 28)","keywords":["「错误」→ 倒 L 形"],"answer":4},{"explanation":"Eukariot: ujung 5' = 帽子 (m⁷GpppN), ujung 3' = 多聚A尾.","display":"B. 帽子结构","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第13题 (hlm. 28)","keywords":["「mRNA 5'端」→ 帽子"],"answer":1},{"explanation":"–CCA–OH adalah tempat mengikat asam amino.","display":"E. -CCA-OH序列","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第14题 (hlm. 28)","keywords":["「tRNA 3'端」→ CCA-OH"],"answer":4},{"explanation":"Ekor poli-A menjaga stabilitas mRNA.","display":"A. 多聚A尾","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第15题 (hlm. 28)","keywords":["「mRNA 3'端」→ 多聚A尾"],"answer":0},{"explanation":"B-DNA = bentuk Watson-Crick, paling stabil dalam larutan.","display":"B. B型","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第16题 (hlm. 29)","keywords":["「最稳定」→ B型"],"answer":1},{"explanation":"mRNA cetakan langsung; DNA hanya cetakan tidak langsung.","display":"C. mRNA","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第17题 (hlm. 29)","keywords":["「直接模板」→ mRNA"],"answer":2},{"explanation":"\"Mesin perakit\" = ribosom, tersusun dari rRNA + protein. tRNA = pengangkut asam amino.","display":"D. rRNA","source":"《生物化学习题精选》第2版 · 第五章 单项选择题 第18题 (hlm. 29)","keywords":["「装配机」→ rRNA (核糖体)"],"answer":3},{"explanation":"氢键 menjaga arah horizontal, 碱基堆积力 arah vertikal (faktor utama).","display":"D. 氢键\nE. 碱基堆积力","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第1题 (hlm. 29)","keywords":["「双螺旋结构稳定」→ 氢键 (横) + 碱基堆积力 (纵)"],"answer":[3,4]},{"explanation":"Kodon ada di mRNA; antikodon di tRNA.","display":"D. 大亚基\nE. 小亚基","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第2题 (hlm. 29)","keywords":["「核糖体」→ 大亚基、小亚基"],"answer":[3,4]},{"explanation":"Untai ganda terbuka: viskositas turun, serapan UV naik (增色效应). 磷酸二酯键 tidak putus.","display":"B. 黏度降低\nC. 紫外吸收值增加","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第3题 (hlm. 29)","keywords":["「变性」→ 黏度↓、A260↑"],"answer":[1,2]},{"explanation":"DNA melilit oktamer histon (H2A, H2B, H3, H4 masing-masing 2).","display":"A. DNA\nC. 组蛋白","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第4题 (hlm. 29)","keywords":["「核小体」→ DNA + 组蛋白"],"answer":[0,2]},{"explanation":"Kodon milik mRNA; 大亚基 milik ribosom.","display":"C. 反密码环\nD. -CCA-OH序列\nE. 氨基酸结合臂","source":"《生物化学习题精选》第2版 · 第五章 多项选择题 第5题 (hlm. 30)","keywords":["「tRNA」→ 反密码环、CCA、氨基酸臂"],"answer":[2,3,4]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

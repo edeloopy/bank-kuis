@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第六章 酶 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"关于酶的叙述哪项是正确的？","pts":1,"sec":0,"options":["体内所有具有催化活性的物质都是酶","所有的酶都含有辅基或辅酶","酶是活细胞产生的具有催化作用的蛋白质","酶都具有立体异构特异性","酶能改变化学反应的平衡点并加速反应的进行"]},{"n":2,"type":"pg","question":"下面叙述哪项是正确的？","pts":1,"sec":0,"options":["所有的酶都是别构酶","酶催化的高效率是因为分子中含有辅酶或辅基","酶的活性中心中都含有催化基团","所有的酶都含有2个以上的多肽链","所有的酶都能使化学反应的平衡常数增大"]},{"n":3,"type":"pg","question":"酶蛋白变性后其活性丧失，这是因为","pts":1,"sec":0,"options":["亚基解聚","酶蛋白被完全降解为氨基酸","酶蛋白的一级结构受到破坏","酶蛋白的空间结构遭到破坏","酶蛋白溶解度降低"]},{"n":4,"type":"pg","question":"有关辅酶叙述正确的是","pts":1,"sec":0,"options":["是与酶蛋白紧密结合的金属离子","分子结构中不含维生素的小分子有机化合物","在催化反应中不与酶的活性中心结合","在反应中参与传递氢原子、电子或某些基团","是与酶蛋白紧密结合的小分子有机化合物"]},{"n":5,"type":"pg","question":"酶和一般化学催化剂相比较，其特点不包括下列哪一项？","pts":1,"sec":0,"options":["具有更强的催化效能","具有更强的专一性","催化活性依赖于特定空间构象","可在任意温度下进行","其活性可受调控"]},{"n":6,"type":"pg","question":"酶能使反应速度加快，主要在于","pts":1,"sec":0,"options":["大大降低反应所需的活化能","增加反应的活化能","减少了活化分子","增加了碰撞频率","减少反应中产物与底物分子自由能的差值"]},{"n":7,"type":"pg","question":"酶的特异性是指","pts":1,"sec":0,"options":["酶与辅酶特异结合","酶对其所催化的底物有特异的选择性","酶在细胞中的定位是特异性的","酶催化反应的机制各不相同","在酶的分类中各属不同的类别"]},{"n":8,"type":"pg","question":"酶促反应动力学研究的是","pts":1,"sec":0,"options":["酶分子的空间构象","酶的电泳行为","酶的活性中心","酶的基因来源","影响酶促反应速度的因素"]},{"n":9,"type":"pg","question":"在心肌组织中，哪一种乳酸脱氢酶同工酶的含量最高？","pts":1,"sec":0,"options":["LDH₁","LDH₂","LDH₃","LDH₄","LDH₅"]},{"n":10,"type":"pg","question":"对各种关键酶的调节中，最常见的共价修饰方式是","pts":1,"sec":0,"options":["甲基化","糖基化","去甲基化","泛素化","磷酸化"]},{"n":11,"type":"pg","question":"酶与一般催化剂的区别是","pts":1,"sec":0,"options":["只能加速热力学上可以进行的反应","不改变化学反应的平衡点","缩短达到化学平衡的时间","具有高度特异性","能降低活化能"]},{"n":12,"type":"pg","question":"关于活化能的描述哪一项是正确的？","pts":1,"sec":0,"options":["初态底物分子转变为活化分子所需的能量","是底物和产物能量水平的差值","酶降低反应活化能的程度与一般催化剂相同","活化能越大，反应越容易进行","酶促反应所需活化能要比一般催化剂高"]},{"n":13,"type":"pg","question":"金属离子作为辅助因子不具有的作用是","pts":1,"sec":0,"options":["稳定酶蛋白活性构象","中和阳离子","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子"]},{"n":14,"type":"pg","question":"有关乳酸脱氢酶同工酶的论述，正确的是","pts":1,"sec":0,"options":["它们的电泳行为相同","M亚基和H亚基在乳酸脱氢酶同工酶中分布一样","它们在人体各组织器官的分布无显著差别","它们对同一底物有不同的K值","乳酸脱氢酶含有M亚基和H亚基两种，故有两种同工酶"]},{"n":15,"type":"pg","question":"在形成酶-底物复合物时","pts":1,"sec":0,"options":["只有酶的构象发生变化","只有底物的构象发生变化","只有辅酶的构象发生变化","酶和底物的构象都发生变化","底物的构象首先发生变化"]},{"n":16,"type":"pg","question":"有关酶蛋白或辅助因子的叙述正确的是","pts":1,"sec":0,"options":["酶蛋白或辅助因子单独存在时均有催化作用","一种辅助因子只能与一种酶蛋白结合成全酶","一种酶蛋白只能与一种辅助因子结合成特异性的全酶","酶蛋白参与传递氢原子或电子的作用","辅助因子决定反应特异性"]},{"n":17,"type":"pg","question":"结合酶形式被称为","pts":1,"sec":0,"options":["单纯酶","全酶","寡聚酶","多酶体系","串联酶"]},{"n":18,"type":"pg","question":"对于酶蛋白与辅助因子的论述不正确的是","pts":1,"sec":0,"options":["酶蛋白与辅助因子单独存在时均无催化活性","一种酶蛋白只能与一种辅助因子结合形成全酶","一种辅助因子只能与一种酶蛋白结合形成全酶","酶蛋白决定酶促反应的特异性","辅助因子参与酶促反应"]},{"n":19,"type":"pg","question":"对于结合酶来说，决定反应特异性的是","pts":1,"sec":0,"options":["金属离子","全酶","酶蛋白","辅酶","辅基"]},{"n":20,"type":"pg","question":"下列有关辅酶与辅基的论述，错误的是","pts":1,"sec":0,"options":["辅酶与辅基都是酶的辅助因子","辅酶以非共价键与酶蛋白疏松结合","辅基常以共价键与酶蛋白牢固结合","不论辅酶或辅基都可以用透析或超滤的方法除去","辅酶和辅基的主要差别在于它们与酶蛋白结合的紧密程度不同"]},{"n":21,"type":"pg","question":"下列关于酶的活性中心的论述，错误的是","pts":1,"sec":0,"options":["酶分子中的各种化学基团不一定都与酶活性有关","活性中心以外的必需基团与维持酶的特定空间构象有关","活性中心的结合基团与底物结合形成酶-底物复合物","活性中心的催化基团可以催化底物发生反应，转变为产物","与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心"]},{"n":22,"type":"pg","question":"酶原没有活性是因为","pts":1,"sec":0,"options":["缺乏辅酶或辅基","活性中心未形成或未暴露","酶原是普通的蛋白质","是已经变性的蛋白质","酶蛋白亚基不全"]},{"n":23,"type":"pg","question":"关于酶的辅基的正确叙述是","pts":1,"sec":0,"options":["是一种结合蛋白质","与酶蛋白的结合比较疏松","由活性中心的若干氨基酸残基组成","决定酶的专一性，不参与基团传递","一般不能用透析或超滤的方法与酶蛋白分开"]},{"n":24,"type":"pg","question":"全酶是指","pts":1,"sec":0,"options":["酶-底物复合物","酶-抑制剂复合物","酶蛋白-辅助因子复合物","酶-别构剂复合物","酶的无活性前体"]},{"n":25,"type":"pg","question":"关于胆碱酯酶的描述不正确的是","pts":1,"sec":0,"options":["是催化乙酰胆碱水解的酶","属典型的巯基酶","可受有机磷化合物抑制","该酶失活，可造成乙酰胆碱在体内过多堆积而中毒","有机磷导致的该酶失活可用解磷定解救"]},{"n":26,"type":"pg","question":"根据抑制剂与酶结合的紧密程度不同，抑制作用可以分为以下哪两大类？","pts":1,"sec":0,"options":["竞争性抑制和非竞争性抑制","混合性抑制和反竞争性抑制","可逆性抑制和不可逆性抑制","竞争性抑制和反竞争性抑制","可逆性抑制和非竞争性抑制"]},{"n":27,"type":"pg","question":"酶原激活一般是使酶原蛋白中哪种化学键断裂？","pts":1,"sec":0,"options":["盐键","范德瓦尔斯力","二硫键","氢键","肽键"]},{"n":28,"type":"pg","question":"影响酶促反应速度的因素不包括","pts":1,"sec":0,"options":["底物浓度","酶的浓度","反应环境的pH","反应温度","酶原的浓度"]},{"n":29,"type":"pg","question":"有关酶与温度的关系，叙述错误的是","pts":1,"sec":0,"options":["最适温度不是酶的特征性常数","酶的最适温度与反应时间有关","低温可降低酶的活性但不使酶破坏，温度回升时酶又恢复活性","从生物组织中提取酶时应在低温下操作","酶蛋白易变性，所以反应都应该在低温中进行"]},{"n":30,"type":"pg","question":"关于pH对酶促反应速度影响的论述，错误的是","pts":1,"sec":0,"options":["pH影响酶、底物或辅助因子的解离度，从而影响酶促反应速度","最适pH是酶的特征性常数","最适pH不是酶的特征性常数","pH过高或过低可使酶发生变性","最适pH是酶促反应速度最大时的环境pH"]},{"n":31,"type":"pg","question":"下列哪种离子能激活唾液淀粉酶的活性？","pts":1,"sec":0,"options":["Zn²⁺","Mg²⁺","K⁺","CN⁻","Cl⁻"]},{"n":32,"type":"pg","question":"关于关键酶叙述错误的是","pts":1,"sec":0,"options":["也称调节酶","催化单向反应且速度较慢","调节该酶活性，可以影响代谢速度甚至改变代谢方向","因为催化的是单向反应，因此速度很快","可以通过调节酶结构或酶含量来影响关键酶的活性"]},{"n":33,"type":"pg","question":"酶的活性中心是指","pts":1,"sec":0,"options":["整个酶分子的中心部位","酶蛋白与辅酶结合的部位","酶发挥催化作用的部位","酶分子表面具有解离基团的部位","酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位"]},{"n":34,"type":"pg","question":"磺胺类药物的结构类似物是","pts":1,"sec":0,"options":["对氨基苯甲酸","二氢叶酸","四氢叶酸","叶酸","嘧啶"]},{"n":35,"type":"pg","question":"有机磷杀虫剂对胆碱酯酶的抑制作用属于","pts":1,"sec":0,"options":["可逆性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":36,"type":"pg","question":"丙二酸对琥珀酸脱氢酶的抑制作用属于","pts":1,"sec":0,"options":["非特异性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":37,"type":"pg","question":"竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":38,"type":"pg","question":"有关竞争性抑制剂的论述，错误的是","pts":1,"sec":0,"options":["在结构上与底物相似","与酶的活性中心相结合","与酶的结合是可逆的","抑制程度只与抑制剂的浓度有关","与酶非共价结合"]},{"n":39,"type":"pg","question":"下列哪种抑制作用属于竞争性抑制作用？","pts":1,"sec":0,"options":["砷化合物对巯基酶的抑制作用","敌敌畏对胆碱酯酶的抑制作用","磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","氰化物对细胞色素氧化酶的抑制作用","重金属盐对某些酶的抑制作用"]},{"n":40,"type":"pg","question":"有机磷农药中毒时，下列哪一种酶受到抑制？","pts":1,"sec":0,"options":["己糖激酶","碳酸酐酶","胆碱酯酶","乳酸脱氢酶","含酐基的酶"]},{"n":41,"type":"pg","question":"非竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":42,"type":"pgk","question":"能在酶促反应中传递氢的是","pts":2,"sec":1,"options":["FAD","CoA","NAD⁺","NADP⁺","FMN"]},{"n":43,"type":"pgk","question":"影响酶促反应速度的因素有","pts":2,"sec":1,"options":["抑制剂","激活剂","pH","温度","底物浓度"]},{"n":44,"type":"pgk","question":"金属离子作为酶的辅助因子，其作用是","pts":2,"sec":1,"options":["稳定酶蛋白活性构象","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子","决定酶催化的专一性"]},{"n":45,"type":"pgk","question":"被有机磷抑制的酶或抑制类型是","pts":2,"sec":1,"options":["不可逆性抑制","竞争性抑制","胆碱酯酶","二氢叶酸合成酶","胆碱乙酰化酶"]},{"n":46,"type":"pgk","question":"酶原激活的生理意义在于","pts":2,"sec":1,"options":["避免活性酶过多而浪费酶蛋白","避免对细胞进行自身消化","保证酶能在特定部位发挥作用","保证细胞能产生更多更好的酶","利于在体内储备酶"]},{"n":47,"type":"pgk","question":"非竞争性抑制的特点为","pts":2,"sec":1,"options":["底物和抑制剂可同时与酶的不同部位相结合","抑制程度只取决于[1]","增加[S]不能去除抑制作用","Km值增大，Vm值降低","抑制剂与底物的结构不相似"]},{"n":48,"type":"pgk","question":"对酶促化学修饰调节的论述，正确的是","pts":2,"sec":1,"options":["是快速调节酶活性的方式之一","呈现级联式，快速、放大效应","最常见的是磷酸化修饰","-使酶蛋白发生共价键的变化","酶的两种形式的互变受另外不同的酶所催化"]},{"n":49,"type":"pgk","question":"酶与一般催化剂的不同点在于","pts":2,"sec":1,"options":["酶可改变反应平衡常数","具有高度催化效率","对反应环境高度不稳定","具有高度专一性","酶活力的可调性"]}]};
+const D = {"title":"第六章 酶 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"关于酶的叙述哪项是正确的？","pts":1,"sec":0,"options":["体内所有具有催化活性的物质都是酶","所有的酶都含有辅基或辅酶","酶是活细胞产生的具有催化作用的蛋白质","酶都具有立体异构特异性","酶能改变化学反应的平衡点并加速反应的进行"]},{"n":2,"type":"pg","question":"下面叙述哪项是正确的？","pts":1,"sec":0,"options":["所有的酶都是别构酶","酶催化的高效率是因为分子中含有辅酶或辅基","酶的活性中心中都含有催化基团","所有的酶都含有2个以上的多肽链","所有的酶都能使化学反应的平衡常数增大"]},{"n":3,"type":"pg","question":"酶蛋白变性后其活性丧失，这是因为","pts":1,"sec":0,"options":["亚基解聚","酶蛋白被完全降解为氨基酸","酶蛋白的一级结构受到破坏","酶蛋白的空间结构遭到破坏","酶蛋白溶解度降低"]},{"n":4,"type":"pg","question":"有关辅酶叙述正确的是","pts":1,"sec":0,"options":["是与酶蛋白紧密结合的金属离子","分子结构中不含维生素的小分子有机化合物","在催化反应中不与酶的活性中心结合","在反应中参与传递氢原子、电子或某些基团","是与酶蛋白紧密结合的小分子有机化合物"]},{"n":5,"type":"pg","question":"酶和一般化学催化剂相比较，其特点不包括下列哪一项？","pts":1,"sec":0,"options":["具有更强的催化效能","具有更强的专一性","催化活性依赖于特定空间构象","可在任意温度下进行","其活性可受调控"]},{"n":6,"type":"pg","question":"酶能使反应速度加快，主要在于","pts":1,"sec":0,"options":["大大降低反应所需的活化能","增加反应的活化能","减少了活化分子","增加了碰撞频率","减少反应中产物与底物分子自由能的差值"]},{"n":7,"type":"pg","question":"酶的特异性是指","pts":1,"sec":0,"options":["酶与辅酶特异结合","酶对其所催化的底物有特异的选择性","酶在细胞中的定位是特异性的","酶催化反应的机制各不相同","在酶的分类中各属不同的类别"]},{"n":8,"type":"pg","question":"酶促反应动力学研究的是","pts":1,"sec":0,"options":["酶分子的空间构象","酶的电泳行为","酶的活性中心","酶的基因来源","影响酶促反应速度的因素"]},{"n":9,"type":"pg","question":"在心肌组织中，哪一种乳酸脱氢酶同工酶的含量最高？","pts":1,"sec":0,"options":["LDH₁","LDH₂","LDH₃","LDH₄","LDH₅"]},{"n":10,"type":"pg","question":"对各种关键酶的调节中，最常见的共价修饰方式是","pts":1,"sec":0,"options":["甲基化","糖基化","去甲基化","泛素化","磷酸化"]},{"n":11,"type":"pg","question":"酶与一般催化剂的区别是","pts":1,"sec":0,"options":["只能加速热力学上可以进行的反应","不改变化学反应的平衡点","缩短达到化学平衡的时间","具有高度特异性","能降低活化能"]},{"n":12,"type":"pg","question":"关于活化能的描述哪一项是正确的？","pts":1,"sec":0,"options":["初态底物分子转变为活化分子所需的能量","是底物和产物能量水平的差值","酶降低反应活化能的程度与一般催化剂相同","活化能越大，反应越容易进行","酶促反应所需活化能要比一般催化剂高"]},{"n":13,"type":"pg","question":"金属离子作为辅助因子不具有的作用是","pts":1,"sec":0,"options":["稳定酶蛋白活性构象","中和阳离子","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子"]},{"n":14,"type":"pg","question":"有关乳酸脱氢酶同工酶的论述，正确的是","pts":1,"sec":0,"options":["它们的电泳行为相同","M亚基和H亚基在乳酸脱氢酶同工酶中分布一样","它们在人体各组织器官的分布无显著差别","它们对同一底物有不同的Km值","乳酸脱氢酶含有M亚基和H亚基两种，故有两种同工酶"]},{"n":15,"type":"pg","question":"在形成酶-底物复合物时","pts":1,"sec":0,"options":["只有酶的构象发生变化","只有底物的构象发生变化","只有辅酶的构象发生变化","酶和底物的构象都发生变化","底物的构象首先发生变化"]},{"n":16,"type":"pg","question":"有关酶蛋白或辅助因子的叙述正确的是","pts":1,"sec":0,"options":["酶蛋白或辅助因子单独存在时均有催化作用","一种辅助因子只能与一种酶蛋白结合成全酶","一种酶蛋白只能与一种辅助因子结合成特异性的全酶","酶蛋白参与传递氢原子或电子的作用","辅助因子决定反应特异性"]},{"n":17,"type":"pg","question":"结合酶形式被称为","pts":1,"sec":0,"options":["单纯酶","全酶","寡聚酶","多酶体系","串联酶"]},{"n":18,"type":"pg","question":"对于酶蛋白与辅助因子的论述不正确的是","pts":1,"sec":0,"options":["酶蛋白与辅助因子单独存在时均无催化活性","一种酶蛋白只能与一种辅助因子结合形成全酶","一种辅助因子只能与一种酶蛋白结合形成全酶","酶蛋白决定酶促反应的特异性","辅助因子参与酶促反应"]},{"n":19,"type":"pg","question":"对于结合酶来说，决定反应特异性的是","pts":1,"sec":0,"options":["金属离子","全酶","酶蛋白","辅酶","辅基"]},{"n":20,"type":"pg","question":"下列有关辅酶与辅基的论述，错误的是","pts":1,"sec":0,"options":["辅酶与辅基都是酶的辅助因子","辅酶以非共价键与酶蛋白疏松结合","辅基常以共价键与酶蛋白牢固结合","不论辅酶或辅基都可以用透析或超滤的方法除去","辅酶和辅基的主要差别在于它们与酶蛋白结合的紧密程度不同"]},{"n":21,"type":"pg","question":"下列关于酶的活性中心的论述，错误的是","pts":1,"sec":0,"options":["酶分子中的各种化学基团不一定都与酶活性有关","活性中心以外的必需基团与维持酶的特定空间构象有关","活性中心的结合基团与底物结合形成酶-底物复合物","活性中心的催化基团可以催化底物发生反应，转变为产物","与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心"]},{"n":22,"type":"pg","question":"酶原没有活性是因为","pts":1,"sec":0,"options":["缺乏辅酶或辅基","活性中心未形成或未暴露","酶原是普通的蛋白质","是已经变性的蛋白质","酶蛋白亚基不全"]},{"n":23,"type":"pg","question":"关于酶的辅基的正确叙述是","pts":1,"sec":0,"options":["是一种结合蛋白质","与酶蛋白的结合比较疏松","由活性中心的若干氨基酸残基组成","决定酶的专一性，不参与基团传递","一般不能用透析或超滤的方法与酶蛋白分开"]},{"n":24,"type":"pg","question":"全酶是指","pts":1,"sec":0,"options":["酶-底物复合物","酶-抑制剂复合物","酶蛋白-辅助因子复合物","酶-别构剂复合物","酶的无活性前体"]},{"n":25,"type":"pg","question":"关于胆碱酯酶的描述不正确的是","pts":1,"sec":0,"options":["是催化乙酰胆碱水解的酶","属典型的巯基酶","可受有机磷化合物抑制","该酶失活，可造成乙酰胆碱在体内过多堆积而中毒","有机磷导致的该酶失活可用解磷定解救"]},{"n":26,"type":"pg","question":"根据抑制剂与酶结合的紧密程度不同，抑制作用可以分为以下哪两大类？","pts":1,"sec":0,"options":["竞争性抑制和非竞争性抑制","混合性抑制和反竞争性抑制","可逆性抑制和不可逆性抑制","竞争性抑制和反竞争性抑制","可逆性抑制和非竞争性抑制"]},{"n":27,"type":"pg","question":"酶原激活一般是使酶原蛋白中哪种化学键断裂？","pts":1,"sec":0,"options":["盐键","范德瓦尔斯力","二硫键","氢键","肽键"]},{"n":28,"type":"pg","question":"影响酶促反应速度的因素不包括","pts":1,"sec":0,"options":["底物浓度","酶的浓度","反应环境的pH","反应温度","酶原的浓度"]},{"n":29,"type":"pg","question":"有关酶与温度的关系，叙述错误的是","pts":1,"sec":0,"options":["最适温度不是酶的特征性常数","酶的最适温度与反应时间有关","低温可降低酶的活性但不使酶破坏，温度回升时酶又恢复活性","从生物组织中提取酶时应在低温下操作","酶蛋白易变性，所以反应都应该在低温中进行"]},{"n":30,"type":"pg","question":"关于pH对酶促反应速度影响的论述，错误的是","pts":1,"sec":0,"options":["pH影响酶、底物或辅助因子的解离度，从而影响酶促反应速度","最适pH是酶的特征性常数","最适pH不是酶的特征性常数","pH过高或过低可使酶发生变性","最适pH是酶促反应速度最大时的环境pH"]},{"n":31,"type":"pg","question":"下列哪种离子能激活唾液淀粉酶的活性？","pts":1,"sec":0,"options":["Zn²⁺","Mg²⁺","K⁺","CN⁻","Cl⁻"]},{"n":32,"type":"pg","question":"关于关键酶叙述错误的是","pts":1,"sec":0,"options":["也称调节酶","催化单向反应且速度较慢","调节该酶活性，可以影响代谢速度甚至改变代谢方向","因为催化的是单向反应，因此速度很快","可以通过调节酶结构或酶含量来影响关键酶的活性"]},{"n":33,"type":"pg","question":"酶的活性中心是指","pts":1,"sec":0,"options":["整个酶分子的中心部位","酶蛋白与辅酶结合的部位","酶发挥催化作用的部位","酶分子表面具有解离基团的部位","酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位"]},{"n":34,"type":"pg","question":"磺胺类药物的结构类似物是","pts":1,"sec":0,"options":["对氨基苯甲酸","二氢叶酸","四氢叶酸","叶酸","嘧啶"]},{"n":35,"type":"pg","question":"有机磷杀虫剂对胆碱酯酶的抑制作用属于","pts":1,"sec":0,"options":["可逆性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":36,"type":"pg","question":"丙二酸对琥珀酸脱氢酶的抑制作用属于","pts":1,"sec":0,"options":["非特异性抑制作用","竞争性抑制作用","非竞争性抑制作用","反竞争性抑制作用","不可逆性抑制作用"]},{"n":37,"type":"pg","question":"竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":38,"type":"pg","question":"有关竞争性抑制剂的论述，错误的是","pts":1,"sec":0,"options":["在结构上与底物相似","与酶的活性中心相结合","与酶的结合是可逆的","抑制程度只与抑制剂的浓度有关","与酶非共价结合"]},{"n":39,"type":"pg","question":"下列哪种抑制作用属于竞争性抑制作用？","pts":1,"sec":0,"options":["砷化合物对巯基酶的抑制作用","敌敌畏对胆碱酯酶的抑制作用","磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","氰化物对细胞色素氧化酶的抑制作用","重金属盐对某些酶的抑制作用"]},{"n":40,"type":"pg","question":"有机磷农药中毒时，下列哪一种酶受到抑制？","pts":1,"sec":0,"options":["己糖激酶","碳酸酐酶","胆碱酯酶","乳酸脱氢酶","含酐基的酶"]},{"n":41,"type":"pg","question":"非竞争性抑制剂对酶促反应速度的影响是","pts":1,"sec":0,"options":["Km↑，Vmax不变","Km↓，Vmax↓","Km不变，Vmax↓","Km↓，Vmax↑","Km↓，Vmax不变"]},{"n":42,"type":"pgk","question":"能在酶促反应中传递氢的是","pts":2,"sec":1,"options":["FAD","CoA","NAD⁺","NADP⁺","FMN"]},{"n":43,"type":"pgk","question":"影响酶促反应速度的因素有","pts":2,"sec":1,"options":["抑制剂","激活剂","pH","温度","底物浓度"]},{"n":44,"type":"pgk","question":"金属离子作为酶的辅助因子，其作用是","pts":2,"sec":1,"options":["稳定酶蛋白活性构象","参与构成酶的活性中心","连接酶和底物的桥梁","中和阴离子","决定酶催化的专一性"]},{"n":45,"type":"pgk","question":"被有机磷抑制的酶或抑制类型是","pts":2,"sec":1,"options":["不可逆性抑制","竞争性抑制","胆碱酯酶","二氢叶酸合成酶","胆碱乙酰化酶"]},{"n":46,"type":"pgk","question":"酶原激活的生理意义在于","pts":2,"sec":1,"options":["避免活性酶过多而浪费酶蛋白","避免对细胞进行自身消化","保证酶能在特定部位发挥作用","保证细胞能产生更多更好的酶","利于在体内储备酶"]},{"n":47,"type":"pgk","question":"非竞争性抑制的特点为","pts":2,"sec":1,"options":["底物和抑制剂可同时与酶的不同部位相结合","抑制程度只取决于[I]","增加[S]不能去除抑制作用","Km值增大，Vm值降低","抑制剂与底物的结构不相似"]},{"n":48,"type":"pgk","question":"对酶促化学修饰调节的论述，正确的是","pts":2,"sec":1,"options":["是快速调节酶活性的方式之一","呈现级联式，快速、放大效应","最常见的是磷酸化修饰","使酶蛋白发生共价键的变化","酶的两种形式的互变受另外不同的酶所催化"]},{"n":49,"type":"pgk","question":"酶与一般催化剂的不同点在于","pts":2,"sec":1,"options":["酶可改变反应平衡常数","具有高度催化效率","对反应环境高度不稳定","具有高度专一性","酶活力的可调性"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：酶是活细胞产生的具有催化作用的蛋白质","display":"C. 酶是活细胞产生的具有催化作用的蛋白质","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第1题 (hlm. 32)","answer":2},{"explanation":"答案：酶的活性中心中都含有催化基团","display":"C. 酶的活性中心中都含有催化基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第2题 (hlm. 32)","answer":2},{"explanation":"答案：酶蛋白的空间结构遭到破坏","display":"D. 酶蛋白的空间结构遭到破坏","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第3题 (hlm. 32)","answer":3},{"explanation":"答案：在反应中参与传递氢原子、电子或某些基团","display":"D. 在反应中参与传递氢原子、电子或某些基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第4题 (hlm. 33)","answer":3},{"explanation":"答案：可在任意温度下进行","display":"D. 可在任意温度下进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第5题 (hlm. 33)","answer":3},{"explanation":"答案：大大降低反应所需的活化能","display":"A. 大大降低反应所需的活化能","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第6题 (hlm. 33)","answer":0},{"explanation":"答案：酶对其所催化的底物有特异的选择性","display":"B. 酶对其所催化的底物有特异的选择性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第7题 (hlm. 33)","answer":1},{"explanation":"答案：影响酶促反应速度的因素","display":"E. 影响酶促反应速度的因素","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第8题 (hlm. 33)","answer":4},{"explanation":"答案：LDH₁","display":"A. LDH₁","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第9题 (hlm. 33)","answer":0},{"explanation":"答案：磷酸化","display":"E. 磷酸化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第10题 (hlm. 34)","answer":4},{"explanation":"答案：具有高度特异性","display":"D. 具有高度特异性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第11题 (hlm. 34)","answer":3},{"explanation":"答案：初态底物分子转变为活化分子所需的能量","display":"A. 初态底物分子转变为活化分子所需的能量","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第12题 (hlm. 34)","answer":0},{"explanation":"答案：中和阳离子","display":"B. 中和阳离子","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第13题 (hlm. 34)","answer":1},{"explanation":"答案：它们对同一底物有不同的K值","display":"D. 它们对同一底物有不同的K值","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第14题 (hlm. 34)","answer":3},{"explanation":"答案：酶和底物的构象都发生变化","display":"D. 酶和底物的构象都发生变化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第15题 (hlm. 35)","answer":3},{"explanation":"答案：一种酶蛋白只能与一种辅助因子结合成特异性的全酶","display":"C. 一种酶蛋白只能与一种辅助因子结合成特异性的全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第16题 (hlm. 35)","answer":2},{"explanation":"答案：全酶","display":"B. 全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第17题 (hlm. 35)","answer":1},{"explanation":"答案：一种辅助因子只能与一种酶蛋白结合形成全酶","display":"C. 一种辅助因子只能与一种酶蛋白结合形成全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第18题 (hlm. 35)","answer":2},{"explanation":"答案：酶蛋白","display":"C. 酶蛋白","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第19题 (hlm. 35)","answer":2},{"explanation":"答案：不论辅酶或辅基都可以用透析或超滤的方法除去","display":"D. 不论辅酶或辅基都可以用透析或超滤的方法除去","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第20题 (hlm. 35)","answer":3},{"explanation":"答案：与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心","display":"E. 与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第21题 (hlm. 36)","answer":4},{"explanation":"答案：活性中心未形成或未暴露","display":"B. 活性中心未形成或未暴露","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第22题 (hlm. 36)","answer":1},{"explanation":"答案：一般不能用透析或超滤的方法与酶蛋白分开","display":"E. 一般不能用透析或超滤的方法与酶蛋白分开","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第23题 (hlm. 36)","answer":4},{"explanation":"答案：酶蛋白-辅助因子复合物","display":"C. 酶蛋白-辅助因子复合物","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第24题 (hlm. 36)","answer":2},{"explanation":"答案：属典型的巯基酶","display":"B. 属典型的巯基酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第25题 (hlm. 37)","answer":1},{"explanation":"答案：可逆性抑制和不可逆性抑制","display":"C. 可逆性抑制和不可逆性抑制","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第26题 (hlm. 37)","answer":2},{"explanation":"答案：肽键","display":"E. 肽键","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第27题 (hlm. 37)","answer":4},{"explanation":"答案：酶原的浓度","display":"E. 酶原的浓度","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第28题 (hlm. 37)","answer":4},{"explanation":"答案：酶蛋白易变性，所以反应都应该在低温中进行","display":"E. 酶蛋白易变性，所以反应都应该在低温中进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第29题 (hlm. 37)","answer":4},{"explanation":"答案：最适pH是酶的特征性常数","display":"B. 最适pH是酶的特征性常数","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第30题 (hlm. 38)","answer":1},{"explanation":"答案：Cl⁻","display":"E. Cl⁻","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第31题 (hlm. 38)","answer":4},{"explanation":"答案：因为催化的是单向反应，因此速度很快","display":"D. 因为催化的是单向反应，因此速度很快","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第32题 (hlm. 38)","answer":3},{"explanation":"答案：酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位","display":"E. 酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第33题 (hlm. 38)","answer":4},{"explanation":"答案：对氨基苯甲酸","display":"A. 对氨基苯甲酸","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第34题 (hlm. 38)","answer":0},{"explanation":"答案：不可逆性抑制作用","display":"E. 不可逆性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第35题 (hlm. 38)","answer":4},{"explanation":"答案：竞争性抑制作用","display":"B. 竞争性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第36题 (hlm. 39)","answer":1},{"explanation":"答案：Km↑，Vmax不变","display":"A. Km↑，Vmax不变","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第37题 (hlm. 39)","answer":0},{"explanation":"答案：抑制程度只与抑制剂的浓度有关","display":"D. 抑制程度只与抑制剂的浓度有关","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第38题 (hlm. 39)","answer":3},{"explanation":"答案：磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","display":"C. 磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第39题 (hlm. 39)","answer":2},{"explanation":"答案：胆碱酯酶","display":"C. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第40题 (hlm. 39)","answer":2},{"explanation":"答案：Km不变，Vmax↓","display":"C. Km不变，Vmax↓","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第41题 (hlm. 39)","answer":2},{"explanation":"答案：FAD；NAD⁺；NADP⁺；FMN","display":"A. FAD\nC. NAD⁺\nD. NADP⁺\nE. FMN","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第1题 (hlm. 40)","answer":[0,2,3,4]},{"explanation":"答案：抑制剂；激活剂；pH；温度；底物浓度","display":"A. 抑制剂\nB. 激活剂\nC. pH\nD. 温度\nE. 底物浓度","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第2题 (hlm. 40)","answer":[0,1,2,3,4]},{"explanation":"答案：稳定酶蛋白活性构象；参与构成酶的活性中心；连接酶和底物的桥梁；中和阴离子","display":"A. 稳定酶蛋白活性构象\nB. 参与构成酶的活性中心\nC. 连接酶和底物的桥梁\nD. 中和阴离子","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第3题 (hlm. 40)","answer":[0,1,2,3]},{"explanation":"答案：不可逆性抑制；胆碱酯酶","display":"A. 不可逆性抑制\nC. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第4题 (hlm. 40)","answer":[0,2]},{"explanation":"答案：避免活性酶过多而浪费酶蛋白；避免对细胞进行自身消化；保证酶能在特定部位发挥作用；利于在体内储备酶","display":"A. 避免活性酶过多而浪费酶蛋白\nB. 避免对细胞进行自身消化\nC. 保证酶能在特定部位发挥作用\nE. 利于在体内储备酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第5题 (hlm. 40)","answer":[0,1,2,4]},{"explanation":"答案：底物和抑制剂可同时与酶的不同部位相结合；抑制程度只取决于[1]；增加[S]不能去除抑制作用；抑制剂与底物的结构不相似","display":"A. 底物和抑制剂可同时与酶的不同部位相结合\nB. 抑制程度只取决于[1]\nC. 增加[S]不能去除抑制作用\nE. 抑制剂与底物的结构不相似","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第6题 (hlm. 40)","answer":[0,1,2,4]},{"explanation":"答案：是快速调节酶活性的方式之一；呈现级联式，快速、放大效应；最常见的是磷酸化修饰；-使酶蛋白发生共价键的变化；酶的两种形式的互变受另外不同的酶所催化","display":"A. 是快速调节酶活性的方式之一\nB. 呈现级联式，快速、放大效应\nC. 最常见的是磷酸化修饰\nD. -使酶蛋白发生共价键的变化\nE. 酶的两种形式的互变受另外不同的酶所催化","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第7题 (hlm. 41)","answer":[0,1,2,3,4]},{"explanation":"答案：具有高度催化效率；对反应环境高度不稳定；具有高度专一性；酶活力的可调性","display":"B. 具有高度催化效率\nC. 对反应环境高度不稳定\nD. 具有高度专一性\nE. 酶活力的可调性","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第8题 (hlm. 41)","answer":[1,2,3,4]}];
+const KEY = [{"explanation":"Enzim tidak mengubah titik kesetimbangan; tidak semuanya butuh 辅酶.","display":"C. 酶是活细胞产生的具有催化作用的蛋白质","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第1题 (hlm. 32)","keywords":["「酶」→ 活细胞产生的催化蛋白质"],"answer":2},{"explanation":"活性中心 punya 结合基团 (mengikat) dan 催化基团 (mengubah). Efisiensi tinggi karena menurunkan energi aktivasi.","display":"C. 酶的活性中心中都含有催化基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第2题 (hlm. 32)","keywords":["「正确」→ 活性中心含催化基团"],"answer":2},{"explanation":"Struktur ruang rusak → 活性中心 rusak → aktivitas hilang. Struktur primer tetap utuh.","display":"D. 酶蛋白的空间结构遭到破坏","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第3题 (hlm. 32)","keywords":["「变性」→ 空间结构破坏"],"answer":3},{"explanation":"辅酶 = molekul organik kecil (sering turunan vitamin B), terikat longgar. Yang terikat erat = 辅基.","display":"D. 在反应中参与传递氢原子、电子或某些基团","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第4题 (hlm. 33)","keywords":["「辅酶」→ 传递氢/电子/基团"],"answer":3},{"explanation":"Enzim mudah rusak, jadi butuh suhu dan pH yang sesuai.","display":"D. 可在任意温度下进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第5题 (hlm. 33)","keywords":["「不包括」→ 任意温度 ✗"],"answer":3},{"explanation":"Enzim bekerja dengan menurunkan 活化能 secara besar.","display":"A. 大大降低反应所需的活化能","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第6题 (hlm. 33)","keywords":["「反应速度加快」→ 降低活化能"],"answer":0},{"explanation":"特异性 (专一性) = memilih substrat tertentu.","display":"B. 酶对其所催化的底物有特异的选择性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第7题 (hlm. 33)","keywords":["「特异性」→ 对底物的选择性"],"answer":1},{"explanation":"Faktornya: [S], [E], pH, suhu, aktivator, inhibitor.","display":"E. 影响酶促反应速度的因素","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第8题 (hlm. 33)","keywords":["「动力学」→ 影响反应速度的因素"],"answer":4},{"explanation":"心肌 = LDH₁ (H₄); 肝 dan 骨骼肌 = LDH₅ (M₄).","display":"A. LDH₁","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第9题 (hlm. 33)","keywords":["「心肌」→ LDH₁"],"answer":0},{"explanation":"Modifikasi kovalen paling umum = 磷酸化 / 去磷酸化.","display":"E. 磷酸化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第10题 (hlm. 34)","keywords":["「共价修饰」→ 磷酸化"],"answer":4},{"explanation":"Tidak mengubah kesetimbangan dan menurunkan energi aktivasi adalah PERSAMAAN dengan katalis biasa. Yang membedakan: 高度特异性.","display":"D. 具有高度特异性","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第11题 (hlm. 34)","keywords":["「区别」→ 高度特异性"],"answer":3},{"explanation":"Makin besar energi aktivasi, makin sulit reaksi. Enzim menurunkannya lebih banyak daripada katalis biasa.","display":"A. 初态底物分子转变为活化分子所需的能量","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第12题 (hlm. 34)","keywords":["「活化能」→ 初态到活化态的能量"],"answer":0},{"explanation":"Ion logam bermuatan positif, jadi menetralkan 阴离子, bukan 阳离子.","display":"B. 中和阳离子","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第13题 (hlm. 34)","keywords":["「不具有」→ 中和阳离子 ✗"],"answer":1},{"explanation":"同工酶: reaksi sama, struktur/sifat berbeda. LDH punya 5 isoenzim dari subunit H dan M.","display":"D. 它们对同一底物有不同的Km值","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第14题 (hlm. 34)","keywords":["「同工酶」→ 同底物、不同 Km"],"answer":3},{"explanation":"诱导契合学说: enzim dan substrat sama-sama berubah bentuk agar pas.","display":"D. 酶和底物的构象都发生变化","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第15题 (hlm. 35)","keywords":["「酶-底物复合物」→ 诱导契合"],"answer":3},{"explanation":"Satu 酶蛋白 hanya cocok dengan satu 辅助因子; tetapi satu 辅助因子 bisa dipakai banyak enzim. 酶蛋白 menentukan spesifisitas.","display":"C. 一种酶蛋白只能与一种辅助因子结合成特异性的全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第16题 (hlm. 35)","keywords":["「酶蛋白」→ 一种酶蛋白配一种辅助因子"],"answer":2},{"explanation":"全酶 = 酶蛋白 + 辅助因子.","display":"B. 全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第17题 (hlm. 35)","keywords":["「结合酶」→ 全酶"],"answer":1},{"explanation":"Contoh: NAD⁺ dipakai banyak dehidrogenase.","display":"C. 一种辅助因子只能与一种酶蛋白结合形成全酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第18题 (hlm. 35)","keywords":["「不正确」→ 一种辅助因子可配多种酶蛋白"],"answer":2},{"explanation":"酶蛋白 → spesifisitas; 辅助因子 → jenis reaksi (memindahkan H, elektron, gugus).","display":"C. 酶蛋白","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第19题 (hlm. 35)","keywords":["「决定反应特异性」→ 酶蛋白"],"answer":2},{"explanation":"辅酶 longgar → bisa dibuang dengan dialisis; 辅基 erat → tidak bisa.","display":"D. 不论辅酶或辅基都可以用透析或超滤的方法除去","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第20题 (hlm. 35)","keywords":["「错误」→ 辅基不能透析除去"],"answer":3},{"explanation":"必需基团 bisa berjauhan di urutan, tetapi berdekatan dalam ruang.","display":"E. 与酶活性有关的必需基团在一级结构上彼此靠近，形成活性中心","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第21题 (hlm. 36)","keywords":["「错误」→ 空间上靠近，不是一级结构"],"answer":4},{"explanation":"酶原 = prekursor tidak aktif, menjadi aktif setelah 活性中心 terbentuk/terbuka.","display":"B. 活性中心未形成或未暴露","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第22题 (hlm. 36)","keywords":["「酶原」→ 活性中心未形成或未暴露"],"answer":1},{"explanation":"Terikat erat (sering kovalen).","display":"E. 一般不能用透析或超滤的方法与酶蛋白分开","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第23题 (hlm. 36)","keywords":["「辅基」→ 不能用透析分开"],"answer":4},{"explanation":"Jangan tertukar dengan 酶-底物复合物.","display":"C. 酶蛋白-辅助因子复合物","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第24题 (hlm. 36)","keywords":["「全酶」→ 酶蛋白 + 辅助因子"],"answer":2},{"explanation":"胆碱酯酶 = 羟基酶 (gugus –OH serin). Organofosfat mengikat –OH itu; penawarnya 解磷定. 巯基酶 dihambat logam berat/arsen.","display":"B. 属典型的巯基酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第25题 (hlm. 37)","keywords":["「不正确」→ 是羟基酶，不是巯基酶"],"answer":1},{"explanation":"可逆 lalu dibagi lagi: 竞争性, 非竞争性, 反竞争性.","display":"C. 可逆性抑制和不可逆性抑制","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第26题 (hlm. 37)","keywords":["「结合的紧密程度」→ 可逆 / 不可逆"],"answer":2},{"explanation":"Satu atau beberapa 肽键 dipotong → 活性中心 terbentuk.","display":"E. 肽键","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第27题 (hlm. 37)","keywords":["「酶原激活」→ 肽键断裂"],"answer":4},{"explanation":"酶原 belum aktif, jadi tidak memengaruhi kecepatan.","display":"E. 酶原的浓度","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第28题 (hlm. 37)","keywords":["「不包括」→ 酶原浓度"],"answer":4},{"explanation":"Suhu rendah hanya untuk menyimpan/mengekstrak enzim; reaksi butuh 最适温度.","display":"E. 酶蛋白易变性，所以反应都应该在低温中进行","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第29题 (hlm. 37)","keywords":["「错误」→ 都应在低温 ✗"],"answer":4},{"explanation":"Konstanta khas enzim hanya Km. 最适pH dan 最适温度 berubah menurut kondisi.","display":"B. 最适pH是酶的特征性常数","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第30题 (hlm. 38)","keywords":["「错误」→ 最适pH 不是特征性常数"],"answer":1},{"explanation":"Cl⁻ = aktivator amilase air liur.","display":"E. Cl⁻","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第31题 (hlm. 38)","keywords":["「唾液淀粉酶」→ Cl⁻"],"answer":4},{"explanation":"关键酶 (限速酶): satu arah dan paling LAMBAT, jadi menentukan laju jalur.","display":"D. 因为催化的是单向反应，因此速度很快","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第32题 (hlm. 38)","keywords":["「错误」→ 单向且速度慢"],"answer":3},{"explanation":"Definisi lengkap: gugus esensial berdekatan dalam ruang, mengikat substrat, dan mengubahnya jadi produk.","display":"E. 酶的必需基团在空间结构上彼此靠近形成的一个区域，能与特定底物结合并使之转化为产物的部位","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第33题 (hlm. 38)","keywords":["「活性中心」→ 必需基团空间靠近的区域"],"answer":4},{"explanation":"Sulfa mirip PABA → menghambat kompetitif 二氢蝶酸 (叶酸) 合成酶 bakteri.","display":"A. 对氨基苯甲酸","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第34题 (hlm. 38)","keywords":["「磺胺类」→ 对氨基苯甲酸 (PABA)"],"answer":0},{"explanation":"Terikat kovalen pada –OH 胆碱酯酶 → 不可逆性抑制.","display":"E. 不可逆性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第35题 (hlm. 38)","keywords":["「有机磷」→ 不可逆"],"answer":4},{"explanation":"丙二酸 mirip 琥珀酸 → berebut 活性中心 琥珀酸脱氢酶.","display":"B. 竞争性抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第36题 (hlm. 39)","keywords":["「丙二酸」→ 竞争性"],"answer":1},{"explanation":"Menambah substrat bisa mengalahkan inhibitor: Vmax tetap, tetapi butuh substrat lebih banyak (Km naik).","display":"A. Km↑，Vmax不变","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第37题 (hlm. 39)","keywords":["「竞争性」→ Km↑, Vmax 不变"],"answer":0},{"explanation":"Inhibisi kompetitif bergantung pada perbandingan inhibitor dan substrat, bukan inhibitor saja.","display":"D. 抑制程度只与抑制剂的浓度有关","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第38题 (hlm. 39)","keywords":["「错误」→ 取决于[I]和[S]的比例"],"answer":3},{"explanation":"Arsen, 敌敌畏, dan logam berat = 不可逆.","display":"C. 磺胺类药物对细菌体内二氢蝶酸合成酶的抑制作用","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第39题 (hlm. 39)","keywords":["「竞争性」→ 磺胺类"],"answer":2},{"explanation":"乙酰胆碱 menumpuk → gejala keracunan.","display":"C. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第40题 (hlm. 39)","keywords":["「有机磷农药」→ 胆碱酯酶"],"answer":2},{"explanation":"Inhibitor terikat di tempat lain: afinitas tetap, kecepatan maksimum turun. (反竞争性: keduanya turun.)","display":"C. Km不变，Vmax↓","source":"《生物化学习题精选》第2版 · 第六章 单项选择题 第41题 (hlm. 39)","keywords":["「非竞争性」→ Km 不变, Vmax↓"],"answer":2},{"explanation":"CoA memindahkan gugus asil (酰基), bukan hidrogen.","display":"A. FAD\nC. NAD⁺\nD. NADP⁺\nE. FMN","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第1题 (hlm. 40)","keywords":["「传递氢」→ FAD、FMN、NAD⁺、NADP⁺"],"answer":[0,2,3,4]},{"explanation":"Semua benar, ditambah konsentrasi enzim.","display":"A. 抑制剂\nB. 激活剂\nC. pH\nD. 温度\nE. 底物浓度","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第2题 (hlm. 40)","keywords":["「影响」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"Spesifisitas ditentukan 酶蛋白, bukan ion logam.","display":"A. 稳定酶蛋白活性构象\nB. 参与构成酶的活性中心\nC. 连接酶和底物的桥梁\nD. 中和阴离子","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第3题 (hlm. 40)","keywords":["「金属离子」→ 稳定、构成活性中心、桥梁、中和阴离子"],"answer":[0,1,2,3]},{"explanation":"二氢叶酸合成酶 adalah sasaran sulfa.","display":"A. 不可逆性抑制\nC. 胆碱酯酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第4题 (hlm. 40)","keywords":["「有机磷」→ 胆碱酯酶、不可逆"],"answer":[0,2]},{"explanation":"Melindungi sel dari cerna diri dan memastikan enzim aktif di tempat dan waktu yang tepat.","display":"A. 避免活性酶过多而浪费酶蛋白\nB. 避免对细胞进行自身消化\nC. 保证酶能在特定部位发挥作用\nE. 利于在体内储备酶","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第5题 (hlm. 40)","keywords":["「酶原激活」→ 避免自身消化、定位、储备"],"answer":[0,1,2,4]},{"explanation":"Inhibitor tidak mirip substrat, terikat di tempat berbeda, dan tidak bisa diatasi dengan menambah [S].","display":"A. 底物和抑制剂可同时与酶的不同部位相结合\nB. 抑制程度只取决于[I]\nC. 增加[S]不能去除抑制作用\nE. 抑制剂与底物的结构不相似","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第6题 (hlm. 40)","keywords":["「非竞争性」→ Km 不变, Vmax↓"],"answer":[0,1,2,4]},{"explanation":"Cepat, berjenjang (级联放大), terutama 磷酸化, bolak-balik oleh dua enzim berbeda (激酶 / 磷酸酶).","display":"A. 是快速调节酶活性的方式之一\nB. 呈现级联式，快速、放大效应\nC. 最常见的是磷酸化修饰\nD. 使酶蛋白发生共价键的变化\nE. 酶的两种形式的互变受另外不同的酶所催化","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第7题 (hlm. 41)","keywords":["「化学修饰」→ 全部正确"],"answer":[0,1,2,3,4]},{"explanation":"Mengubah konstanta kesetimbangan tidak bisa dilakukan katalis apa pun.","display":"B. 具有高度催化效率\nC. 对反应环境高度不稳定\nD. 具有高度专一性\nE. 酶活力的可调性","source":"《生物化学习题精选》第2版 · 第六章 多项选择题 第8题 (hlm. 41)","keywords":["「不同点」→ 高效、专一、不稳定、可调节"],"answer":[1,2,3,4]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

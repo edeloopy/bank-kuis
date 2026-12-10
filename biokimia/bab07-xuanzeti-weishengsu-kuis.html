@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第七章 维生素 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"维生素B₁在体内的辅酶形式是","pts":1,"sec":0,"options":["NAD⁺","TPP","FMN","FAD","CoA"]},{"n":2,"type":"pg","question":"叶酸在体内的辅酶形式是","pts":1,"sec":0,"options":["TPP","FH₂","FH₄","FAD","NAD⁺"]},{"n":3,"type":"pg","question":"维生素D₃的活性形式是","pts":1,"sec":0,"options":["VitD₃","25-OH-VitD₃","1,25-(OH)₂-VitD₃","24,25-(OH)₂-VitD₃","25,26-(OH)₂-VitD₃"]},{"n":4,"type":"pg","question":"下列哪种辅酶或辅基参与酰基转移反应？","pts":1,"sec":0,"options":["NAD","FAD","FH₄","HSCoA","吡哆醛磷酸"]},{"n":5,"type":"pg","question":"构成视紫红质的维生素A的活性形式是","pts":1,"sec":0,"options":["核黄素","11-顺视黄醛","生育酚","维生素E","硫辛酸"]},{"n":6,"type":"pg","question":"下列有关维生素C生理功能的叙述，哪一项是错误的？","pts":1,"sec":0,"options":["保护含—SH的酶为还原状态","保护谷胱甘肽为氧化型","维生素C参与体内氧化还原反应","参与某些物质的羟化反应","促进肠道对铁的吸收"]},{"n":7,"type":"pg","question":"在下列化合物中不含B族维生素的是","pts":1,"sec":0,"options":["NAD⁺","FMN","HSCoA","Q(CoQ)","FAD"]},{"n":8,"type":"pg","question":"下列有关生物素叙述正确的是","pts":1,"sec":0,"options":["是脱羧酶的辅酶","可用于治疗妊娠呕吐","是羧化酶的辅酶","又称生育酚","生物素的吸收必须依靠内因子"]},{"n":9,"type":"pg","question":"促进胶原蛋白中羟脯氨酸及羟赖氨酸合成的是","pts":1,"sec":0,"options":["维生素K","维生素D","维生素C","维生素E","维生素A"]},{"n":10,"type":"pg","question":"下列哪种维生素可作为γ-谷氨酸羧化酶的辅助因子？","pts":1,"sec":0,"options":["维生素K","维生素D","维生素E","维生素C","维生素A"]},{"n":11,"type":"pg","question":"需吡哆醛磷酸作为辅酶的反应是","pts":1,"sec":0,"options":["转氨基作用","羧化反应","丙酮酸脱羧","琥珀酸脱氢","丙酮酸激酶"]},{"n":12,"type":"pg","question":"与红细胞成熟有关的维生素是","pts":1,"sec":0,"options":["维生素B₁和叶酸","维生素B₁和泛酸","维生素B₁₂和叶酸","维生素B₁₂和泛酸","泛酸和叶酸"]},{"n":13,"type":"pg","question":"下列哪一种维生素构成HSCoA？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素B₁₂","四氢叶酸","泛酸"]},{"n":14,"type":"pg","question":"体内TPP不足可引起下列哪种代谢反应障碍？","pts":1,"sec":0,"options":["氨基酸转氨基","脂肪酸合成","柠檬酸脱氨","丙酮酸氧化脱羧","丙酮酸羧化"]},{"n":15,"type":"pg","question":"维生素B₆在哪种物质代谢中发挥作用？","pts":1,"sec":0,"options":["脂肪代谢","糖代谢","氨基酸代谢","无机盐代谢","核酸代谢"]},{"n":16,"type":"pg","question":"下列物质中，在分子组成上关系最为密切的是","pts":1,"sec":0,"options":["泛酸和CoQ","CoQ和尼克酸","NADP⁺和维生素PP","维生素B₁和FAD","FAD和生物素"]},{"n":17,"type":"pg","question":"NAD⁺在酶促反应中参与转移","pts":1,"sec":0,"options":["氨基","氢原子","氧原子","羧基","酰基"]},{"n":18,"type":"pg","question":"下列关于维生素的叙述哪一个是正确的？","pts":1,"sec":0,"options":["维生素都是含氮的有机化合物","维生素不经修饰即可作为辅酶或辅基","所有的辅酶（辅基）都是维生素","脂溶性维生素均可由肠道细菌合成","B族维生素主要参与构成辅酶或辅基"]},{"n":19,"type":"pg","question":"含有金属元素的维生素是","pts":1,"sec":0,"options":["维生素B₁","维生素B₁₂","泛酸","维生素B₆","叶酸"]},{"n":20,"type":"pg","question":"日光或紫外线照射可使","pts":1,"sec":0,"options":["7-脱氢胆固醇转变成维生素D₃","乙酰CoA生成胆固醇","7-脱氢胆固醇转变成维生素D₂","维生素A原生成视黄醇","维生素E活化"]},{"n":21,"type":"pg","question":"下列哪种维生素可由色氨酸转变生成？","pts":1,"sec":0,"options":["维生素A","生物素","尼克酸（烟酸）","维生素D","维生素B₁₂"]},{"n":22,"type":"pg","question":"长期大量食用生鸡蛋清，可造成下列哪种维生素缺乏？","pts":1,"sec":0,"options":["叶酸","维生素B₂","维生素B₁","生物素","维生素C"]},{"n":23,"type":"pg","question":"有些人长期不吃猪肝等动物性食物，但很喜欢吃蔬菜，这些人也不一定易患夜盲症。这是因为这些蔬菜中含有","pts":1,"sec":0,"options":["维生素A","维生素B","维生素C","β-胡萝卜素","叶酸"]},{"n":24,"type":"pg","question":"硫辛酸的生化作用是","pts":1,"sec":0,"options":["递氢体","转移酰基","递电子体","递氢和转移酰基","递氢和递电子体"]},{"n":25,"type":"pg","question":"肠道细菌可以合成下列哪种维生素？","pts":1,"sec":0,"options":["维生素A","维生素C","维生素D","维生素E","维生素K"]},{"n":26,"type":"pg","question":"单纯以玉米为主食，容易导致下列哪种维生素缺乏？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素PP","维生素B₆","维生素B₁₂"]},{"n":27,"type":"pg","question":"下列情况中，不易产生维生素K缺乏症的是","pts":1,"sec":0,"options":["新生儿","长期服用抗生素","饮食中缺少绿色蔬菜","素食者","脂类物质消化吸收不良"]},{"n":28,"type":"pg","question":"临床上用来治疗先兆流产并有抗氧化、抗衰老作用的是","pts":1,"sec":0,"options":["维生素B₁₂","维生素E","维生素A","维生素D","维生素B₁"]},{"n":29,"type":"pg","question":"长期素食者，易引起下列哪种维生素缺乏？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素PP","维生素B₆","维生素B₁₂"]},{"n":30,"type":"pg","question":"长期服用抗生素易引起下列维生素缺乏，例外的是","pts":1,"sec":0,"options":["维生素B₂","维生素B₆","泛酸","维生素B₁","维生素B₁₂"]},{"n":31,"type":"pg","question":"辅酶NADP分子中含有下列哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":32,"type":"pg","question":"辅基FAD分子中含有下列哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":33,"type":"pg","question":"辅酶TPP分子中含有哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":34,"type":"pg","question":"下列哪一种维生素，参与构成转氨酶的辅酶？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素B₁₂","维生素B₆","维生素PP"]},{"n":35,"type":"pgk","question":"维生素是一类重要的营养素，其生理作用有","pts":2,"sec":1,"options":["构成细胞的主要成分","某些代谢过程所必需","供给能量","构成某些辅酶成分","可由体内其他物质转化，不需食物供给"]},{"n":36,"type":"pgk","question":"需要吡哆醛磷酸的反应是","pts":2,"sec":1,"options":["乳酸脱氢反应","氨基酸脱羧反应","丙酮酸羧化反应","谷氨酸脱氢反应","氨基酸的转氨基反应"]},{"n":37,"type":"pgk","question":"下列哪些辅酶或辅基在酶促反应中传递氢？","pts":2,"sec":1,"options":["FH₄","HSCoA","NAD⁺","NADP⁺","FMN"]},{"n":38,"type":"pgk","question":"关于维生素A的叙述，下列哪些是正确的？","pts":2,"sec":1,"options":["缺乏维生素A可造成夜盲症","鱼肝油中的胡萝卜素是维生素A的重要来源","肝脏是维生素A含量最丰富的器官","可经日光照射而获得","摄入过多可引起中毒症状"]},{"n":39,"type":"pgk","question":"关于维生素C的叙述正确的是","pts":2,"sec":1,"options":["促进抗体的生成","是一种强还原剂","可作为羟化酶的辅助因子","在肝脏参与胆固醇转化为胆汁酸的过程","有清除自由基的作用"]},{"n":40,"type":"pgk","question":"缺乏叶酸时可影响","pts":2,"sec":1,"options":["核苷酸的合成","蛋白质的合成","磷脂酰胆碱的合成","脂蛋白的合成","糖蛋白的合成"]},{"n":41,"type":"pgk","question":"维生素A的活性形式有","pts":2,"sec":1,"options":["视黄醇","视黄酸","维生素A₁","维生素A₂","视黄醛"]},{"n":42,"type":"pgk","question":"关于维生素B₁叙述正确的是","pts":2,"sec":1,"options":["其结构本身就有辅酶活性","缺乏后易口角发炎、溃疡","又称为硫胺素","属于水溶性维生素","缺乏后易引起脚气病"]},{"n":43,"type":"pgk","question":"脂溶性维生素吸收障碍可引起的疾病有","pts":2,"sec":1,"options":["恶性贫血","佝偻病","坏血病","癞皮病","夜盲症"]},{"n":44,"type":"pgk","question":"因体内缺乏而导致巨幼红细胞性贫血的维生素是","pts":2,"sec":1,"options":["维生素K","生物素","维生素B₁₂","叶酸","维生素PP"]},{"n":45,"type":"pgk","question":"在人体内可转变成维生素的前身物有","pts":2,"sec":1,"options":["β-胡萝卜素","7-脱氢胆固醇","色氨酸","酪氨酸","前列腺素"]},{"n":46,"type":"pgk","question":"下列维生素具有抗氧化作用的有","pts":2,"sec":1,"options":["维生素A","维生素C","硫辛酸","维生素E","维生素K"]}]};
+const D = {"title":"第七章 维生素 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"维生素B₁在体内的辅酶形式是","pts":1,"sec":0,"options":["NAD⁺","TPP","FMN","FAD","CoA"]},{"n":2,"type":"pg","question":"叶酸在体内的辅酶形式是","pts":1,"sec":0,"options":["TPP","FH₂","FH₄","FAD","NAD⁺"]},{"n":3,"type":"pg","question":"维生素D₃的活性形式是","pts":1,"sec":0,"options":["VitD₃","25-OH-VitD₃","1,25-(OH)₂-VitD₃","24,25-(OH)₂-VitD₃","25,26-(OH)₂-VitD₃"]},{"n":4,"type":"pg","question":"下列哪种辅酶或辅基参与酰基转移反应？","pts":1,"sec":0,"options":["NAD","FAD","FH₄","HSCoA","吡哆醛磷酸"]},{"n":5,"type":"pg","question":"构成视紫红质的维生素A的活性形式是","pts":1,"sec":0,"options":["核黄素","11-顺视黄醛","生育酚","维生素E","硫辛酸"]},{"n":6,"type":"pg","question":"下列有关维生素C生理功能的叙述，哪一项是错误的？","pts":1,"sec":0,"options":["保护含—SH的酶为还原状态","保护谷胱甘肽为氧化型","维生素C参与体内氧化还原反应","参与某些物质的羟化反应","促进肠道对铁的吸收"]},{"n":7,"type":"pg","question":"在下列化合物中不含B族维生素的是","pts":1,"sec":0,"options":["NAD⁺","FMN","HSCoA","Q(CoQ)","FAD"]},{"n":8,"type":"pg","question":"下列有关生物素叙述正确的是","pts":1,"sec":0,"options":["是脱羧酶的辅酶","可用于治疗妊娠呕吐","是羧化酶的辅酶","又称生育酚","生物素的吸收必须依靠内因子"]},{"n":9,"type":"pg","question":"促进胶原蛋白中羟脯氨酸及羟赖氨酸合成的是","pts":1,"sec":0,"options":["维生素K","维生素D","维生素C","维生素E","维生素A"]},{"n":10,"type":"pg","question":"下列哪种维生素可作为γ-谷氨酸羧化酶的辅助因子？","pts":1,"sec":0,"options":["维生素K","维生素D","维生素E","维生素C","维生素A"]},{"n":11,"type":"pg","question":"需吡哆醛磷酸作为辅酶的反应是","pts":1,"sec":0,"options":["转氨基作用","羧化反应","丙酮酸脱羧","琥珀酸脱氢","丙酮酸激酶"]},{"n":12,"type":"pg","question":"与红细胞成熟有关的维生素是","pts":1,"sec":0,"options":["维生素B₁和叶酸","维生素B₁和泛酸","维生素B₁₂和叶酸","维生素B₁₂和泛酸","泛酸和叶酸"]},{"n":13,"type":"pg","question":"下列哪一种维生素构成HSCoA？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素B₁₂","四氢叶酸","泛酸"]},{"n":14,"type":"pg","question":"体内TPP不足可引起下列哪种代谢反应障碍？","pts":1,"sec":0,"options":["氨基酸转氨基","脂肪酸合成","柠檬酸脱氨","丙酮酸氧化脱羧","丙酮酸羧化"]},{"n":15,"type":"pg","question":"维生素B₆在哪种物质代谢中发挥作用？","pts":1,"sec":0,"options":["脂肪代谢","糖代谢","氨基酸代谢","无机盐代谢","核酸代谢"]},{"n":16,"type":"pg","question":"下列物质中，在分子组成上关系最为密切的是","pts":1,"sec":0,"options":["泛酸和CoQ","CoQ和尼克酸","NADP⁺和维生素PP","维生素B₁和FAD","FAD和生物素"]},{"n":17,"type":"pg","question":"NAD⁺在酶促反应中参与转移","pts":1,"sec":0,"options":["氨基","氢原子","氧原子","羧基","酰基"]},{"n":18,"type":"pg","question":"下列关于维生素的叙述哪一个是正确的？","pts":1,"sec":0,"options":["维生素都是含氮的有机化合物","维生素不经修饰即可作为辅酶或辅基","所有的辅酶（辅基）都是维生素","脂溶性维生素均可由肠道细菌合成","B族维生素主要参与构成辅酶或辅基"]},{"n":19,"type":"pg","question":"含有金属元素的维生素是","pts":1,"sec":0,"options":["维生素B₁","维生素B₁₂","泛酸","维生素B₆","叶酸"]},{"n":20,"type":"pg","question":"日光或紫外线照射可使","pts":1,"sec":0,"options":["7-脱氢胆固醇转变成维生素D₃","乙酰CoA生成胆固醇","7-脱氢胆固醇转变成维生素D₂","维生素A原生成视黄醇","维生素E活化"]},{"n":21,"type":"pg","question":"下列哪种维生素可由色氨酸转变生成？","pts":1,"sec":0,"options":["维生素A","生物素","尼克酸（烟酸）","维生素D","维生素B₁₂"]},{"n":22,"type":"pg","question":"长期大量食用生鸡蛋清，可造成下列哪种维生素缺乏？","pts":1,"sec":0,"options":["叶酸","维生素B₂","维生素B₁","生物素","维生素C"]},{"n":23,"type":"pg","question":"有些人长期不吃猪肝等动物性食物，但很喜欢吃蔬菜，这些人也不一定易患夜盲症。这是因为这些蔬菜中含有","pts":1,"sec":0,"options":["维生素A","维生素B","维生素C","β-胡萝卜素","叶酸"]},{"n":24,"type":"pg","question":"硫辛酸的生化作用是","pts":1,"sec":0,"options":["递氢体","转移酰基","递电子体","递氢和转移酰基","递氢和递电子体"]},{"n":25,"type":"pg","question":"肠道细菌可以合成下列哪种维生素？","pts":1,"sec":0,"options":["维生素A","维生素C","维生素D","维生素E","维生素K"]},{"n":26,"type":"pg","question":"单纯以玉米为主食，容易导致下列哪种维生素缺乏？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素PP","维生素B₆","维生素B₁₂"]},{"n":27,"type":"pg","question":"下列情况中，不易产生维生素K缺乏症的是","pts":1,"sec":0,"options":["新生儿","长期服用抗生素","饮食中缺少绿色蔬菜","素食者","脂类物质消化吸收不良"]},{"n":28,"type":"pg","question":"临床上用来治疗先兆流产并有抗氧化、抗衰老作用的是","pts":1,"sec":0,"options":["维生素B₁₂","维生素E","维生素A","维生素D","维生素B₁"]},{"n":29,"type":"pg","question":"长期素食者，易引起下列哪种维生素缺乏？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素PP","维生素B₆","维生素B₁₂"]},{"n":30,"type":"pg","question":"长期服用抗生素易引起下列维生素缺乏，例外的是","pts":1,"sec":0,"options":["维生素B₂","维生素B₆","泛酸","维生素B₁","维生素B₁₂"]},{"n":31,"type":"pg","question":"辅酶NADP⁺分子中含有下列哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":32,"type":"pg","question":"辅基FAD分子中含有下列哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":33,"type":"pg","question":"辅酶TPP分子中含有哪种B族维生素？","pts":1,"sec":0,"options":["吡哆醛","核黄素","叶酸","烟酰胺","硫胺素"]},{"n":34,"type":"pg","question":"下列哪一种维生素，参与构成转氨酶的辅酶？","pts":1,"sec":0,"options":["维生素B₁","维生素B₂","维生素B₁₂","维生素B₆","维生素PP"]},{"n":35,"type":"pgk","question":"维生素是一类重要的营养素，其生理作用有","pts":2,"sec":1,"options":["构成细胞的主要成分","某些代谢过程所必需","供给能量","构成某些辅酶成分","可由体内其他物质转化，不需食物供给"]},{"n":36,"type":"pgk","question":"需要吡哆醛磷酸的反应是","pts":2,"sec":1,"options":["乳酸脱氢反应","氨基酸脱羧反应","丙酮酸羧化反应","谷氨酸脱氢反应","氨基酸的转氨基反应"]},{"n":37,"type":"pgk","question":"下列哪些辅酶或辅基在酶促反应中传递氢？","pts":2,"sec":1,"options":["FH₄","HSCoA","NAD⁺","NADP⁺","FMN"]},{"n":38,"type":"pgk","question":"关于维生素A的叙述，下列哪些是正确的？","pts":2,"sec":1,"options":["缺乏维生素A可造成夜盲症","鱼肝油中的胡萝卜素是维生素A的重要来源","肝脏是维生素A含量最丰富的器官","可经日光照射而获得","摄入过多可引起中毒症状"]},{"n":39,"type":"pgk","question":"关于维生素C的叙述正确的是","pts":2,"sec":1,"options":["促进抗体的生成","是一种强还原剂","可作为羟化酶的辅助因子","在肝脏参与胆固醇转化为胆汁酸的过程","有清除自由基的作用"]},{"n":40,"type":"pgk","question":"缺乏叶酸时可影响","pts":2,"sec":1,"options":["核苷酸的合成","蛋白质的合成","磷脂酰胆碱的合成","脂蛋白的合成","糖蛋白的合成"]},{"n":41,"type":"pgk","question":"维生素A的活性形式有","pts":2,"sec":1,"options":["视黄醇","视黄酸","维生素A₁","维生素A₂","视黄醛"]},{"n":42,"type":"pgk","question":"关于维生素B₁叙述正确的是","pts":2,"sec":1,"options":["其结构本身就有辅酶活性","缺乏后易口角发炎、溃疡","又称为硫胺素","属于水溶性维生素","缺乏后易引起脚气病"]},{"n":43,"type":"pgk","question":"脂溶性维生素吸收障碍可引起的疾病有","pts":2,"sec":1,"options":["恶性贫血","佝偻病","坏血病","癞皮病","夜盲症"]},{"n":44,"type":"pgk","question":"因体内缺乏而导致巨幼红细胞性贫血的维生素是","pts":2,"sec":1,"options":["维生素K","生物素","维生素B₁₂","叶酸","维生素PP"]},{"n":45,"type":"pgk","question":"在人体内可转变成维生素的前身物有","pts":2,"sec":1,"options":["β-胡萝卜素","7-脱氢胆固醇","色氨酸","酪氨酸","前列腺素"]},{"n":46,"type":"pgk","question":"下列维生素具有抗氧化作用的有","pts":2,"sec":1,"options":["维生素A","维生素C","硫辛酸","维生素E","维生素K"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：TPP","display":"B. TPP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第1题 (hlm. 44)","answer":1},{"explanation":"答案：FH₄","display":"C. FH₄","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第2题 (hlm. 44)","answer":2},{"explanation":"答案：1,25-(OH)₂-VitD₃","display":"C. 1,25-(OH)₂-VitD₃","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第3题 (hlm. 44)","answer":2},{"explanation":"答案：HSCoA","display":"D. HSCoA","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第4题 (hlm. 44)","answer":3},{"explanation":"答案：11-顺视黄醛","display":"B. 11-顺视黄醛","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第5题 (hlm. 44)","answer":1},{"explanation":"答案：保护谷胱甘肽为氧化型","display":"B. 保护谷胱甘肽为氧化型","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第6题 (hlm. 45)","answer":1},{"explanation":"答案：Q(CoQ)","display":"D. Q(CoQ)","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第7题 (hlm. 45)","answer":3},{"explanation":"答案：是羧化酶的辅酶","display":"C. 是羧化酶的辅酶","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第8题 (hlm. 45)","answer":2},{"explanation":"答案：维生素C","display":"C. 维生素C","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第9题 (hlm. 45)","answer":2},{"explanation":"答案：维生素K","display":"A. 维生素K","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第10题 (hlm. 45)","answer":0},{"explanation":"答案：转氨基作用","display":"A. 转氨基作用","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第11题 (hlm. 45)","answer":0},{"explanation":"答案：维生素B₁₂和叶酸","display":"C. 维生素B₁₂和叶酸","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第12题 (hlm. 45)","answer":2},{"explanation":"答案：泛酸","display":"E. 泛酸","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第13题 (hlm. 46)","answer":4},{"explanation":"答案：丙酮酸氧化脱羧","display":"D. 丙酮酸氧化脱羧","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第14题 (hlm. 46)","answer":3},{"explanation":"答案：氨基酸代谢","display":"C. 氨基酸代谢","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第15题 (hlm. 46)","answer":2},{"explanation":"答案：NADP⁺和维生素PP","display":"C. NADP⁺和维生素PP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第16题 (hlm. 46)","answer":2},{"explanation":"答案：氢原子","display":"B. 氢原子","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第17题 (hlm. 46)","answer":1},{"explanation":"答案：B族维生素主要参与构成辅酶或辅基","display":"E. B族维生素主要参与构成辅酶或辅基","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第18题 (hlm. 46)","answer":4},{"explanation":"答案：维生素B₁₂","display":"B. 维生素B₁₂","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第19题 (hlm. 46)","answer":1},{"explanation":"答案：7-脱氢胆固醇转变成维生素D₃","display":"A. 7-脱氢胆固醇转变成维生素D₃","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第20题 (hlm. 47)","answer":0},{"explanation":"答案：尼克酸（烟酸）","display":"C. 尼克酸（烟酸）","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第21题 (hlm. 47)","answer":2},{"explanation":"答案：生物素","display":"D. 生物素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第22题 (hlm. 47)","answer":3},{"explanation":"答案：β-胡萝卜素","display":"D. β-胡萝卜素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第23题 (hlm. 47)","answer":3},{"explanation":"答案：递氢和转移酰基","display":"D. 递氢和转移酰基","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第24题 (hlm. 47)","answer":3},{"explanation":"答案：维生素K","display":"E. 维生素K","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第25题 (hlm. 47)","answer":4},{"explanation":"答案：维生素PP","display":"C. 维生素PP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第26题 (hlm. 47)","answer":2},{"explanation":"答案：素食者","display":"D. 素食者","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第27题 (hlm. 48)","answer":3},{"explanation":"答案：维生素E","display":"B. 维生素E","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第28题 (hlm. 48)","answer":1},{"explanation":"答案：维生素B₁₂","display":"E. 维生素B₁₂","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第29题 (hlm. 48)","answer":4},{"explanation":"答案：维生素B₁","display":"D. 维生素B₁","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第30题 (hlm. 48)","answer":3},{"explanation":"答案：烟酰胺","display":"D. 烟酰胺","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第31题 (hlm. 48)","answer":3},{"explanation":"答案：核黄素","display":"B. 核黄素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第32题 (hlm. 48)","answer":1},{"explanation":"答案：硫胺素","display":"E. 硫胺素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第33题 (hlm. 48)","answer":4},{"explanation":"答案：维生素B₆","display":"D. 维生素B₆","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第34题 (hlm. 48)","answer":3},{"explanation":"答案：某些代谢过程所必需；构成某些辅酶成分","display":"B. 某些代谢过程所必需\nD. 构成某些辅酶成分","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第1题 (hlm. 49)","answer":[1,3]},{"explanation":"答案：氨基酸脱羧反应；氨基酸的转氨基反应","display":"B. 氨基酸脱羧反应\nE. 氨基酸的转氨基反应","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第2题 (hlm. 49)","answer":[1,4]},{"explanation":"答案：NAD⁺；NADP⁺；FMN","display":"C. NAD⁺\nD. NADP⁺\nE. FMN","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第3题 (hlm. 49)","answer":[2,3,4]},{"explanation":"答案：缺乏维生素A可造成夜盲症；肝脏是维生素A含量最丰富的器官；摄入过多可引起中毒症状","display":"A. 缺乏维生素A可造成夜盲症\nC. 肝脏是维生素A含量最丰富的器官\nE. 摄入过多可引起中毒症状","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第4题 (hlm. 49)","answer":[0,2,4]},{"explanation":"答案：促进抗体的生成；是一种强还原剂；可作为羟化酶的辅助因子；在肝脏参与胆固醇转化为胆汁酸的过程；有清除自由基的作用","display":"A. 促进抗体的生成\nB. 是一种强还原剂\nC. 可作为羟化酶的辅助因子\nD. 在肝脏参与胆固醇转化为胆汁酸的过程\nE. 有清除自由基的作用","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第5题 (hlm. 49)","answer":[0,1,2,3,4]},{"explanation":"答案：核苷酸的合成；蛋白质的合成；磷脂酰胆碱的合成；脂蛋白的合成；糖蛋白的合成","display":"A. 核苷酸的合成\nB. 蛋白质的合成\nC. 磷脂酰胆碱的合成\nD. 脂蛋白的合成\nE. 糖蛋白的合成","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第6题 (hlm. 49)","answer":[0,1,2,3,4]},{"explanation":"答案：视黄醇；视黄酸；视黄醛","display":"A. 视黄醇\nB. 视黄酸\nE. 视黄醛","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第7题 (hlm. 50)","answer":[0,1,4]},{"explanation":"答案：又称为硫胺素；属于水溶性维生素；缺乏后易引起脚气病","display":"C. 又称为硫胺素\nD. 属于水溶性维生素\nE. 缺乏后易引起脚气病","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第8题 (hlm. 50)","answer":[2,3,4]},{"explanation":"答案：佝偻病；夜盲症","display":"B. 佝偻病\nE. 夜盲症","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第9题 (hlm. 50)","answer":[1,4]},{"explanation":"答案：维生素B₁₂；叶酸","display":"C. 维生素B₁₂\nD. 叶酸","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第10题 (hlm. 50)","answer":[2,3]},{"explanation":"答案：β-胡萝卜素；7-脱氢胆固醇；色氨酸","display":"A. β-胡萝卜素\nB. 7-脱氢胆固醇\nC. 色氨酸","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第11题 (hlm. 50)","answer":[0,1,2]},{"explanation":"答案：维生素A；维生素C；硫辛酸；维生素E","display":"A. 维生素A\nB. 维生素C\nC. 硫辛酸\nD. 维生素E","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第12题 (hlm. 50)","answer":[0,1,2,3]}];
+const KEY = [{"explanation":"B₁ (硫胺素) → TPP. B₂ → FMN/FAD; PP → NAD⁺/NADP⁺; 泛酸 → CoA; B₆ → 吡哆醛磷酸.","display":"B. TPP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第1题 (hlm. 44)","keywords":["「维生素B₁」→ TPP"],"answer":1},{"explanation":"叶酸 direduksi jadi FH₄ (四氢叶酸), pembawa 一碳单位.","display":"C. FH₄","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第2题 (hlm. 44)","keywords":["「叶酸」→ FH₄"],"answer":2},{"explanation":"Hati menambah 25-OH, ginjal menambah 1-OH → bentuk aktif.","display":"C. 1,25-(OH)₂-VitD₃","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第3题 (hlm. 44)","keywords":["「活性形式」→ 1,25-(OH)₂-VitD₃"],"answer":2},{"explanation":"CoA (dari 泛酸) membawa gugus asil, misalnya 乙酰CoA.","display":"D. HSCoA","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第4题 (hlm. 44)","keywords":["「酰基转移」→ HSCoA"],"answer":3},{"explanation":"视紫红质 = 视蛋白 + 11-顺视黄醛 → penglihatan di tempat gelap.","display":"B. 11-顺视黄醛","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第5题 (hlm. 44)","keywords":["「视紫红质」→ 11-顺视黄醛"],"answer":1},{"explanation":"Vitamin C menjaga glutation tetap dalam bentuk TEREDUKSI (GSH).","display":"B. 保护谷胱甘肽为氧化型","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第6题 (hlm. 45)","keywords":["「错误」→ 应为还原型"],"answer":1},{"explanation":"NAD⁺ = PP, FMN/FAD = B₂, HSCoA = 泛酸. CoQ dibuat tubuh sendiri.","display":"D. Q(CoQ)","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第7题 (hlm. 45)","keywords":["「不含B族维生素」→ CoQ"],"answer":3},{"explanation":"生物素 = pembawa CO₂ untuk 羧化酶. 内因子 dibutuhkan B₁₂; 生育酚 = vitamin E; 妊娠呕吐 diobati B₆.","display":"C. 是羧化酶的辅酶","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第8题 (hlm. 45)","keywords":["「生物素」→ 羧化酶的辅酶"],"answer":2},{"explanation":"Vitamin C membantu 羟化酶 membentuk kolagen. Kurang → 坏血病.","display":"C. 维生素C","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第9题 (hlm. 45)","keywords":["「羟脯氨酸及羟赖氨酸」→ 维生素C"],"answer":2},{"explanation":"Vitamin K mengaktifkan faktor pembekuan II, VII, IX, X.","display":"A. 维生素K","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第10题 (hlm. 45)","keywords":["「γ-谷氨酸羧化酶」→ 维生素K"],"answer":0},{"explanation":"B₆: transaminasi dan dekarboksilasi asam amino.","display":"A. 转氨基作用","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第11题 (hlm. 45)","keywords":["「吡哆醛磷酸」→ 转氨基"],"answer":0},{"explanation":"Keduanya dibutuhkan untuk sintesis DNA. Kurang → 巨幼红细胞性贫血.","display":"C. 维生素B₁₂和叶酸","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第12题 (hlm. 45)","keywords":["「红细胞成熟」→ B₁₂ + 叶酸"],"answer":2},{"explanation":"泛酸 adalah bahan CoA dan ACP.","display":"E. 泛酸","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第13题 (hlm. 46)","keywords":["「HSCoA」→ 泛酸"],"answer":4},{"explanation":"TPP = koenzim 丙酮酸脱氢酶复合体 dan α-酮戊二酸脱氢酶复合体.","display":"D. 丙酮酸氧化脱羧","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第14题 (hlm. 46)","keywords":["「TPP」→ 丙酮酸氧化脱羧"],"answer":3},{"explanation":"Koenzim 转氨酶 dan 氨基酸脱羧酶.","display":"C. 氨基酸代谢","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第15题 (hlm. 46)","keywords":["「维生素B₆」→ 氨基酸代谢"],"answer":2},{"explanation":"NADP⁺ mengandung 烟酰胺 (vitamin PP). FAD dari B₂, CoA dari 泛酸.","display":"C. NADP⁺和维生素PP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第16题 (hlm. 46)","keywords":["「关系最为密切」→ NADP⁺ – PP"],"answer":2},{"explanation":"NAD⁺ menerima dan memberi hidrogen.","display":"B. 氢原子","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第17题 (hlm. 46)","keywords":["「NAD⁺」→ 递氢"],"answer":1},{"explanation":"Vitamin B biasanya harus diubah dulu (mis. B₁ → TPP) sebelum jadi koenzim.","display":"E. B族维生素主要参与构成辅酶或辅基","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第18题 (hlm. 46)","keywords":["「正确」→ B族构成辅酶"],"answer":4},{"explanation":"B₁₂ = 钴胺素, mengandung kobalt.","display":"B. 维生素B₁₂","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第19题 (hlm. 46)","keywords":["「金属元素」→ B₁₂ (钴)"],"answer":1},{"explanation":"Di kulit 7-脱氢胆固醇 → D₃. D₂ berasal dari 麦角固醇.","display":"A. 7-脱氢胆固醇转变成维生素D₃","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第20题 (hlm. 47)","keywords":["「日光或紫外线」→ 7-脱氢胆固醇→D₃"],"answer":0},{"explanation":"Triptofan bisa diubah sedikit menjadi 烟酸.","display":"C. 尼克酸（烟酸）","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第21题 (hlm. 47)","keywords":["「色氨酸」→ 尼克酸 (PP)"],"answer":2},{"explanation":"Putih telur mentah mengandung 抗生物素蛋白 yang mengikat biotin.","display":"D. 生物素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第22题 (hlm. 47)","keywords":["「生鸡蛋清」→ 生物素"],"answer":3},{"explanation":"β-胡萝卜素 = provitamin A, diubah jadi vitamin A di tubuh.","display":"D. β-胡萝卜素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第23题 (hlm. 47)","keywords":["「蔬菜」→ β-胡萝卜素"],"answer":3},{"explanation":"Berperan ganda di 丙酮酸脱氢酶复合体.","display":"D. 递氢和转移酰基","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第24题 (hlm. 47)","keywords":["「硫辛酸」→ 递氢 + 转移酰基"],"answer":3},{"explanation":"Bakteri usus membuat vitamin K (juga sebagian vitamin B).","display":"E. 维生素K","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第25题 (hlm. 47)","keywords":["「肠道细菌」→ 维生素K"],"answer":4},{"explanation":"Jagung miskin triptofan dan niasinnya sulit diserap → 癞皮病.","display":"C. 维生素PP","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第26题 (hlm. 47)","keywords":["「玉米」→ 维生素PP"],"answer":2},{"explanation":"Sayuran hijau kaya vitamin K, jadi vegetarian aman.","display":"D. 素食者","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第27题 (hlm. 48)","keywords":["「不易」→ 素食者"],"answer":3},{"explanation":"Vitamin E = 生育酚: antioksidan, terkait kehamilan.","display":"B. 维生素E","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第28题 (hlm. 48)","keywords":["「先兆流产」→ 维生素E"],"answer":1},{"explanation":"B₁₂ hampir hanya ada di makanan hewani.","display":"E. 维生素B₁₂","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第29题 (hlm. 48)","keywords":["「素食者」→ 维生素B₁₂"],"answer":4},{"explanation":"Antibiotik membunuh bakteri usus yang membuat B₂, B₆, 泛酸, B₁₂. Menurut kunci buku, B₁ adalah pengecualian karena terutama dari makanan.","display":"D. 维生素B₁","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第30题 (hlm. 48)","keywords":["「例外」→ 维生素B₁"],"answer":3},{"explanation":"NAD⁺/NADP⁺ = vitamin PP (烟酰胺).","display":"D. 烟酰胺","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第31题 (hlm. 48)","keywords":["「NADP⁺」→ 烟酰胺"],"answer":3},{"explanation":"FMN/FAD = B₂ (核黄素).","display":"B. 核黄素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第32题 (hlm. 48)","keywords":["「FAD」→ 核黄素"],"answer":1},{"explanation":"TPP = B₁ (硫胺素).","display":"E. 硫胺素","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第33题 (hlm. 48)","keywords":["「TPP」→ 硫胺素"],"answer":4},{"explanation":"转氨酶 memakai 吡哆醛磷酸 (B₆).","display":"D. 维生素B₆","source":"《生物化学习题精选》第2版 · 第七章 单项选择题 第34题 (hlm. 48)","keywords":["「转氨酶」→ 维生素B₆"],"answer":3},{"explanation":"Vitamin bukan sumber energi dan bukan bahan utama sel; harus dari makanan.","display":"B. 某些代谢过程所必需\nD. 构成某些辅酶成分","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第1题 (hlm. 49)","keywords":["「生理作用」→ 代谢必需、构成辅酶"],"answer":[1,3]},{"explanation":"Dua reaksi asam amino khas B₆.","display":"B. 氨基酸脱羧反应\nE. 氨基酸的转氨基反应","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第2题 (hlm. 49)","keywords":["「吡哆醛磷酸」→ 脱羧、转氨基"],"answer":[1,4]},{"explanation":"FH₄ membawa 一碳单位; HSCoA membawa asil.","display":"C. NAD⁺\nD. NADP⁺\nE. FMN","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第3题 (hlm. 49)","keywords":["「传递氢」→ NAD⁺、NADP⁺、FMN"],"answer":[2,3,4]},{"explanation":"Minyak ikan mengandung vitamin A langsung, bukan karoten. Yang didapat dari sinar matahari = vitamin D.","display":"A. 缺乏维生素A可造成夜盲症\nC. 肝脏是维生素A含量最丰富的器官\nE. 摄入过多可引起中毒症状","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第4题 (hlm. 49)","keywords":["「维生素A」→ 夜盲症、肝脏、过多中毒"],"answer":[0,2,4]},{"explanation":"Reduktor kuat, membantu 羟化, kolesterol → asam empedu, antibodi, antioksidan.","display":"A. 促进抗体的生成\nB. 是一种强还原剂\nC. 可作为羟化酶的辅助因子\nD. 在肝脏参与胆固醇转化为胆汁酸的过程\nE. 有清除自由基的作用","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第5题 (hlm. 49)","keywords":["「维生素C」→ 全部正确"],"answer":[0,1,2,3,4]},{"explanation":"一碳单位 kurang → nukleotida terganggu → DNA/RNA, protein, lipoprotein, dan glikoprotein ikut terganggu; metil untuk 磷脂酰胆碱 juga kurang.","display":"A. 核苷酸的合成\nB. 蛋白质的合成\nC. 磷脂酰胆碱的合成\nD. 脂蛋白的合成\nE. 糖蛋白的合成","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第6题 (hlm. 49)","keywords":["「缺乏叶酸」→ 全部"],"answer":[0,1,2,3,4]},{"explanation":"A₁ dan A₂ adalah jenis vitamin A, bukan bentuk aktifnya.","display":"A. 视黄醇\nB. 视黄酸\nE. 视黄醛","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第7题 (hlm. 50)","keywords":["「维生素A」→ 视黄醇、视黄醛、视黄酸"],"answer":[0,1,4]},{"explanation":"Harus jadi TPP dulu agar aktif. 口角炎 = kurang B₂.","display":"C. 又称为硫胺素\nD. 属于水溶性维生素\nE. 缺乏后易引起脚气病","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第8题 (hlm. 50)","keywords":["「维生素B₁」→ 硫胺素、水溶性、脚气病"],"answer":[2,3,4]},{"explanation":"Larut lemak: A, D, E, K. 坏血病 = C; 癞皮病 = PP; 恶性贫血 = B₁₂.","display":"B. 佝偻病\nE. 夜盲症","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第9题 (hlm. 50)","keywords":["「脂溶性」→ 佝偻病 (D)、夜盲症 (A)"],"answer":[1,4]},{"explanation":"Keduanya untuk sintesis DNA sel darah merah.","display":"C. 维生素B₁₂\nD. 叶酸","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第10题 (hlm. 50)","keywords":["「巨幼红细胞性贫血」→ B₁₂、叶酸"],"answer":[2,3]},{"explanation":"Tiga provitamin yang wajib hafal.","display":"A. β-胡萝卜素\nB. 7-脱氢胆固醇\nC. 色氨酸","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第11题 (hlm. 50)","keywords":["「前身物」→ 胡萝卜素→A、7-脱氢胆固醇→D₃、色氨酸→PP"],"answer":[0,1,2]},{"explanation":"Vitamin K berperan di pembekuan darah.","display":"A. 维生素A\nB. 维生素C\nC. 硫辛酸\nD. 维生素E","source":"《生物化学习题精选》第2版 · 第七章 多项选择题 第12题 (hlm. 50)","keywords":["「抗氧化」→ A、C、E、硫辛酸"],"answer":[0,1,2,3]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -145,9 +155,9 @@ h1{font-size:1.25rem}
 <body>
 <div class="wrap" id="app"></div>
 <script>
-const D = {"title":"第十二章 核苷酸代谢 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"合成嘧啶和嘌呤环的共同原料是","pts":1,"sec":0,"options":["一碳单位","甘氨酸","谷氨酸","天冬氨酸","甲硫氨酸（蛋氨酸）"]},{"n":2,"type":"pg","question":"嘌呤核苷酸的补救合成途径主要在下列哪个器官进行？","pts":1,"sec":0,"options":["脑","肝脏","小肠黏膜","肾脏","胸腺"]},{"n":3,"type":"pg","question":"人体内嘌呤碱分解的终产物是","pts":1,"sec":0,"options":["尿酸","尿素","肌酸","β-丙氨酸","尿素氮"]},{"n":4,"type":"pg","question":"嘌呤核苷酸的从头合成途径中，先合成下列哪种核苷酸？","pts":1,"sec":0,"options":["AMP","GMP","XMP","UMP","IMP"]},{"n":5,"type":"pg","question":"嘧啶核苷酸的从头合成途径中，先合成下列哪种核苷酸？","pts":1,"sec":0,"options":["TMP","CMP","UMP","UDP","UTP"]},{"n":6,"type":"pg","question":"体内生成dTMP的直接前体是","pts":1,"sec":0,"options":["TMP","dUMP","dUDP","dCMP","dCDP"]},{"n":7,"type":"pg","question":"关于嘧啶碱分解的正确叙述是","pts":1,"sec":0,"options":["产生尿酸","代谢异常可引起痛风","需要黄嘌呤氧化酶","产生NH、CO与α-氨基酸","产生NHCO与β-氨基酸"]},{"n":8,"type":"pg","question":"5-氟尿嘧啶（5-FU）治疗肿瘤的机制是","pts":1,"sec":0,"options":["本身直接杀伤作用","抑制胞嘧啶合成","抑制尿嘧啶合成","抑制脱氧胸苷酸合成","抑制四氢叶酸合成"]},{"n":9,"type":"pg","question":"临床常用别嘌呤醇治疗痛风，主要通过抑制下列哪种酶活性而减少尿酸的生成？","pts":1,"sec":0,"options":["磷酸酶","转氨酶","合成酶","黄嘌呤氧化酶 每","水解酶"]},{"n":10,"type":"pg","question":"脱氧核苷二磷酸（dNDP）是在下列哪种核苷酸水平上还原生成的？","pts":1,"sec":0,"options":["NMP","NDP","NTP","dNMP","dNTP"]},{"n":11,"type":"pg","question":"dUMP分子的C-5发生甲基化生成dTMP，其—CH₃是由下列哪种形式的一碳单位提供的？","pts":1,"sec":0,"options":["N⁵-甲基四氢叶酸","N⁵-亚氨甲基四氢叶酸","N⁵,N¹⁰-甲炔基四氢叶酸","N⁵-甲酰基四氢叶酸","N⁵,N¹⁰-甲烯基四氢叶酸"]},{"n":12,"type":"pgk","question":"合成嘧啶环的原料是","pts":2,"sec":1,"options":["谷氨酸","谷氨酰胺","天冬氨酸","CO₂","一碳单位"]},{"n":13,"type":"pgk","question":"合成嘌呤环的原料是","pts":2,"sec":1,"options":["CO","天冬氨酸","谷氨酸","谷氨酰胺","甘氨酸"]},{"n":14,"type":"pgk","question":"下列哪些物质可以作为合成嘌呤环和嘧啶环的共同原料？","pts":2,"sec":1,"options":["甘氨酸","一碳单位","天冬氨酸","谷氨酰胺","CO₂"]},{"n":15,"type":"pgk","question":"痛风可能与下列哪些情况有关？","pts":2,"sec":1,"options":["核酸大量摄入","核酸大量分解","尿酸排泄障碍","嘌呤碱分解减少","嘧啶碱分解增多"]},{"n":16,"type":"pgk","question":"人体内下列哪些核苷酸分解的终产物是尿酸？","pts":2,"sec":1,"options":["AMP","UMP","IMP","GMP","CMP"]},{"n":17,"type":"pgk","question":"6-疏基嘌呤抗代谢物，可以抑制下列哪些核苷酸的合成？","pts":2,"sec":1,"options":["AMP","GMP","CMP","IMP","XMP"]},{"n":18,"type":"pgk","question":"嘧啶核苷酸分解代谢的产物有","pts":2,"sec":1,"options":["NH","尿酸","CO","α-氨基异丁酸","β-氨基酸"]},{"n":19,"type":"pgk","question":"下列辅酶或辅基分子中哪些含AMP成分？","pts":2,"sec":1,"options":["NAD⁺","NADP⁺","FMN","HSCoA","FAD"]}]};
+const D = {"title":"第十二章 核苷酸代谢 · 选择题（习题精选）","subject":"生物化学 · Biokimia","level":"S1","instructions":"题目原样取自《生物化学习题精选》第2版（单项 + 多项选择题）。请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"}],"questions":[{"n":1,"type":"pg","question":"合成嘧啶和嘌呤环的共同原料是","pts":1,"sec":0,"options":["一碳单位","甘氨酸","谷氨酸","天冬氨酸","甲硫氨酸（蛋氨酸）"]},{"n":2,"type":"pg","question":"嘌呤核苷酸的补救合成途径主要在下列哪个器官进行？","pts":1,"sec":0,"options":["脑","肝脏","小肠黏膜","肾脏","胸腺"]},{"n":3,"type":"pg","question":"人体内嘌呤碱分解的终产物是","pts":1,"sec":0,"options":["尿酸","尿素","肌酸","β-丙氨酸","尿素氮"]},{"n":4,"type":"pg","question":"嘌呤核苷酸的从头合成途径中，先合成下列哪种核苷酸？","pts":1,"sec":0,"options":["AMP","GMP","XMP","UMP","IMP"]},{"n":5,"type":"pg","question":"嘧啶核苷酸的从头合成途径中，先合成下列哪种核苷酸？","pts":1,"sec":0,"options":["TMP","CMP","UMP","UDP","UTP"]},{"n":6,"type":"pg","question":"体内生成dTMP的直接前体是","pts":1,"sec":0,"options":["TMP","dUMP","dUDP","dCMP","dCDP"]},{"n":7,"type":"pg","question":"关于嘧啶碱分解的正确叙述是","pts":1,"sec":0,"options":["产生尿酸","代谢异常可引起痛风","需要黄嘌呤氧化酶","产生NH₃、CO₂与α-氨基酸","产生NH₃、CO₂与β-氨基酸"]},{"n":8,"type":"pg","question":"5-氟尿嘧啶（5-FU）治疗肿瘤的机制是","pts":1,"sec":0,"options":["本身直接杀伤作用","抑制胞嘧啶合成","抑制尿嘧啶合成","抑制脱氧胸苷酸合成","抑制四氢叶酸合成"]},{"n":9,"type":"pg","question":"临床常用别嘌呤醇治疗痛风，主要通过抑制下列哪种酶活性而减少尿酸的生成？","pts":1,"sec":0,"options":["磷酸酶","转氨酶","合成酶","黄嘌呤氧化酶","水解酶"]},{"n":10,"type":"pg","question":"脱氧核苷二磷酸（dNDP）是在下列哪种核苷酸水平上还原生成的？","pts":1,"sec":0,"options":["NMP","NDP","NTP","dNMP","dNTP"]},{"n":11,"type":"pg","question":"dUMP分子的C-5发生甲基化生成dTMP，其—CH₃是由下列哪种形式的一碳单位提供的？","pts":1,"sec":0,"options":["N⁵-甲基四氢叶酸","N⁵-亚氨甲基四氢叶酸","N⁵,N¹⁰-甲炔基四氢叶酸","N⁵-甲酰基四氢叶酸","N⁵,N¹⁰-甲烯基四氢叶酸"]},{"n":12,"type":"pgk","question":"合成嘧啶环的原料是","pts":2,"sec":1,"options":["谷氨酸","谷氨酰胺","天冬氨酸","CO₂","一碳单位"]},{"n":13,"type":"pgk","question":"合成嘌呤环的原料是","pts":2,"sec":1,"options":["CO₂","天冬氨酸","谷氨酸","谷氨酰胺","甘氨酸"]},{"n":14,"type":"pgk","question":"下列哪些物质可以作为合成嘌呤环和嘧啶环的共同原料？","pts":2,"sec":1,"options":["甘氨酸","一碳单位","天冬氨酸","谷氨酰胺","CO₂"]},{"n":15,"type":"pgk","question":"痛风可能与下列哪些情况有关？","pts":2,"sec":1,"options":["核酸大量摄入","核酸大量分解","尿酸排泄障碍","嘌呤碱分解减少","嘧啶碱分解增多"]},{"n":16,"type":"pgk","question":"人体内下列哪些核苷酸分解的终产物是尿酸？","pts":2,"sec":1,"options":["AMP","UMP","IMP","GMP","CMP"]},{"n":17,"type":"pgk","question":"6-巯基嘌呤抗代谢物，可以抑制下列哪些核苷酸的合成？","pts":2,"sec":1,"options":["AMP","GMP","CMP","IMP","XMP"]},{"n":18,"type":"pgk","question":"嘧啶核苷酸分解代谢的产物有","pts":2,"sec":1,"options":["NH₃","尿酸","CO₂","α-氨基异丁酸","β-氨基酸"]},{"n":19,"type":"pgk","question":"下列辅酶或辅基分子中哪些含AMP成分？","pts":2,"sec":1,"options":["NAD⁺","NADP⁺","FMN","HSCoA","FAD"]}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"答案：天冬氨酸","display":"D. 天冬氨酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第1题 (hlm. 107)","answer":3},{"explanation":"答案：脑","display":"A. 脑","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第2题 (hlm. 107)","answer":0},{"explanation":"答案：尿酸","display":"A. 尿酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第3题 (hlm. 107)","answer":0},{"explanation":"答案：IMP","display":"E. IMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第4题 (hlm. 107)","answer":4},{"explanation":"答案：UMP","display":"C. UMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第5题 (hlm. 107)","answer":2},{"explanation":"答案：dUMP","display":"B. dUMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第6题 (hlm. 108)","answer":1},{"explanation":"答案：产生NHCO与β-氨基酸","display":"E. 产生NHCO与β-氨基酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第7题 (hlm. 108)","answer":4},{"explanation":"答案：抑制脱氧胸苷酸合成","display":"D. 抑制脱氧胸苷酸合成","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第8题 (hlm. 108)","answer":3},{"explanation":"答案：黄嘌呤氧化酶 每","display":"D. 黄嘌呤氧化酶 每","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第9题 (hlm. 108)","answer":3},{"explanation":"答案：NDP","display":"B. NDP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第10题 (hlm. 108)","answer":1},{"explanation":"答案：N⁵,N¹⁰-甲烯基四氢叶酸","display":"E. N⁵,N¹⁰-甲烯基四氢叶酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第11题 (hlm. 108)","answer":4},{"explanation":"答案：谷氨酰胺；天冬氨酸；CO₂","display":"B. 谷氨酰胺\nC. 天冬氨酸\nD. CO₂","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第1题 (hlm. 109)","answer":[1,2,3]},{"explanation":"答案：CO；天冬氨酸；谷氨酰胺；甘氨酸","display":"A. CO\nB. 天冬氨酸\nD. 谷氨酰胺\nE. 甘氨酸","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第2题 (hlm. 109)","answer":[0,1,3,4]},{"explanation":"答案：天冬氨酸；谷氨酰胺；CO₂","display":"C. 天冬氨酸\nD. 谷氨酰胺\nE. CO₂","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第3题 (hlm. 109)","answer":[2,3,4]},{"explanation":"答案：核酸大量摄入；核酸大量分解；尿酸排泄障碍","display":"A. 核酸大量摄入\nB. 核酸大量分解\nC. 尿酸排泄障碍","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第4题 (hlm. 109)","answer":[0,1,2]},{"explanation":"答案：AMP；IMP；GMP","display":"A. AMP\nC. IMP\nD. GMP","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第5题 (hlm. 109)","answer":[0,2,3]},{"explanation":"答案：AMP；GMP；XMP","display":"A. AMP\nB. GMP\nE. XMP","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第6题 (hlm. 109)","answer":[0,1,4]},{"explanation":"答案：NH；CO；β-氨基酸","display":"A. NH\nC. CO\nE. β-氨基酸","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第7题 (hlm. 109)","answer":[0,2,4]},{"explanation":"答案：NAD⁺；NADP⁺；HSCoA；FAD","display":"A. NAD⁺\nB. NADP⁺\nD. HSCoA\nE. FAD","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第8题 (hlm. 110)","answer":[0,1,3,4]}];
+const KEY = [{"explanation":"Bahan bersama purin dan pirimidin: 天冬氨酸, 谷氨酰胺, CO₂.","display":"D. 天冬氨酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第1题 (hlm. 107)","keywords":["「共同原料」→ 天冬氨酸"],"answer":3},{"explanation":"Otak dan sumsum tulang tidak punya jalur 从头合成, jadi bergantung pada 补救合成.","display":"A. 脑","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第2题 (hlm. 107)","keywords":["「补救合成」→ 脑"],"answer":0},{"explanation":"Purin → 尿酸. Pirimidin → β-氨基酸 + NH₃ + CO₂.","display":"A. 尿酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第3题 (hlm. 107)","keywords":["「嘌呤」→ 尿酸"],"answer":0},{"explanation":"IMP dulu, lalu jadi AMP dan GMP.","display":"E. IMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第4题 (hlm. 107)","keywords":["「嘌呤」→ IMP"],"answer":4},{"explanation":"UMP dulu, lalu CTP dan dTMP.","display":"C. UMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第5题 (hlm. 107)","keywords":["「嘧啶」→ UMP"],"answer":2},{"explanation":"dUMP + metil → dTMP, oleh 胸苷酸合酶.","display":"B. dUMP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第6题 (hlm. 108)","keywords":["「dTMP」→ dUMP"],"answer":1},{"explanation":"尿酸, 痛风, dan 黄嘌呤氧化酶 semuanya terkait purin.","display":"E. 产生NH₃、CO₂与β-氨基酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第7题 (hlm. 108)","keywords":["「嘧啶」→ NH₃、CO₂、β-氨基酸"],"answer":4},{"explanation":"5-FU menghambat 胸苷酸合酶 → DNA tidak terbentuk.","display":"D. 抑制脱氧胸苷酸合成","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第8题 (hlm. 108)","keywords":["「5-FU」→ 抑制 dTMP 合成"],"answer":3},{"explanation":"Mirip 次黄嘌呤 → inhibisi kompetitif → 尿酸 turun.","display":"D. 黄嘌呤氧化酶","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第9题 (hlm. 108)","keywords":["「别嘌呤醇」→ 黄嘌呤氧化酶"],"answer":3},{"explanation":"Reduksi ribosa terjadi di tingkat DIfosfat. Pengecualian: dTMP di tingkat monofosfat.","display":"B. NDP","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第10题 (hlm. 108)","keywords":["「dNDP」→ NDP"],"answer":1},{"explanation":"Pemberi metil untuk dTMP.","display":"E. N⁵,N¹⁰-甲烯基四氢叶酸","source":"《生物化学习题精选》第2版 · 第十二章 单项选择题 第11题 (hlm. 108)","keywords":["「甲基化」→ N⁵,N¹⁰-甲烯基-FH₄"],"answer":4},{"explanation":"Pirimidin tidak memakai 甘氨酸 maupun 一碳单位.","display":"B. 谷氨酰胺\nC. 天冬氨酸\nD. CO₂","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第1题 (hlm. 109)","keywords":["「嘧啶环」→ 谷氨酰胺、天冬氨酸、CO₂"],"answer":[1,2,3]},{"explanation":"Ditambah 一碳单位 (tidak ada di pilihan).","display":"A. CO₂\nB. 天冬氨酸\nD. 谷氨酰胺\nE. 甘氨酸","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第2题 (hlm. 109)","keywords":["「嘌呤环」→ 天冬、谷氨酰胺、甘、CO₂"],"answer":[0,1,3,4]},{"explanation":"甘氨酸 dan 一碳单位 khusus purin.","display":"C. 天冬氨酸\nD. 谷氨酰胺\nE. CO₂","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第3题 (hlm. 109)","keywords":["「共同原料」→ 天冬氨酸、谷氨酰胺、CO₂"],"answer":[2,3,4]},{"explanation":"Semua yang menaikkan 尿酸 (dari purin).","display":"A. 核酸大量摄入\nB. 核酸大量分解\nC. 尿酸排泄障碍","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第4题 (hlm. 109)","keywords":["「痛风」→ 摄入↑、分解↑、排泄↓"],"answer":[0,1,2]},{"explanation":"Nukleotida purin; UMP dan CMP adalah pirimidin.","display":"A. AMP\nC. IMP\nD. GMP","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第5题 (hlm. 109)","keywords":["「尿酸」→ AMP、IMP、GMP"],"answer":[0,2,3]},{"explanation":"6-MP mirip 次黄嘌呤: memblokir IMP → AMP dan IMP → XMP → GMP.","display":"A. AMP\nB. GMP\nE. XMP","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第6题 (hlm. 109)","keywords":["「嘌呤抗代谢物」→ AMP、GMP、XMP"],"answer":[0,1,4]},{"explanation":"尿酸 dari purin; hasil timin adalah β-氨基异丁酸, bukan α.","display":"A. NH₃\nC. CO₂\nE. β-氨基酸","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第7题 (hlm. 109)","keywords":["「嘧啶核苷酸」→ NH₃、CO₂、β-氨基酸"],"answer":[0,2,4]},{"explanation":"FMN hanya punya 核黄素 + fosfat.","display":"A. NAD⁺\nB. NADP⁺\nD. HSCoA\nE. FAD","source":"《生物化学习题精选》第2版 · 第十二章 多项选择题 第8题 (hlm. 110)","keywords":["「含AMP」→ NAD⁺、NADP⁺、CoA、FAD"],"answer":[0,1,3,4]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];

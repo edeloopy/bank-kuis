@@ -131,6 +131,15 @@ select option{color:#111;background:#fff}
 .aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
 .aib{padding:14px 18px}
 .aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
 @media (max-width:560px){
 .wrap{padding:12px 10px 48px}
 .hin,.sin{padding:16px}
@@ -138,6 +147,7 @@ h1{font-size:1.25rem}
 .q{padding:14px}
 .qb,.res{margin-left:0}
 .bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
 .ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
 }
 </style>
@@ -147,7 +157,7 @@ h1{font-size:1.25rem}
 <script>
 const D = {"title":"第一章 绪论 测验","subject":"生理学 · Fisiologi","level":"大二 中西医结合","instructions":"请回答所有题目，然后按“提交 Kirim”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"pgk","title":"二、多项选择题 · Pilihan ganda (jawaban >1)"},{"type":"jodoh","title":"三、配对题 · Menjodohkan"},{"type":"istilah","title":"四、名词解释 · Definisi istilah"},{"type":"singkat","title":"五、简答题 · Jawaban singkat"},{"type":"uraian","title":"六、问答题 · Uraian"},{"type":"bs","title":"七、判断题 · Benar/Salah"}],"questions":[{"n":1,"type":"pg","question":"生理学的研究对象是","pts":1,"sec":0,"options":["患病人体","正常人体","尸体","植物"]},{"n":2,"type":"pg","question":"揭示生命活动本质的研究水平是","pts":1,"sec":0,"options":["整体水平","器官和系统水平","群体水平","细胞和分子水平"]},{"n":3,"type":"pg","question":"人体实验必须遵循的原则是","pts":1,"sec":0,"options":["无创性原则","急性原则","离体原则","慢性原则"]},{"n":4,"type":"pg","question":"将动物的器官取出体外进行的实验称为","pts":1,"sec":0,"options":["在体实验","慢性实验","离体实验","人体实验"]},{"n":5,"type":"pg","question":"生命活动最基本的表现（特征）是","pts":1,"sec":0,"options":["兴奋性","适应性","生殖","新陈代谢"]},{"n":6,"type":"pg","question":"机体对刺激发生反应的两种表现形式是","pts":1,"sec":0,"options":["兴奋和抑制","兴奋和适应","反射和反应","收缩和分泌"]},{"n":7,"type":"pg","question":"兴奋性是指","pts":1,"sec":0,"options":["机体对刺激发生反应的过程","细胞产生动作电位的过程","活的组织、细胞或机体对刺激所具有的反应能力或特性","机体适应环境的能力"]},{"n":8,"type":"pg","question":"可兴奋细胞发生兴奋的客观指标是","pts":1,"sec":0,"options":["肌肉收缩","动作电位","腺体分泌","静息电位"]},{"n":9,"type":"pg","question":"下列细胞中不属于可兴奋细胞的是","pts":1,"sec":0,"options":["神经细胞","肌细胞","腺细胞","红细胞"]},{"n":10,"type":"pg","question":"衰老的特点不包括","pts":1,"sec":0,"options":["全身性","可逆性","进行性","内在性"]},{"n":11,"type":"pg","question":"正常成年人体液约占体重的","pts":1,"sec":0,"options":["40%","20%","60%","15%"]},{"n":12,"type":"pg","question":"内环境是指","pts":1,"sec":0,"options":["细胞外液","细胞内液","全部体液","血液"]},{"n":13,"type":"pg","question":"血浆约占体重的","pts":1,"sec":0,"options":["15%","40%","20%","5%"]},{"n":14,"type":"pg","question":"内环境中最活跃的成分是","pts":1,"sec":0,"options":["组织液","血浆","细胞内液","淋巴液"]},{"n":15,"type":"pg","question":"内环境稳态是指","pts":1,"sec":0,"options":["内环境理化性质绝对恒定不变","细胞内液成分保持不变","内环境理化性质相对的、动态的稳定状态","外环境保持稳定"]},{"n":16,"type":"pg","question":"机体最重要的调节方式是","pts":1,"sec":0,"options":["神经调节","体液调节","自身调节","免疫调节"]},{"n":17,"type":"pg","question":"神经调节的基本方式是","pts":1,"sec":0,"options":["反应","反馈","适应","反射"]},{"n":18,"type":"pg","question":"反射的结构基础是","pts":1,"sec":0,"options":["感受器","反射弧","中枢神经系统","效应器"]},{"n":19,"type":"pg","question":"“望梅止渴”属于","pts":1,"sec":0,"options":["非条件反射","自身调节","条件反射","体液调节"]},{"n":20,"type":"pg","question":"体液调节的特点是","pts":1,"sec":0,"options":["反应迅速、精确、短暂","反应缓慢、作用持久、范围广泛","调节范围和幅度较小","不需要化学物质参与"]},{"n":21,"type":"pg","question":"动脉血压在一定范围内变动时，肾血流量保持相对稳定，主要属于","pts":1,"sec":0,"options":["自身调节","神经调节","体液调节","正反馈"]},{"n":22,"type":"pg","question":"维持机体稳态的重要调节机制是","pts":1,"sec":0,"options":["正反馈","前馈","负反馈","非自动控制"]},{"n":23,"type":"pg","question":"下列生理过程属于正反馈的是","pts":1,"sec":0,"options":["体温调节","血压调节","血糖调节","分娩"]},{"n":24,"type":"pg","question":"具有预见性和超前性的控制系统是","pts":1,"sec":0,"options":["前馈控制系统","负反馈控制系统","正反馈控制系统","非自动控制系统"]},{"n":25,"type":"pg","question":"关于非自动控制系统，正确的是","pts":1,"sec":0,"options":["属于闭合环路，普遍存在","属于开环系统，单向控制，非常少见","依靠反馈信息调整控制部分","主要作用是维持稳态"]},{"n":26,"type":"pgk","question":"下列属于生命活动基本特征的是（多选）","pts":2,"sec":1,"options":["反射","新陈代谢","稳态","兴奋性","适应性"]},{"n":27,"type":"pgk","question":"可兴奋细胞包括（多选）","pts":2,"sec":1,"options":["神经细胞","红细胞","肌细胞","腺细胞","上皮细胞"]},{"n":28,"type":"pgk","question":"新陈代谢包括（多选）","pts":2,"sec":1,"options":["物质代谢","能量代谢","兴奋代谢","适应代谢"]},{"n":29,"type":"pgk","question":"反应表现为兴奋还是抑制，取决于（多选）","pts":2,"sec":1,"options":["刺激的质","体重","刺激的量","组织细胞的功能状态和生理特性","年龄"]},{"n":30,"type":"pgk","question":"下列属于细胞外液的是（多选）","pts":2,"sec":1,"options":["血浆","组织液","细胞内液","红细胞内的液体"]},{"n":31,"type":"pgk","question":"内环境稳态中保持相对恒定的理化因素包括（多选）","pts":2,"sec":1,"options":["酸碱度","渗透压","温度","各种离子成分","身高"]},{"n":32,"type":"pgk","question":"神经调节的特点包括（多选）","pts":2,"sec":1,"options":["迅速","广泛","精确","持久","短暂"]},{"n":33,"type":"pgk","question":"机体功能的调节方式包括（多选）","pts":2,"sec":1,"options":["反馈调节","神经调节","体液调节","自身调节"]},{"n":34,"type":"pgk","question":"下列属于正反馈的是（多选）","pts":2,"sec":1,"options":["体温调节","排尿反射","血压调节","分娩","血液凝固"]},{"n":35,"type":"pgk","question":"与负反馈相比，前馈控制系统的特点有（多选）","pts":2,"sec":1,"options":["存在波动，逐渐稳定","具有预见性","发挥作用比较迅速","具有滞后性","可能出现失误"]},{"n":36,"type":"jodoh","question":"把调节方式或控制系统与相应的例子配对。","pts":5,"sec":2,"left":["神经调节","体液调节","自身调节","负反馈","正反馈"],"right":["肾血流量的相对稳定","分娩","激素经血液运输至靶细胞","反射","维持稳态"],"per":1},{"n":37,"type":"istilah","question":"兴奋性","pts":3,"sec":3,"lines":3},{"n":38,"type":"istilah","question":"内环境","pts":3,"sec":3,"lines":3},{"n":39,"type":"istilah","question":"稳态（内环境稳态）","pts":3,"sec":3,"lines":3},{"n":40,"type":"istilah","question":"反射","pts":3,"sec":3,"lines":3},{"n":41,"type":"istilah","question":"负反馈","pts":3,"sec":3,"lines":3},{"n":42,"type":"singkat","question":"简述机体功能的调节方式及其特点。","pts":5,"sec":4,"lines":5},{"n":43,"type":"singkat","question":"简述生命活动的基本特征。","pts":5,"sec":4,"lines":5},{"n":44,"type":"uraian","question":"论述内环境稳态的概念、表现、生理意义和内涵。","pts":8,"sec":5,"lines":8},{"n":45,"type":"uraian","question":"比较前馈控制系统与负反馈控制系统的区别，并各举一例。","pts":8,"sec":5,"lines":8},{"n":46,"type":"bs","question":"内环境稳态是指内环境理化性质绝对恒定、固定不变。","pts":1,"sec":6},{"n":47,"type":"bs","question":"负反馈只能减弱控制部分的活动。","pts":1,"sec":6},{"n":48,"type":"bs","question":"可兴奋细胞是指接受刺激后能产生动作电位的细胞。","pts":1,"sec":6},{"n":49,"type":"bs","question":"正反馈在体内最为常见，其意义是维持稳态。","pts":1,"sec":6},{"n":50,"type":"bs","question":"机体的适应能力有一定的限度。","pts":1,"sec":6}]};
 const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
-const KEY = [{"explanation":"生理学研究正常人体的生命活动及其规律。Fisiologi mempelajari tubuh manusia yang 正常 (normal); tubuh yang sakit adalah bidang patologi.","display":"B. 正常人体","source":"前言","answer":1},{"explanation":"细胞和分子水平揭示生命活动的本质；器官和系统水平揭示生命活动的基本规律。Level sel & molekul = 本质 (hakikat), level organ = 规律 (hukum dasar).","display":"D. 细胞和分子水平","source":"第一节","answer":3},{"explanation":"人体实验遵循无创性原则（人体观察）。Percobaan pada manusia tidak boleh melukai, jadi kebanyakan berupa pengamatan. 急性、慢性、离体 adalah jenis 动物实验.","display":"A. 无创性原则","source":"第一节","answer":0},{"explanation":"离体实验 = organ dikeluarkan dari tubuh (in vitro)；在体实验 = langsung di tubuh hewan (in vivo)。两者都属于急性实验。","display":"C. 离体实验","source":"第一节","answer":2},{"explanation":"新陈代谢是生命活动最基本的表现。Metabolisme berhenti = kehidupan berhenti; 兴奋性 memang penting (★) tapi bukan yang paling dasar.","display":"D. 新陈代谢","source":"第二节","keywords":["「最基本」→ 新陈代谢"],"answer":3},{"explanation":"反应有两种表现形式：兴奋（makin aktif）和抑制（makin pasif）。Contoh: alarm berbunyi → bangun = 兴奋, tidur lagi = 抑制.","display":"A. 兴奋和抑制","source":"第二节","answer":0},{"explanation":"兴奋性的定义关键词是“能力或特性”(kemampuan/sifat), bukan “过程” (proses). 适应环境的能力 adalah definisi 适应性.","display":"C. 活的组织、细胞或机体对刺激所具有的反应能力或特性","source":"第二节","answer":2},{"explanation":"动作电位是发生兴奋的客观指标；可兴奋细胞即接受刺激后能产生动作电位的细胞。Kontraksi dan sekresi hanya muncul pada sel tertentu, sedangkan 动作电位 ada pada semua sel eksitabel.","display":"B. 动作电位","source":"第二节","answer":1},{"explanation":"可兴奋细胞包括神经细胞、肌细胞、腺细胞 (hafalan SOK: Saraf, Otot, Kelenjar)。红细胞 tidak termasuk.","display":"D. 红细胞","source":"第二节","answer":3},{"explanation":"衰老的特点：全身性、进行性、内在性和衰退性。Penuaan tidak bisa dibalik, jadi 可逆性 bukan cirinya.","display":"B. 可逆性","source":"第二节","answer":1},{"explanation":"体液约占体重60%：细胞内液约40%，细胞外液约20%（组织液约15%，血浆约5%）。Rumus 60-40-20.","display":"C. 60%","source":"第三节","answer":2},{"explanation":"内环境 = 细胞外液，是细胞直接接触的生存环境。细胞内液 ada di dalam sel, jadi bukan lingkungan tempat sel hidup.","display":"A. 细胞外液","source":"第三节","answer":0},{"explanation":"血浆约占体重5%，组织液约15%，二者合计约为细胞外液20%。","display":"D. 5%","source":"第三节","answer":3},{"explanation":"血浆是内环境中最活跃的成分，因为它在全身循环，与各器官交换物质。","display":"B. 血浆","source":"第三节","keywords":["「最活跃」→ 血浆"],"answer":1},{"explanation":"稳态的关键词是“相对的、动态的”。Homeostasis bukan 绝对恒定 (mutlak tetap), melainkan naik-turun sedikit tapi tetap seimbang.","display":"C. 内环境理化性质相对的、动态的稳定状态","source":"第三节","answer":2},{"explanation":"神经调节是机体最重要的调节方式 (★)。体液调节较慢，自身调节范围较小。","display":"A. 神经调节","source":"第四节","keywords":["「最重要」→ 神经调节"],"answer":0},{"explanation":"神经调节的基本方式是反射 (★)。反射必须有中枢神经系统参与；只有“反应”而无中枢参与，不是反射。","display":"D. 反射","source":"第四节","answer":3},{"explanation":"反射的结构基础是反射弧：感受器→传入神经→反射中枢→传出神经→效应器。感受器、中枢、效应器 hanya bagian dari 反射弧.","display":"B. 反射弧","source":"第四节","answer":1},{"explanation":"望梅止渴是后天形成的条件反射 (didapat dari pengalaman)。非条件反射 contohnya 吸吮反射、角膜反射.","display":"C. 条件反射","source":"第四节","keywords":["「望梅止渴」→ 条件反射"],"answer":2},{"explanation":"体液调节：缓慢、持久、广泛 (3L: lambat, lama, luas)。“迅速、精确、短暂”是神经调节的特点；“范围和幅度较小”是自身调节的特点。","display":"B. 反应缓慢、作用持久、范围广泛","source":"第四节","answer":1},{"explanation":"肾血流量的自身调节是自身调节的典型例子：不依赖神经和体液因素，组织自身感受变化并做出反应。","display":"A. 自身调节","source":"第四节","keywords":["「肾血流量…相对稳定」→ 自身调节"],"answer":0},{"explanation":"负反馈的意义 (★)：维持机体稳态，且体内最为常见。正反馈使过程加强直至完成；前馈提前纠正偏差。","display":"C. 负反馈","source":"第四节","answer":2},{"explanation":"正反馈较为少见，例如排尿反射、分娩、血液凝固 (hafalan 3P)。体温、血压、血糖的调节都属于负反馈。","display":"D. 分娩","source":"第四节","keywords":["「排尿、分娩、血液凝固」→ 正反馈"],"answer":3},{"explanation":"前馈能在输出变量未发生明显偏差前进行纠正，具有预见性和超前性，例如条件反射。负反馈则有滞后性。","display":"A. 前馈控制系统","source":"第四节","keywords":["「预见性、超前性」→ 前馈"],"answer":0},{"explanation":"非自动控制系统 = 开环系统，单向控制，在人体生理调节中非常少见。闭合环路、反馈信息 adalah ciri 自动控制系统.","display":"B. 属于开环系统，单向控制，非常少见","source":"第四节","answer":1},{"explanation":"生命活动的基本特征：新陈代谢、兴奋性、适应性、生殖、衰老 (hafalan M-E-A-R-S)。反射是神经调节的方式；稳态是内环境的状态。","display":"B. 新陈代谢\nD. 兴奋性\nE. 适应性","source":"第二节","answer":[1,3,4]},{"explanation":"可兴奋细胞：神经细胞、肌细胞、腺细胞 (SOK)。它们受刺激后能产生动作电位。","display":"A. 神经细胞\nC. 肌细胞\nD. 腺细胞","source":"第二节","answer":[0,2,3]},{"explanation":"新陈代谢 = 物质代谢（合成代谢 + 分解代谢）+ 能量代谢。","display":"A. 物质代谢\nB. 能量代谢","source":"第二节","answer":[0,1]},{"explanation":"反应的形式取决于：刺激的质和量；组织细胞的功能状态和生理特性。","display":"A. 刺激的质\nC. 刺激的量\nD. 组织细胞的功能状态和生理特性","source":"第二节","answer":[0,2,3]},{"explanation":"细胞外液包括组织液（约15%）、血浆（约5%）等；细胞内液和红细胞内液都在细胞内。","display":"A. 血浆\nB. 组织液","source":"第三节","answer":[0,1]},{"explanation":"稳态表现为内环境的理化因素，如酸碱度、渗透压、温度及各种离子成分经常保持相对恒定。","display":"A. 酸碱度\nB. 渗透压\nC. 温度\nD. 各种离子成分","source":"第三节","answer":[0,1,2,3]},{"explanation":"神经调节：迅速、精确、短暂、局限。“广泛、持久”属于体液调节。","display":"A. 迅速\nC. 精确\nE. 短暂","source":"第四节","answer":[0,2,4]},{"explanation":"三种调节方式：神经调节、体液调节、自身调节 (S-H-A)，三者发挥整合作用。反馈是自动控制原理，不是调节方式。","display":"B. 神经调节\nC. 体液调节\nD. 自身调节","source":"第四节","answer":[1,2,3]},{"explanation":"正反馈例子：排尿反射、分娩、血液凝固 (3P)。体温、血压调节属于负反馈。","display":"B. 排尿反射\nD. 分娩\nE. 血液凝固","source":"第四节","answer":[1,3,4]},{"explanation":"前馈：提前纠正偏差、有预见性、不存在波动、迅速，但可能失误。“存在波动、滞后性”是负反馈的特点。","display":"B. 具有预见性\nC. 发挥作用比较迅速\nE. 可能出现失误","source":"第四节","answer":[1,2,4]},{"explanation":"神经调节的基本方式是反射；体液调节靠化学物质经体液运输；肾血流量是自身调节的例子；负反馈维持稳态；分娩是正反馈。","display":"1. 神经调节 → D. 反射\n2. 体液调节 → C. 激素经血液运输至靶细胞\n3. 自身调节 → A. 肾血流量的相对稳定\n4. 负反馈 → E. 维持稳态\n5. 正反馈 → B. 分娩","source":"第四节","answer":[3,2,0,4,1]},{"explanation":"Kata kunci: 能力或特性 (kemampuan/sifat). 兴奋性有高低之分，可以测量，同一细胞在不同功能状态下可改变。","display":"活的组织、细胞或机体对刺激所具有的反应能力或特性。","source":"第二节","points":["活的组织、细胞或机体","对刺激","反应的能力或特性"]},{"explanation":"内环境 = 细胞外液 (★)。血浆是其中最活跃的成分。","display":"细胞外液，是细胞直接接触的生存环境；是细胞与外环境沟通的媒介。","source":"第三节","points":["细胞外液","细胞直接接触的生存环境","细胞与外环境沟通的媒介"]},{"explanation":"Kata kunci 相对、动态: tidak mutlak tetap, naik-turun sedikit tapi seimbang. 稳态是学习生理学的“金钥匙”。","display":"内环境理化性质相对的、动态的稳定状态。","source":"第三节","points":["内环境理化性质","相对的","动态的稳定状态"]},{"explanation":"Kunci ujian: 在中枢神经系统的参与下 (dengan keterlibatan saraf pusat). 结构基础是反射弧。","display":"在中枢神经系统的参与下，机体对内、外环境变化做出的规律的、具有适应意义的反应。","source":"第四节","points":["在中枢神经系统参与下","对内、外环境变化","规律的、具有适应意义的反应"]},{"explanation":"负反馈具有双向调整作用（可减弱也可加强），体内最为常见，都有调定点 (set point)。","display":"受控部分发出的反馈信息使控制部分的活动向与原来相反的方向改变；意义是维持机体稳态。","source":"第四节","points":["受控部分发出反馈信息","使控制部分活动向相反方向改变","意义：维持稳态"]},{"explanation":"Hafalan S-H-A: Saraf (cepat-tepat-singkat-terbatas), Hormon (lambat-lama-luas), Auto (kecil, lokal).","display":"①神经调节：基本方式是反射，特点是迅速、精确、短暂、局限，是最重要的调节方式；②体液调节：化学物质经体液运输，特点是缓慢、持久、广泛；③自身调节：不依赖神经和体液，范围和幅度较小，但对局部组织器官有重要意义。三者相互配合，发挥整合作用。","source":"第四节","points":["神经调节：反射；迅速、精确、短暂、局限；最重要","体液调节：缓慢、持久、广泛","自身调节：范围和幅度较小，对局部有意义","三者整合作用"]},{"explanation":"Hafalan M-E-A-R-S: “Makan Enak Asal Rajin Senam”.","display":"①新陈代谢：最基本的特征，包括物质代谢和能量代谢；②兴奋性：活组织对刺激的反应能力；③适应性：机体适应环境的能力，有一定限度；④生殖：产生与自身相似子代的功能；⑤衰老：功能不断减退直至死亡，具全身性、进行性、内在性和衰退性。","source":"第二节","points":["新陈代谢（最基本）","兴奋性","适应性","生殖、衰老"]},{"explanation":"稳态是理解正常人体功能活动的“金钥匙”。维持稳态主要依靠负反馈。","display":"概念：内环境理化性质相对的、动态的稳定状态。表现：酸碱度、渗透压、温度及各种离子成分等经常保持相对恒定。意义：是细胞维持正常形态与生理功能的必要条件，也是维持正常生命活动的必要条件；失稳态→疾病，临床治疗→恢复稳态。内涵：相对的稳定、动态的平衡、在多种功能系统相互配合下实现。","source":"第三节","points":["概念：理化性质相对、动态稳定","表现：pH、渗透压、温度、离子相对恒定","意义：细胞及生命活动的必要条件；失稳态致病","内涵：相对稳定、动态平衡、多系统配合"]},{"explanation":"Ibarat: 前馈 = bawa payung saat melihat mendung; 负反馈 = baru berteduh setelah kehujanan. Keduanya 互补.","display":"意义：前馈提前纠正偏差，具有预见性；负反馈维持稳态，具有滞后性。稳定性：前馈不存在波动，较稳定；负反馈存在波动，逐渐稳定。速度：前馈迅速；负反馈较缓慢。结果：前馈预见偏差提前纠正，但可能失误；负反馈发生偏差后才能纠正。例：前馈——条件反射；负反馈——体温调节。二者具有互补效应。","source":"第四节","points":["意义：预见性 vs 滞后性","稳定性：无波动 vs 有波动","速度：迅速 vs 缓慢","结果：可能失误 vs 偏差后纠正；举例"]},{"explanation":"错。稳态是相对的、动态的稳定状态，不是绝对恒定。","display":"错 Salah","source":"第三节","answer":false},{"explanation":"错。负反馈具有减弱或加强控制部分的双向调整作用 (bisa melemahkan atau menguatkan).","display":"错 Salah","source":"第四节","answer":false},{"explanation":"对。动作电位是发生兴奋的客观指标。","display":"对 Benar","source":"第二节","answer":true},{"explanation":"错。体内最常见、维持稳态的是负反馈；正反馈较为少见，使生理过程不断加强直至完成。","display":"错 Salah","source":"第四节","answer":false},{"explanation":"对。适应性分被动适应和主动适应，且有一定的限度。","display":"对 Benar","source":"第二节","answer":true}];
+const KEY = [{"explanation":"生理学研究正常人体的生命活动及其规律。Fisiologi mempelajari tubuh manusia yang 正常 (normal); tubuh yang sakit adalah bidang patologi.","display":"B. 正常人体","source":"前言","answer":1,"keywords":["「研究对象」→ 正常人体"]},{"explanation":"细胞和分子水平揭示生命活动的本质；器官和系统水平揭示生命活动的基本规律。Level sel & molekul = 本质 (hakikat), level organ = 规律 (hukum dasar).","display":"D. 细胞和分子水平","source":"第一节","answer":3,"keywords":["「生命活动本质」→ 细胞和分子水平"]},{"explanation":"人体实验遵循无创性原则（人体观察）。Percobaan pada manusia tidak boleh melukai, jadi kebanyakan berupa pengamatan. 急性、慢性、离体 adalah jenis 动物实验.","display":"A. 无创性原则","source":"第一节","answer":0,"keywords":["「人体实验」→ 无创性"]},{"explanation":"离体实验 = organ dikeluarkan dari tubuh (in vitro)；在体实验 = langsung di tubuh hewan (in vivo)。两者都属于急性实验。","display":"C. 离体实验","source":"第一节","answer":2,"keywords":["「取出体外」→ 离体实验"]},{"explanation":"新陈代谢是生命活动最基本的表现。Metabolisme berhenti = kehidupan berhenti; 兴奋性 memang penting (★) tapi bukan yang paling dasar.","display":"D. 新陈代谢","source":"第二节","keywords":["「最基本」→ 新陈代谢"],"answer":3},{"explanation":"反应有两种表现形式：兴奋（makin aktif）和抑制（makin pasif）。Contoh: alarm berbunyi → bangun = 兴奋, tidur lagi = 抑制.","display":"A. 兴奋和抑制","source":"第二节","answer":0,"keywords":["「两种表现形式」→ 兴奋和抑制"]},{"explanation":"兴奋性的定义关键词是“能力或特性”(kemampuan/sifat), bukan “过程” (proses). 适应环境的能力 adalah definisi 适应性.","display":"C. 活的组织、细胞或机体对刺激所具有的反应能力或特性","source":"第二节","answer":2,"keywords":["「兴奋性」→ 对刺激的反应能力"]},{"explanation":"动作电位是发生兴奋的客观指标；可兴奋细胞即接受刺激后能产生动作电位的细胞。Kontraksi dan sekresi hanya muncul pada sel tertentu, sedangkan 动作电位 ada pada semua sel eksitabel.","display":"B. 动作电位","source":"第二节","answer":1,"keywords":["「客观指标」→ 动作电位"]},{"explanation":"可兴奋细胞包括神经细胞、肌细胞、腺细胞 (hafalan SOK: Saraf, Otot, Kelenjar)。红细胞 tidak termasuk.","display":"D. 红细胞","source":"第二节","answer":3,"keywords":["「不属于」→ 红细胞 (可兴奋 = 神经、肌、腺)"]},{"explanation":"衰老的特点：全身性、进行性、内在性和衰退性。Penuaan tidak bisa dibalik, jadi 可逆性 bukan cirinya.","display":"B. 可逆性","source":"第二节","answer":1,"keywords":["「不包括」→ 可逆性 (衰老不可逆)"]},{"explanation":"体液约占体重60%：细胞内液约40%，细胞外液约20%（组织液约15%，血浆约5%）。Rumus 60-40-20.","display":"C. 60%","source":"第三节","answer":2,"keywords":["「体液」→ 60%"]},{"explanation":"内环境 = 细胞外液，是细胞直接接触的生存环境。细胞内液 ada di dalam sel, jadi bukan lingkungan tempat sel hidup.","display":"A. 细胞外液","source":"第三节","answer":0,"keywords":["「内环境」→ 细胞外液"]},{"explanation":"血浆约占体重5%，组织液约15%，二者合计约为细胞外液20%。","display":"D. 5%","source":"第三节","answer":3,"keywords":["「血浆」→ 5%"]},{"explanation":"血浆是内环境中最活跃的成分，因为它在全身循环，与各器官交换物质。","display":"B. 血浆","source":"第三节","keywords":["「最活跃」→ 血浆"],"answer":1},{"explanation":"稳态的关键词是“相对的、动态的”。Homeostasis bukan 绝对恒定 (mutlak tetap), melainkan naik-turun sedikit tapi tetap seimbang.","display":"C. 内环境理化性质相对的、动态的稳定状态","source":"第三节","answer":2,"keywords":["「稳态」→ 相对、动态的稳定"]},{"explanation":"神经调节是机体最重要的调节方式 (★)。体液调节较慢，自身调节范围较小。","display":"A. 神经调节","source":"第四节","keywords":["「最重要」→ 神经调节"],"answer":0},{"explanation":"神经调节的基本方式是反射 (★)。反射必须有中枢神经系统参与；只有“反应”而无中枢参与，不是反射。","display":"D. 反射","source":"第四节","answer":3,"keywords":["「基本方式」→ 反射"]},{"explanation":"反射的结构基础是反射弧：感受器→传入神经→反射中枢→传出神经→效应器。感受器、中枢、效应器 hanya bagian dari 反射弧.","display":"B. 反射弧","source":"第四节","answer":1,"keywords":["「结构基础」→ 反射弧"]},{"explanation":"望梅止渴是后天形成的条件反射 (didapat dari pengalaman)。非条件反射 contohnya 吸吮反射、角膜反射.","display":"C. 条件反射","source":"第四节","keywords":["「望梅止渴」→ 条件反射"],"answer":2},{"explanation":"体液调节：缓慢、持久、广泛 (3L: lambat, lama, luas)。“迅速、精确、短暂”是神经调节的特点；“范围和幅度较小”是自身调节的特点。","display":"B. 反应缓慢、作用持久、范围广泛","source":"第四节","answer":1,"keywords":["「体液调节」→ 缓慢、持久、广泛"]},{"explanation":"肾血流量的自身调节是自身调节的典型例子：不依赖神经和体液因素，组织自身感受变化并做出反应。","display":"A. 自身调节","source":"第四节","keywords":["「肾血流量…相对稳定」→ 自身调节"],"answer":0},{"explanation":"负反馈的意义 (★)：维持机体稳态，且体内最为常见。正反馈使过程加强直至完成；前馈提前纠正偏差。","display":"C. 负反馈","source":"第四节","answer":2,"keywords":["「稳态」→ 负反馈"]},{"explanation":"正反馈较为少见，例如排尿反射、分娩、血液凝固 (hafalan 3P)。体温、血压、血糖的调节都属于负反馈。","display":"D. 分娩","source":"第四节","keywords":["「排尿、分娩、血液凝固」→ 正反馈"],"answer":3},{"explanation":"前馈能在输出变量未发生明显偏差前进行纠正，具有预见性和超前性，例如条件反射。负反馈则有滞后性。","display":"A. 前馈控制系统","source":"第四节","keywords":["「预见性、超前性」→ 前馈"],"answer":0},{"explanation":"非自动控制系统 = 开环系统，单向控制，在人体生理调节中非常少见。闭合环路、反馈信息 adalah ciri 自动控制系统.","display":"B. 属于开环系统，单向控制，非常少见","source":"第四节","answer":1,"keywords":["「非自动控制」→ 开环、单向、少见"]},{"explanation":"生命活动的基本特征：新陈代谢、兴奋性、适应性、生殖、衰老 (hafalan M-E-A-R-S)。反射是神经调节的方式；稳态是内环境的状态。","display":"B. 新陈代谢\nD. 兴奋性\nE. 适应性","source":"第二节","answer":[1,3,4],"keywords":["「基本特征」→ 新陈代谢、兴奋性、适应性"]},{"explanation":"可兴奋细胞：神经细胞、肌细胞、腺细胞 (SOK)。它们受刺激后能产生动作电位。","display":"A. 神经细胞\nC. 肌细胞\nD. 腺细胞","source":"第二节","answer":[0,2,3],"keywords":["「可兴奋细胞」→ 神经、肌、腺"]},{"explanation":"新陈代谢 = 物质代谢（合成代谢 + 分解代谢）+ 能量代谢。","display":"A. 物质代谢\nB. 能量代谢","source":"第二节","answer":[0,1],"keywords":["「新陈代谢」→ 物质代谢 + 能量代谢"]},{"explanation":"反应的形式取决于：刺激的质和量；组织细胞的功能状态和生理特性。","display":"A. 刺激的质\nC. 刺激的量\nD. 组织细胞的功能状态和生理特性","source":"第二节","answer":[0,2,3],"keywords":["「取决于」→ 刺激的质、量 + 组织状态"]},{"explanation":"细胞外液包括组织液（约15%）、血浆（约5%）等；细胞内液和红细胞内液都在细胞内。","display":"A. 血浆\nB. 组织液","source":"第三节","answer":[0,1],"keywords":["「细胞外液」→ 血浆 + 组织液"]},{"explanation":"稳态表现为内环境的理化因素，如酸碱度、渗透压、温度及各种离子成分经常保持相对恒定。","display":"A. 酸碱度\nB. 渗透压\nC. 温度\nD. 各种离子成分","source":"第三节","answer":[0,1,2,3],"keywords":["「相对恒定」→ pH、渗透压、温度、离子"]},{"explanation":"神经调节：迅速、精确、短暂、局限。“广泛、持久”属于体液调节。","display":"A. 迅速\nC. 精确\nE. 短暂","source":"第四节","answer":[0,2,4],"keywords":["「神经调节」→ 迅速、精确、短暂"]},{"explanation":"三种调节方式：神经调节、体液调节、自身调节 (S-H-A)，三者发挥整合作用。反馈是自动控制原理，不是调节方式。","display":"B. 神经调节\nC. 体液调节\nD. 自身调节","source":"第四节","answer":[1,2,3],"keywords":["「调节方式」→ 神经、体液、自身"]},{"explanation":"正反馈例子：排尿反射、分娩、血液凝固 (3P)。体温、血压调节属于负反馈。","display":"B. 排尿反射\nD. 分娩\nE. 血液凝固","source":"第四节","answer":[1,3,4],"keywords":["「正反馈」→ 排尿、分娩、血液凝固"]},{"explanation":"前馈：提前纠正偏差、有预见性、不存在波动、迅速，但可能失误。“存在波动、滞后性”是负反馈的特点。","display":"B. 具有预见性\nC. 发挥作用比较迅速\nE. 可能出现失误","source":"第四节","answer":[1,2,4],"keywords":["「前馈」→ 预见、迅速、可失误"]},{"explanation":"神经调节的基本方式是反射；体液调节靠化学物质经体液运输；肾血流量是自身调节的例子；负反馈维持稳态；分娩是正反馈。","display":"1. 神经调节 → D. 反射\n2. 体液调节 → C. 激素经血液运输至靶细胞\n3. 自身调节 → A. 肾血流量的相对稳定\n4. 负反馈 → E. 维持稳态\n5. 正反馈 → B. 分娩","source":"第四节","answer":[3,2,0,4,1]},{"explanation":"Kata kunci: 能力或特性 (kemampuan/sifat). 兴奋性有高低之分，可以测量，同一细胞在不同功能状态下可改变。","display":"活的组织、细胞或机体对刺激所具有的反应能力或特性。","source":"第二节","points":["活的组织、细胞或机体","对刺激","反应的能力或特性"]},{"explanation":"内环境 = 细胞外液 (★)。血浆是其中最活跃的成分。","display":"细胞外液，是细胞直接接触的生存环境；是细胞与外环境沟通的媒介。","source":"第三节","points":["细胞外液","细胞直接接触的生存环境","细胞与外环境沟通的媒介"]},{"explanation":"Kata kunci 相对、动态: tidak mutlak tetap, naik-turun sedikit tapi seimbang. 稳态是学习生理学的“金钥匙”。","display":"内环境理化性质相对的、动态的稳定状态。","source":"第三节","points":["内环境理化性质","相对的","动态的稳定状态"]},{"explanation":"Kunci ujian: 在中枢神经系统的参与下 (dengan keterlibatan saraf pusat). 结构基础是反射弧。","display":"在中枢神经系统的参与下，机体对内、外环境变化做出的规律的、具有适应意义的反应。","source":"第四节","points":["在中枢神经系统参与下","对内、外环境变化","规律的、具有适应意义的反应"]},{"explanation":"负反馈具有双向调整作用（可减弱也可加强），体内最为常见，都有调定点 (set point)。","display":"受控部分发出的反馈信息使控制部分的活动向与原来相反的方向改变；意义是维持机体稳态。","source":"第四节","points":["受控部分发出反馈信息","使控制部分活动向相反方向改变","意义：维持稳态"]},{"explanation":"Hafalan S-H-A: Saraf (cepat-tepat-singkat-terbatas), Hormon (lambat-lama-luas), Auto (kecil, lokal).","display":"①神经调节：基本方式是反射，特点是迅速、精确、短暂、局限，是最重要的调节方式；②体液调节：化学物质经体液运输，特点是缓慢、持久、广泛；③自身调节：不依赖神经和体液，范围和幅度较小，但对局部组织器官有重要意义。三者相互配合，发挥整合作用。","source":"第四节","points":["神经调节：反射；迅速、精确、短暂、局限；最重要","体液调节：缓慢、持久、广泛","自身调节：范围和幅度较小，对局部有意义","三者整合作用"]},{"explanation":"Hafalan M-E-A-R-S: “Makan Enak Asal Rajin Senam”.","display":"①新陈代谢：最基本的特征，包括物质代谢和能量代谢；②兴奋性：活组织对刺激的反应能力；③适应性：机体适应环境的能力，有一定限度；④生殖：产生与自身相似子代的功能；⑤衰老：功能不断减退直至死亡，具全身性、进行性、内在性和衰退性。","source":"第二节","points":["新陈代谢（最基本）","兴奋性","适应性","生殖、衰老"]},{"explanation":"稳态是理解正常人体功能活动的“金钥匙”。维持稳态主要依靠负反馈。","display":"概念：内环境理化性质相对的、动态的稳定状态。表现：酸碱度、渗透压、温度及各种离子成分等经常保持相对恒定。意义：是细胞维持正常形态与生理功能的必要条件，也是维持正常生命活动的必要条件；失稳态→疾病，临床治疗→恢复稳态。内涵：相对的稳定、动态的平衡、在多种功能系统相互配合下实现。","source":"第三节","points":["概念：理化性质相对、动态稳定","表现：pH、渗透压、温度、离子相对恒定","意义：细胞及生命活动的必要条件；失稳态致病","内涵：相对稳定、动态平衡、多系统配合"]},{"explanation":"Ibarat: 前馈 = bawa payung saat melihat mendung; 负反馈 = baru berteduh setelah kehujanan. Keduanya 互补.","display":"意义：前馈提前纠正偏差，具有预见性；负反馈维持稳态，具有滞后性。稳定性：前馈不存在波动，较稳定；负反馈存在波动，逐渐稳定。速度：前馈迅速；负反馈较缓慢。结果：前馈预见偏差提前纠正，但可能失误；负反馈发生偏差后才能纠正。例：前馈——条件反射；负反馈——体温调节。二者具有互补效应。","source":"第四节","points":["意义：预见性 vs 滞后性","稳定性：无波动 vs 有波动","速度：迅速 vs 缓慢","结果：可能失误 vs 偏差后纠正；举例"]},{"explanation":"错。稳态是相对的、动态的稳定状态，不是绝对恒定。","display":"错 Salah","source":"第三节","answer":false,"keywords":["「绝对恒定」→ 错 (相对、动态)"]},{"explanation":"错。负反馈具有减弱或加强控制部分的双向调整作用 (bisa melemahkan atau menguatkan).","display":"错 Salah","source":"第四节","answer":false,"keywords":["「只能减弱」→ 错 (也能加强)"]},{"explanation":"对。动作电位是发生兴奋的客观指标。","display":"对 Benar","source":"第二节","answer":true,"keywords":["「动作电位」→ 可兴奋细胞"]},{"explanation":"错。体内最常见、维持稳态的是负反馈；正反馈较为少见，使生理过程不断加强直至完成。","display":"错 Salah","source":"第四节","answer":false,"keywords":["「最为常见」→ 错 (负反馈才常见)"]},{"explanation":"对。适应性分被动适应和主动适应，且有一定的限度。","display":"对 Benar","source":"第二节","answer":true,"keywords":["「限度」→ 对"]}];
 const LETTERS = "ABCDEFGHIJ";
 const OPEN = ["istilah", "singkat", "uraian"];
 function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
@@ -166,6 +176,13 @@ if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) 
 if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
 return k.display;
 }
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
 let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
 const HKEY = "bankKuisHistory";
 // Save each attempt in this browser so the bank home page can draw daily progress.
@@ -196,9 +213,95 @@ return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+
 }
 function fmt(x) { return Math.round(x * 10) / 10; }
 function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
-function render() {
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
 const app = document.getElementById("app");
 app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
 submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
 const hero = el("div", "hero");
 hero.appendChild(el("div", "band"));
@@ -217,6 +320,13 @@ ins.appendChild(el("b", null, L.instructions + ": "));
 ins.appendChild(document.createTextNode(D.instructions));
 hin.appendChild(ins);
 }
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
 hero.appendChild(hin);
 app.appendChild(hero);
 const score = el("div"); score.id = "score"; app.appendChild(score);
@@ -226,7 +336,13 @@ const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
 const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
 prog.appendChild(ptxt); prog.appendChild(track);
 const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
-bar.appendChild(prog); bar.appendChild(sub);
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
 app.appendChild(bar);
 const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
 let curSec = -1;
@@ -242,8 +358,9 @@ app.appendChild(head);
 const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
 if (hint) app.appendChild(el("div", "hint", hint));
 }
-app.appendChild(renderQ(q));
+app.appendChild(renderQ(q, keep));
 }
+if (mode === "study") { startStudy(); return; }
 const bottom = el("div", "srow-submit");
 const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
 bottom.appendChild(sub2);
@@ -264,7 +381,7 @@ lab.appendChild(el("span", "ltr", mark));
 lab.appendChild(el("span", null, text));
 return lab;
 }
-function renderQ(q) {
+function renderQ(q, keep) {
 const box = el("div", "q"); box.id = "q" + q.n;
 const qh = el("div", "qh");
 qh.appendChild(el("span", "qn", String(q.n)));
@@ -274,7 +391,7 @@ box.appendChild(qh);
 const body = el("div", "qb");
 const name = "q" + q.n;
 if (isSingle(q) || q.type === "pgk") {
-q._perm = shuffled(q.options.length);
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
 q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
 } else if (q.type === "bs") {
 const row = el("div", "bsrow");
@@ -285,7 +402,7 @@ body.appendChild(row);
 const inp = el("input"); inp.type = "text"; inp.name = name;
 body.appendChild(inp);
 } else if (q.type === "jodoh") {
-q._rperm = shuffled(q.right.length);
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
 const rl = el("div", "rlist");
 q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
 body.appendChild(rl);
@@ -329,7 +446,7 @@ if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?
 return a;
 }
 function updateProgress() {
-if (submitted) return;
+if (submitted || mode === "study") return;
 const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
 const p = document.getElementById("ptxt");
 p.innerHTML = "";
@@ -372,6 +489,7 @@ if (!e.closest("#ai")) e.disabled = true;
 });
 document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
 document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
 document.getElementById("submitBtn2").parentElement.style.display = "none";
 results = D.questions.map((q, i) => {
 const a = getAnswer(q), k = K[i];
