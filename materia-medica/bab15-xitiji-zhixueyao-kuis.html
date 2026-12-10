@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>第十五章 止血药 · 习题集</title>
+<style>
+:root{
+--fg:var(--foreground,#0f172a);--mut:var(--muted-foreground,#64748b);--ln:var(--border,#e2e8f0);
+--cd:var(--card,#ffffff);--sub:var(--muted,#f1f5f9);--pri:var(--chart-1,#4f46e5);--pri2:#06b6d4;
+--ok:var(--success,#16a34a);--bad:var(--destructive,#dc2626);--warn:#d97706;--r:var(--radius,14px);
+--bg:var(--background,#f4f6fb);
+--sh:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 56px}
+.hero{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.band{height:6px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.hin{padding:20px 22px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+h1{font-size:1.5rem;line-height:1.3;margin:4px 0 12px;font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--sub);color:var(--mut);border:1px solid var(--ln)}
+.instr{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;background:color-mix(in srgb,var(--pri) 7%,transparent);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent)}
+.bar{position:sticky;top:8px;z-index:10;display:flex;gap:14px;align-items:center;padding:10px 10px 10px 16px;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.prog{flex:1;min-width:0}
+.ptxt{font-size:.8rem;color:var(--mut)}
+.ptxt b{color:var(--fg)}
+.track{height:6px;border-radius:99px;background:var(--sub);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);padding:8px 14px;transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{filter:brightness(1.1)}
+button.lg{padding:12px 34px;font-size:1rem;border-radius:12px}
+.srow-submit{display:flex;justify-content:center;margin:26px 0 8px}
+.warn{display:none;margin:6px 0;padding:10px 14px;border-radius:10px;font-size:.88rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.warn:not(:empty){display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 2px 4px}
+.sec h2{font-size:1.05rem;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--pri),var(--pri2))}
+.sm{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.hint{color:var(--mut);font-size:.83rem;margin:2px 2px 6px}
+.q{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.q.ok{box-shadow:inset 4px 0 0 var(--ok),var(--sh)}
+.q.bad{box-shadow:inset 4px 0 0 var(--bad),var(--sh)}
+.q.part,.q.rev{box-shadow:inset 4px 0 0 var(--warn),var(--sh)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.qt{flex:1;white-space:pre-wrap;padding-top:3px;font-weight:500}
+.pts{flex:none;font-size:.72rem;color:var(--mut);background:var(--sub);border-radius:99px;padding:2px 9px;margin-top:5px}
+.qb,.res{margin-left:42px}
+.qb{margin-top:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;margin:8px 0;border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;border:1.5px solid var(--ln);color:var(--mut);background:var(--cd);transition:all .15s}
+.opt.multi .ltr{border-radius:7px}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.opt input:checked~.ltr{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible~.ltr{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--ln)}
+.opt.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 9%,transparent)!important}
+.opt.right .ltr{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.chosen-wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.opt.chosen-wrong .ltr{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsrow .opt{margin:0}
+input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+textarea{resize:vertical;min-height:76px}
+textarea:disabled,input[type=text]:disabled,select:disabled{background:var(--sub);color:var(--fg);opacity:1}
+select{width:auto;min-width:78px;padding:6px 10px;cursor:pointer}
+select option{color:#111;background:#fff}
+.rlist{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sub);margin-bottom:8px}
+.rlist div{display:flex;gap:10px;align-items:center}
+.rlist .ltr{width:24px;height:24px;font-size:.75rem}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.mrow:last-child{border-bottom:none}
+.lft{flex:1}
+.mk{font-weight:700;font-size:.82rem;min-width:60px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.res{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:.92rem}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.b-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-part,.b-rev{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.rpts{font-size:.8rem;color:var(--mut)}
+.kv{margin:3px 0;white-space:pre-wrap}
+.kv b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:4px}
+.exp{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sub);white-space:pre-wrap;border-left:3px solid var(--pri)}
+.exp b{display:block;font-size:.76rem;letter-spacing:.03em;color:var(--pri);margin-bottom:2px}
+.src{color:var(--mut);font-size:.8rem;font-style:italic;margin-top:6px}
+.chks{margin-top:10px;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}
+.chks .kv{color:var(--mut);font-size:.84rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.chk input{margin-top:6px;accent-color:var(--pri);width:16px;height:16px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.kws b{color:var(--mut);font-weight:600;font-size:.84rem;margin-right:2px}
+.kw{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.kw.hit{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.kw.miss{color:var(--mut);background:transparent;border-style:dashed;border-color:var(--ln)}
+.qa{margin-top:10px;font-size:.8rem;padding:5px 12px;color:var(--pri)}
+#score{display:none;margin:14px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#score .band{height:6px}
+.sin{padding:20px 22px}
+.sc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--pri);width:124px;height:124px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sub) 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-content:center;text-align:center}
+.num{font-size:2.1rem;font-weight:800;line-height:1}
+.of{font-size:.72rem;color:var(--mut);margin-top:2px}
+.sinfo{flex:1;min-width:200px}
+.sinfo .eyebrow{margin-bottom:2px}
+.grade{font-size:1.25rem;font-weight:750;margin:0 0 2px}
+.praw{color:var(--mut);font-size:.86rem}
+.secs{margin-top:18px;display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.85rem}
+.srow .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sbar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px;white-space:pre-wrap}
+.note textarea{margin-top:6px}
+#ai{display:none;margin:24px 0;background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 11%,transparent),transparent)}
+.aii{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:.9rem}
+.aib{padding:14px 18px}
+.aib select{width:100%;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:12px;background:var(--sub)}
+.modes button{border-color:transparent;background:transparent;color:var(--mut);padding:9px 10px}
+.modes button.on{background:var(--cd);color:var(--pri);border-color:var(--ln);box-shadow:var(--sh)}
+.studybar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;flex:1}
+.studybar .ptxt{flex:1;min-width:150px}
+.peek{margin-top:6px;font-size:.84rem;color:var(--pri)}
+.qt mark{background:color-mix(in srgb,#facc15 45%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.study .res{border-top:none;padding-top:0;margin-top:8px}
+.study .pts{display:none}
+@media (max-width:560px){
+.wrap{padding:12px 10px 48px}
+.hin,.sin{padding:16px}
+h1{font-size:1.25rem}
+.q{padding:14px}
+.qb,.res{margin-left:0}
+.bar{top:4px}
+.studybar .ptxt{display:none}.studybar button{flex:1;padding:8px 6px}.studybar{flex-wrap:nowrap}
+.ring{width:104px;height:104px}.ring>div{width:84px;height:84px}.num{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"title":"第十五章 止血药 · 习题集","subject":"中药学 · Materia Medica","level":"Latihan ujian","instructions":"仿《中药学习题集》题型：单选（A1、B、C型）、病案（A2型）、多选（X型）、简答。先用“学习 Belajar”看答案和关键词，再做“测验 Kuis”。","sections":[{"type":"pg","title":"一、单项选择题 · Pilihan ganda"},{"type":"bingan","title":"二、病案分析题 · Analisis kasus"},{"type":"pgk","title":"三、多项选择题 · Pilihan ganda (jawaban >1)"},{"type":"singkat","title":"四、简答题 · Jawaban singkat"}],"questions":[{"n":1,"type":"pg","question":"凉血止血药和收敛止血药单独用于有瘀血的出血，其弊端是：","pts":1,"sec":0,"options":["助热生火","损伤胃气","滑肠腹泻","耗气伤阴","恋邪留瘀"]},{"n":2,"type":"pg","question":"小蓟尤善治疗的出血证是：","pts":1,"sec":0,"options":["崩漏","尿血、血淋","鼻衄","咯血","便血"]},{"n":3,"type":"pg","question":"治疗下焦血热之便血、痔血，又为治水火烫伤要药的是：","pts":1,"sec":0,"options":["侧柏叶","槐花","地榆","三七","白及"]},{"n":4,"type":"pg","question":"善治便血、痔血，又能清肝泻火的药物是：","pts":1,"sec":0,"options":["地榆","茜草","艾叶","槐花","大蓟"]},{"n":5,"type":"pg","question":"既能凉血止血，又能化痰止咳、生发乌发的药物是：","pts":1,"sec":0,"options":["槐花","白茅根","小蓟","蒲黄","侧柏叶"]},{"n":6,"type":"pg","question":"既能凉血止血，又能清热利尿，并清肺胃热的药物是：","pts":1,"sec":0,"options":["白茅根","地榆","茜草","白及","侧柏叶"]},{"n":7,"type":"pg","question":"既能凉血止血，又能安胎，宜于胎热下血的药物是：","pts":1,"sec":0,"options":["苎麻根","艾叶","三七","槐花","小蓟"]},{"n":8,"type":"pg","question":"“止血不留瘀，化瘀不伤正”，为伤科要药的是：","pts":1,"sec":0,"options":["蒲黄","仙鹤草","茜草","白及","三七"]},{"n":9,"type":"pg","question":"三七研末吞服，每次用量是：","pts":1,"sec":0,"options":["0.1～0.3g","5～10g","15～30g","1～3g","10～15g"]},{"n":10,"type":"pg","question":"既能凉血，又能祛瘀止血、通经的药物是：","pts":1,"sec":0,"options":["艾叶","仙鹤草","白及","茜草","三七"]},{"n":11,"type":"pg","question":"蒲黄入汤剂应：","pts":1,"sec":0,"options":["另煎","包煎","烊化","后下","先煎"]},{"n":12,"type":"pg","question":"既能化瘀止血，又能利尿通淋，善治血淋的药物是：","pts":1,"sec":0,"options":["茜草","炮姜","蒲黄","三七","白及"]},{"n":13,"type":"pg","question":"收敛止血要药，尤宜于肺、胃出血的是：","pts":1,"sec":0,"options":["仙鹤草","棕榈炭","白及","蒲黄","地榆"]},{"n":14,"type":"pg","question":"药性平和，出血无论寒热虚实皆可用，又名“脱力草”的是：","pts":1,"sec":0,"options":["仙鹤草","艾叶","白及","槐花","茜草"]},{"n":15,"type":"pg","question":"治疗虚寒性崩漏下血，宜首选：","pts":1,"sec":0,"options":["地榆","白茅根","艾叶","槐花","小蓟"]},{"n":16,"type":"pg","question":"治疗脾阳虚、脾不统血之吐血便血，宜选用：","pts":1,"sec":0,"options":["炮姜","大蓟","白茅根","槐花","侧柏叶"]},{"n":17,"type":"pg","question":"艾叶外用的功效是：","pts":1,"sec":0,"options":["敛疮生肌","祛湿止痒","生发乌发","软坚散结","清热解毒"]},{"n":18,"type":"pg","question":"止血药炒炭后，一般可：","pts":1,"sec":0,"options":["增强泻下作用","降低止血作用","增强发汗作用","增强活血作用","增强止血作用"]},{"n":19,"type":"pg","question":"地榆主要属于：","pts":1,"sec":0,"options":["温经止血","凉血止血","补血止血","化瘀止血","收敛止血"]},{"n":20,"type":"pg","question":"三七主要属于：","pts":1,"sec":0,"options":["补血止血","温经止血","收敛止血","凉血止血","化瘀止血"]},{"n":21,"type":"pg","question":"棕榈炭主要属于：","pts":1,"sec":0,"options":["凉血止血","补血止血","收敛止血","温经止血","化瘀止血"]},{"n":22,"type":"pg","question":"艾叶主要属于：","pts":1,"sec":0,"options":["化瘀止血","补血止血","温经止血","凉血止血","收敛止血"]},{"n":23,"type":"pg","question":"大蓟兼有的功效是：","pts":1,"sec":0,"options":["利尿","二者均非","解毒消痈","二者均是"]},{"n":24,"type":"pg","question":"小蓟兼有的功效是：","pts":1,"sec":0,"options":["利尿","二者均非","解毒消痈","二者均是"]},{"n":25,"type":"pg","question":"白茅根兼有的功效是：","pts":1,"sec":0,"options":["利尿","解毒消痈","二者均非","二者均是"]},{"n":26,"type":"bingan","question":"患者尿频涩痛，尿色鲜红，小腹胀满，舌红苔黄，脉数。治疗宜首选：","pts":2,"sec":1,"options":["白及","炮姜","艾叶","小蓟","三七"]},{"n":27,"type":"bingan","question":"患者，女，35岁。月经淋漓不止，色淡质稀，小腹冷痛，喜温喜按，舌淡苔白，脉沉细。治疗宜选用：","pts":2,"sec":1,"options":["小蓟配白茅根","艾叶配阿胶","三七配茜草","地榆配槐花","大蓟配侧柏叶"]},{"n":28,"type":"bingan","question":"患者跌仆后局部青紫肿痛，皮下出血。治疗宜首选：","pts":2,"sec":1,"options":["三七","仙鹤草","白茅根","地榆","棕榈炭"]},{"n":29,"type":"bingan","question":"患者便后滴血，血色鲜红，肛门灼热，伴目赤头痛，舌红，脉弦数。治疗宜首选：","pts":2,"sec":1,"options":["槐花","仙鹤草","炮姜","白及","艾叶"]},{"n":30,"type":"bingan","question":"患者胃痛反复，近日呕血，血色暗，量不多，无明显寒热。需收敛止血并护膜生肌，宜首选：","pts":2,"sec":1,"options":["艾叶","白及","小蓟","茜草","白茅根"]},{"n":31,"type":"bingan","question":"孕妇，孕3月，胎动不安，阴道少量出血，色鲜红，口干，舌红苔黄，脉滑数。治疗宜选用：","pts":2,"sec":1,"options":["艾叶","苎麻根","炮姜","三七","蒲黄"]},{"n":32,"type":"bingan","question":"患者开水烫伤前臂，局部红肿灼痛，有水疱。外用宜首选：","pts":2,"sec":1,"options":["地榆","艾叶","白茅根","仙鹤草","三七"]},{"n":33,"type":"pgk","question":"具有凉血止血功效的药物有：（多选）","pts":2,"sec":2,"options":["白茅根","小蓟","大蓟","侧柏叶","地榆"]},{"n":34,"type":"pgk","question":"具有化瘀止血功效的药物有：（多选）","pts":2,"sec":2,"options":["三七","仙鹤草","蒲黄","白及","茜草"]},{"n":35,"type":"pgk","question":"兼有利尿作用的止血药有：（多选）","pts":2,"sec":2,"options":["艾叶","小蓟","蒲黄","地榆","白茅根"]},{"n":36,"type":"pgk","question":"仙鹤草的功效有：（多选）","pts":2,"sec":2,"options":["截疟","收敛止血","补虚","解毒","止痢"]},{"n":37,"type":"pgk","question":"可用于水火烫伤的药物有：（多选）","pts":2,"sec":2,"options":["艾叶","三七","蒲黄","白及","地榆"]},{"n":38,"type":"pgk","question":"具有安胎作用的止血药有：（多选）","pts":2,"sec":2,"options":["艾叶","苎麻根","三七","槐花","茜草"]},{"n":39,"type":"pgk","question":"下列关于三七的叙述，正确的有：（多选）","pts":2,"sec":2,"options":["只用于无瘀血的出血","孕妇慎用","散瘀止血，消肿定痛","多研末吞服","为凉血止血药"]},{"n":40,"type":"singkat","question":"试比较大蓟与小蓟功效、主治的异同。","pts":5,"sec":3,"lines":5},{"n":41,"type":"singkat","question":"简述止血药的分类、适应证及代表药。","pts":5,"sec":3,"lines":5}]};
+const L = {"pg":"单项选择题 · Pilihan ganda","pgk":"多项选择题 · Pilihan ganda (jawaban >1)","bs":"判断题 · Benar/Salah","isian":"填空题 · Isian","jodoh":"配对题 · Menjodohkan","istilah":"名词解释 · Definisi istilah","singkat":"简答题 · Jawaban singkat","uraian":"问答题 · Uraian","bingan":"病案分析题 · Analisis kasus","keywords":"关键词 · Kata kunci","questions":"试题 · Soal","answers":"答案与解析 · Kunci & Pembahasan","name":"姓名 Nama","class":"班级 Kelas","date":"日期 Tanggal","score":"得分 Nilai","true":"对 Benar","false":"错 Salah","answer":"答案 Kunci","yours":"你的答案 Jawabanmu","explanation":"解析 Pembahasan","source":"出处 Rujukan","model":"参考答案 Contoh jawaban","key_summary":"答案速查 · Ringkasan kunci","points":"评分要点 · Poin penilaian","instructions":"说明 Petunjuk","no":"题号","type":"题型 Jenis","count":"题数 Jumlah soal","match_hint":"把左边的项目和右边的字母配对。Pasangkan kiri dengan huruf di kanan.","bs_hint":"判断对错。Pilih Benar atau Salah.","pgk_hint":"可多选。全对得满分，少选得一半，错选不得分。Pilih semua yang benar: benar semua = penuh, kurang = setengah, ada yang salah = 0.","submit":"提交 Kirim","progress":"已答 Terjawab","unanswered":"还有 {n} 题未作答 · Masih ada {n} soal kosong. Tekan Kirim sekali lagi untuk tetap mengirim.","correct":"正确 Benar","wrong":"错误 Salah","partial":"部分正确 Sebagian","review":"自评 Nilai sendiri","not_answered":"（未作答 tidak dijawab）","objective":"客观题 Objektif","subjective":"主观题 Uraian (centang sendiri)","total":"总分 Total","selfcheck":"勾选你答到的要点 · Centang poin yang sudah kamu tulis:","ask_ai":"问AI · Tanya AI soal ini","ai_title":"问AI · Tanya AI","ai_general":"一般问题 · Umum","ai_placeholder":"写下你的问题… Tulis pertanyaanmu tentang soal atau materinya…","ai_send":"发送 Kirim ke AI","ai_sent":"问题已放入下方消息框，按发送即可。Pertanyaan sudah masuk ke kotak pesan di bawah; tekan kirim di sana.","ai_copied":"已复制 · Pertanyaan disalin. Tempel di chat OpenBot.","ai_manual":"复制这段文字，贴到 OpenBot 聊天 · Salin lalu tempel di chat OpenBot:","grade_open":"请AI批改主观题 · Minta AI menilai uraian","retry":"重新做 · Ulangi","points_word":"分","score_title":"成绩 · Hasil","section":"题型 Bagian","result":"正确 Benar","grade_a":"优秀 · Sangat baik","grade_b":"良好 · Baik","grade_c":"及格 · Cukup","grade_d":"继续加油 · Perlu belajar lagi","sec_summary":"{n} 题 · {p} 分"};
+const KEY = [{"explanation":"Perlu ditambah 活血药.","display":"E. 恋邪留瘀","keywords":["「有瘀血」→ 恋邪留瘀"],"answer":4},{"explanation":"小蓟兼能利尿；大蓟 → 吐血、咯血、崩漏.","display":"B. 尿血、血淋","keywords":["「小蓟」→ 尿血、血淋"],"answer":1},{"explanation":"地榆：凉血止血、解毒敛疮，酸涩兼收敛.","display":"C. 地榆","keywords":["「水火烫伤」→ 地榆"],"answer":2},{"explanation":"槐花 → 痔血 + 目赤头痛. 地榆 → 敛疮.","display":"D. 槐花","keywords":["「清肝泻火」→ 槐花"],"answer":3},{"explanation":"侧柏叶.","display":"E. 侧柏叶","keywords":["「生发乌发」→ 侧柏叶"],"answer":4},{"explanation":"白茅根甘寒：血热 + 热淋水肿 + 肺胃热.","display":"A. 白茅根","keywords":["「清肺胃热」→ 白茅根"],"answer":0},{"explanation":"苎麻根 = 安胎 karena 热；艾叶 = karena 寒.","display":"A. 苎麻根","keywords":["「胎热」→ 苎麻根"],"answer":0},{"explanation":"三七：散瘀止血、消肿定痛.","display":"E. 三七","keywords":["「伤科要药」→ 三七"],"answer":4},{"explanation":"煎服 3～9 g.","display":"D. 1～3g","keywords":["「三七」→ 1～3g"],"answer":3},{"explanation":"茜草苦寒入肝：血热夹瘀出血.","display":"D. 茜草","keywords":["「通经」→ 茜草"],"answer":3},{"explanation":"花粉 → halus.","display":"B. 包煎","keywords":["「蒲黄」→ 包煎"],"answer":1},{"explanation":"止血多炒用；散瘀利尿多生用.","display":"C. 蒲黄","keywords":["「血淋」→ 蒲黄"],"answer":2},{"explanation":"白及质黏；又能消肿生肌. 反乌头.","display":"C. 白及","keywords":["「肺、胃出血」→ 白及"],"answer":2},{"explanation":"仙鹤草：收敛止血、补虚、止痢、截疟、解毒.","display":"A. 仙鹤草","keywords":["「脱力草」→ 仙鹤草"],"answer":0},{"explanation":"艾叶：温经止血、散寒止痛、调经安胎.","display":"C. 艾叶","keywords":["「虚寒性崩漏」→ 艾叶"],"answer":2},{"explanation":"炮姜：温经止血、温中止痛.","display":"A. 炮姜","keywords":["「脾不统血」→ 炮姜"],"answer":0},{"explanation":"煎汤外洗，亦为灸材.","display":"B. 祛湿止痒","keywords":["「外用」→ 祛湿止痒"],"answer":1},{"explanation":"苦涩 bertambah. Sebagian kecil lebih baik mentah.","display":"E. 增强止血作用","keywords":["「炒炭」→ 增强止血作用"],"answer":4},{"explanation":"血热出血.","display":"B. 凉血止血","keywords":["「地榆」→ 凉血止血"],"answer":1},{"explanation":"瘀血出血.","display":"E. 化瘀止血","keywords":["「三七」→ 化瘀止血"],"answer":4},{"explanation":"无瘀滞的出血.","display":"C. 收敛止血","keywords":["「棕榈炭」→ 收敛止血"],"answer":2},{"explanation":"虚寒出血.","display":"C. 温经止血","keywords":["「艾叶」→ 温经止血"],"answer":2},{"explanation":"大蓟 tidak 利尿.","display":"C. 解毒消痈","keywords":["「大蓟」→ 解毒消痈"],"answer":2},{"explanation":"小蓟 散瘀解毒消痈 dan 利尿.","display":"D. 二者均是","keywords":["「小蓟」→ 二者均是"],"answer":3},{"explanation":"清热利尿.","display":"A. 利尿","keywords":["「白茅根」→ 利尿"],"answer":0},{"explanation":"热结下焦之血淋 → 小蓟饮子.","display":"D. 小蓟","keywords":["「尿色鲜红」→ 小蓟"],"answer":3},{"explanation":"虚寒崩漏 → 胶艾汤.","display":"B. 艾叶配阿胶","keywords":["「小腹冷痛」→ 艾叶配阿胶"],"answer":1},{"explanation":"瘀血 + 出血 → 三七.","display":"A. 三七","keywords":["「青紫肿痛」→ 三七"],"answer":0},{"explanation":"痔血 + 肝火 → 槐花.","display":"A. 槐花","keywords":["「目赤头痛」→ 槐花"],"answer":0},{"explanation":"白及研末，+海螵蛸 (乌及散).","display":"B. 白及","keywords":["「护膜生肌」→ 白及"],"answer":1},{"explanation":"胎热 → 苎麻根 (+黄芩). 艾叶 hanya untuk 虚寒.","display":"B. 苎麻根","keywords":["「色鲜红」→ 苎麻根"],"answer":1},{"explanation":"地榆研末麻油调敷.","display":"A. 地榆","keywords":["「烫伤」→ 地榆"],"answer":0},{"explanation":"Ditambah 槐花、苎麻根、茜草.","display":"A. 白茅根\nB. 小蓟\nC. 大蓟\nD. 侧柏叶\nE. 地榆","keywords":["「凉血止血」→ 全选"],"answer":[0,1,2,3,4]},{"explanation":"白及、仙鹤草 = 收敛.","display":"A. 三七\nC. 蒲黄\nE. 茜草","keywords":["「化瘀止血」→ 三七、茜草、蒲黄"],"answer":[0,2,4]},{"explanation":"三药均可治血淋、尿血.","display":"B. 小蓟\nC. 蒲黄\nE. 白茅根","keywords":["「利尿」→ 小蓟、白茅根、蒲黄"],"answer":[1,2,4]},{"explanation":"Lima khasiat, semuanya benar.","display":"A. 截疟\nB. 收敛止血\nC. 补虚\nD. 解毒\nE. 止痢","keywords":["「仙鹤草」→ 全选"],"answer":[0,1,2,3,4]},{"explanation":"敛疮生肌.","display":"D. 白及\nE. 地榆","keywords":["「水火烫伤」→ 地榆、白及"],"answer":[3,4]},{"explanation":"一寒一热：艾叶 → 虚寒；苎麻根 → 胎热.","display":"A. 艾叶\nB. 苎麻根","keywords":["「安胎」→ 艾叶、苎麻根"],"answer":[0,1]},{"explanation":"尤宜于有瘀血者.","display":"B. 孕妇慎用\nC. 散瘀止血，消肿定痛\nD. 多研末吞服","keywords":["「三七」→ 散瘀止血，消肿定痛、多研末吞服、孕妇慎用"],"answer":[1,2,3]},{"explanation":"Susun jawaban: persamaan (同) dulu, lalu ciri khas masing-masing (异).","display":"均能凉血止血、散瘀解毒消痈，治血热出血及热毒疮痈。大蓟凉血止血、散瘀消肿力较强，尤宜于吐血、咯血、崩漏；小蓟兼能利尿，尤宜于尿血、血淋，解毒消肿力较弱。","keywords":["凉血止血","解毒消痈","利尿","血淋"],"points":["同：凉血止血，散瘀解毒消痈","大蓟力强，善治吐咯血、崩漏","小蓟兼利尿，善治尿血、血淋"]},{"explanation":"Tulis poin demi poin; kata kunci di atas adalah yang dicari penilai.","display":"凉血止血药，治血热出血，如小蓟、地榆；化瘀止血药，治瘀血内阻之出血，如三七、茜草、蒲黄；收敛止血药，治出血而无瘀滞者，如白及、仙鹤草；温经止血药，治虚寒性出血，如艾叶、炮姜。","keywords":["凉血止血","化瘀止血","收敛止血","温经止血"],"points":["凉血—血热—小蓟地榆","化瘀—瘀血—三七茜草","收敛—无瘀—白及仙鹤草","温经—虚寒—艾叶炮姜"]}];
+const LETTERS = "ABCDEFGHIJ";
+const OPEN = ["istilah", "singkat", "uraian"];
+function isSingle(q) { return q.type === "pg" || q.type === "bingan"; }  // bingan = case + single choice
+// New random order of options on every attempt; values keep the original index.
+function shuffled(n) {
+const a = [...Array(n).keys()];
+for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
+}
+function shownLetter(q, orig) { return LETTERS[q._perm.indexOf(orig)]; }
+function rightLetter(q, orig) { return LETTERS[q._rperm.indexOf(orig)]; }
+function keyText(q, k) {
+if (isSingle(q)) return shownLetter(q, k.answer) + ". " + q.options[k.answer];
+if (q.type === "pgk") return k.answer.slice().sort((x, y) => q._perm.indexOf(x) - q._perm.indexOf(y))
+.map(i => shownLetter(q, i) + ". " + q.options[i]).join("\n");
+if (q.type === "jodoh") return q.left.map((l, i) => (i + 1) + ". " + l + " → " + rightLetter(q, k.answer[i]) + ". " + q.right[k.answer[i]]).join("\n");
+return k.display;
+}
+// quiz = answer all, then submit. study = answers, keywords and explanations are visible; nothing is graded or saved.
+let mode = location.hash === "#belajar" ? "study" : "quiz", guess = false, savedInputs = null;
+const T = {
+quiz: L.mode_quiz || "📝 测验 Kuis", study: L.mode_study || "📖 学习 Belajar",
+study_note: L.study_note || "答案全部显示 · Jawaban langsung terlihat", guess_note: L.guess_note || "先猜再看 · Pilih jawaban dulu, kunci langsung muncul",
+to_guess: L.to_guess || "🙈 Tebak dulu", to_open: L.to_open || "👁 Tampilkan semua", peek: L.peek || "👁 看答案 Lihat jawaban"
+};
+let K = null, submitted = false, confirmPending = false, results = [], attemptId = null;
+const HKEY = "bankKuisHistory";
+// Save each attempt in this browser so the bank home page can draw daily progress.
+function saveHistory(t) {
+try {
+const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+const parts = location.pathname.split("/").filter(Boolean);
+const file = parts[parts.length - 1] || "";
+const subj = parts.length >= 2 ? parts[parts.length - 2] : "";
+let e = attemptId && h.find(x => x.id === attemptId);
+if (!e) {
+attemptId = Date.now();
+e = {id: attemptId, t: new Date().toISOString(), title: D.title, subj, file};
+h.push(e);
+}
+e.pct = Math.round(t.earned / t.max * 100); e.earned = fmt(t.earned); e.max = t.max;
+localStorage.setItem(HKEY, JSON.stringify(h.slice(-3000)));
+} catch (err) {}
+}
+function el(tag, cls, text) {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text != null) e.textContent = text;
+return e;
+}
+function norm(s) {
+return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
+}
+function fmt(x) { return Math.round(x * 10) / 10; }
+function fill(tpl, o) { return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function readInputs() {
+const o = {};
+D.questions.forEach(q => { o[q.n] = getAnswer(q); });
+return o;
+}
+function writeInputs(o) {
+D.questions.forEach(q => {
+const a = o[q.n], name = "q" + q.n;
+if (a == null) return;
+if (q.type === "jodoh") a.forEach((v, i) => { if (v != null) document.querySelector(`select[name="${name}_${i}"]`).value = String(v); });
+else if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const vals = (Array.isArray(a) ? a : [q.type === "bs" ? (a ? 1 : 0) : a]).map(String);
+document.querySelectorAll(`input[name="${name}"]`).forEach(c => { c.checked = vals.includes(c.value); });
+} else document.querySelector(`[name="${name}"]`).value = a;
+});
+}
+// Switching keeps the option order and the quiz answers given so far.
+function setMode(m, g) {
+if (mode === "quiz" && m === "study") savedInputs = readInputs();
+const y = window.scrollY;
+mode = m; guess = !!g;
+try { history.replaceState(null, "", m === "study" ? "#belajar" : location.pathname + location.search); } catch (e) {}
+render(true);
+if (m === "quiz" && savedInputs) { writeInputs(savedInputs); savedInputs = null; updateProgress(); }
+window.scrollTo(0, y);
+}
+// Highlight the trigger words: 「word」→ answer, or a keyword that occurs in the question.
+function markKeywords(q, k) {
+const qt = document.querySelector("#q" + q.n + " .qt");
+const words = [];
+(k.keywords || []).forEach(w => {
+const m = [...w.matchAll(/「([^」]+)」/g)].map(x => x[1]);
+(m.length ? m : [w]).forEach(t => { if (t.length > 1 || m.length) words.push(t); });
+});
+const hits = words.filter(w => q.question.includes(w)).sort((a, b) => b.length - a.length);
+if (!hits.length) return;
+const re = new RegExp("(" + hits.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+qt.textContent = "";
+q.question.split(re).forEach(part => qt.appendChild(hits.includes(part) ? el("mark", null, part) : document.createTextNode(part)));
+}
+function showStudy(q, k) {
+const box = document.getElementById("q" + q.n);
+if (box.classList.contains("locked")) return;
+const a = guess ? getAnswer(q) : null;
+const tried = guess && isAnswered(q, a) && !OPEN.includes(q.type);
+box.classList.add("locked");
+if (tried) box.classList.add(status(q, grade(q, a, k)));
+box.querySelectorAll(".qb input, .qb select, .qb textarea").forEach(e => { e.disabled = true; });
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const right = q.type === "pgk" ? k.answer : isSingle(q) ? [k.answer] : [k.answer ? 0 : 1];
+const chosen = !tried ? [] : q.type === "pgk" ? a : isSingle(q) ? [a] : [a ? 0 : 1];
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (right.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+} else {
+const isOpen = OPEN.includes(q.type);
+if (!guess) box.querySelectorAll(".qb textarea, .qb input[type=text], .qb select").forEach(e => { e.style.display = "none"; });
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (isOpen && k.points) k.points.forEach(p => res.appendChild(el("div", "kv", "• " + p)));
+}
+if (k.keywords && k.keywords.length) {
+const kws = el("div", "kws"); kws.appendChild(el("b", null, "🔑 " + L.keywords + ":"));
+k.keywords.forEach(w => kws.appendChild(el("span", "kw", w)));
+res.appendChild(kws);
+markKeywords(q, k);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+}
+function startStudy() {
+D.questions.forEach((q, i) => {
+if (!guess) { showStudy(q, KEY[i]); return; }
+const body = document.querySelector("#q" + q.n + " .qb");
+const b = el("button", "peek", T.peek);
+b.onclick = () => { showStudy(q, KEY[i]); b.remove(); };
+body.appendChild(b);
+if (isSingle(q) || q.type === "bs") body.addEventListener("change", () => b.click(), {once: true});
+});
+}
+function render(keep) {
+const app = document.getElementById("app");
+app.innerHTML = "";
+app.classList.toggle("study", mode === "study");
+submitted = false; confirmPending = false; results = []; K = null; attemptId = null;
+const hero = el("div", "hero");
+hero.appendChild(el("div", "band"));
+const hin = el("div", "hin");
+const eyebrow = [D.subject, D.level].filter(Boolean).join(" · ");
+if (eyebrow) hin.appendChild(el("div", "eyebrow", eyebrow));
+hin.appendChild(el("h1", null, D.title));
+const chips = el("div", "chips");
+const totalPts = D.questions.reduce((s, q) => s + q.pts, 0);
+chips.appendChild(el("span", "chip", L.count + ": " + D.questions.length));
+chips.appendChild(el("span", "chip", L.total + ": " + totalPts + " " + L.points_word));
+hin.appendChild(chips);
+if (D.instructions) {
+const ins = el("div", "instr");
+ins.appendChild(el("b", null, L.instructions + ": "));
+ins.appendChild(document.createTextNode(D.instructions));
+hin.appendChild(ins);
+}
+const modes = el("div", "modes"); modes.id = "modes";
+["quiz", "study"].forEach(m => {
+const b = el("button", m === mode ? "on" : "", T[m]); b.setAttribute("aria-pressed", String(m === mode));
+b.onclick = () => { if (m !== mode) setMode(m); };
+modes.appendChild(b);
+});
+hin.appendChild(modes);
+hero.appendChild(hin);
+app.appendChild(hero);
+const score = el("div"); score.id = "score"; app.appendChild(score);
+const bar = el("div", "bar");
+const prog = el("div", "prog");
+const ptxt = el("div", "ptxt"); ptxt.id = "ptxt";
+const track = el("div", "track"); const f = el("div", "fill"); f.id = "pfill"; track.appendChild(f);
+prog.appendChild(ptxt); prog.appendChild(track);
+const sub = el("button", "pri", L.submit); sub.id = "submitBtn"; sub.onclick = onSubmit;
+if (mode === "study") {
+const sb = el("div", "studybar");
+sb.appendChild(el("div", "ptxt", guess ? T.guess_note : T.study_note));
+const g = el("button", null, guess ? T.to_open : T.to_guess); g.onclick = () => setMode("study", !guess);
+const go = el("button", "pri", T.quiz); go.onclick = () => { setMode("quiz"); window.scrollTo(0, 0); };
+sb.appendChild(g); sb.appendChild(go); bar.appendChild(sb);
+} else { bar.appendChild(prog); bar.appendChild(sub); }
+app.appendChild(bar);
+const warn = el("div", "warn"); warn.id = "warn"; app.appendChild(warn);
+let curSec = -1;
+for (const q of D.questions) {
+if (q.sec !== curSec) {
+curSec = q.sec;
+const s = D.sections[curSec];
+const qs = D.questions.filter(x => x.sec === curSec);
+const head = el("div", "sec");
+head.appendChild(el("h2", null, s.title));
+head.appendChild(el("span", "sm", fill(L.sec_summary, {n: qs.length, p: qs.reduce((a, x) => a + x.pts, 0)})));
+app.appendChild(head);
+const hint = {bs: L.bs_hint, jodoh: L.match_hint, pgk: L.pgk_hint}[s.type];
+if (hint) app.appendChild(el("div", "hint", hint));
+}
+app.appendChild(renderQ(q, keep));
+}
+if (mode === "study") { startStudy(); return; }
+const bottom = el("div", "srow-submit");
+const sub2 = el("button", "pri lg", L.submit); sub2.id = "submitBtn2"; sub2.onclick = onSubmit;
+bottom.appendChild(sub2);
+app.appendChild(bottom);
+app.appendChild(renderAI());
+if (!app.dataset.bound) {
+app.addEventListener("input", updateProgress);
+app.addEventListener("change", updateProgress);
+app.dataset.bound = "1";
+}
+updateProgress();
+}
+function option(type, name, value, mark, text) {
+const lab = el("label", "opt" + (type === "pgk" ? " multi" : ""));
+const inp = el("input"); inp.type = type === "pgk" ? "checkbox" : "radio"; inp.name = name; inp.value = value;
+lab.appendChild(inp);
+lab.appendChild(el("span", "ltr", mark));
+lab.appendChild(el("span", null, text));
+return lab;
+}
+function renderQ(q, keep) {
+const box = el("div", "q"); box.id = "q" + q.n;
+const qh = el("div", "qh");
+qh.appendChild(el("span", "qn", String(q.n)));
+qh.appendChild(el("div", "qt", q.question));
+qh.appendChild(el("span", "pts", q.pts + " " + L.points_word));
+box.appendChild(qh);
+const body = el("div", "qb");
+const name = "q" + q.n;
+if (isSingle(q) || q.type === "pgk") {
+if (!keep || !q._perm) q._perm = shuffled(q.options.length);
+q._perm.forEach((orig, pos) => body.appendChild(option(q.type, name, orig, LETTERS[pos], q.options[orig])));
+} else if (q.type === "bs") {
+const row = el("div", "bsrow");
+row.appendChild(option("bs", name, "1", "✓", L.true));
+row.appendChild(option("bs", name, "0", "✗", L.false));
+body.appendChild(row);
+} else if (q.type === "isian") {
+const inp = el("input"); inp.type = "text"; inp.name = name;
+body.appendChild(inp);
+} else if (q.type === "jodoh") {
+if (!keep || !q._rperm) q._rperm = shuffled(q.right.length);
+const rl = el("div", "rlist");
+q._rperm.forEach((orig, pos) => { const d = el("div"); d.appendChild(el("span", "ltr", LETTERS[pos])); d.appendChild(el("span", null, q.right[orig])); rl.appendChild(d); });
+body.appendChild(rl);
+q.left.forEach((lft, i) => {
+const row = el("div", "mrow");
+row.appendChild(el("span", "lft", (i + 1) + ". " + lft));
+const sel = el("select"); sel.name = name + "_" + i;
+sel.appendChild(el("option", null, "—")).value = "";
+q._rperm.forEach((orig, pos) => { const o = el("option", null, LETTERS[pos]); o.value = orig; sel.appendChild(o); });
+row.appendChild(sel);
+row.appendChild(el("span", "mk"));
+body.appendChild(row);
+});
+} else {
+const ta = el("textarea"); ta.name = name; ta.rows = q.lines || 4;
+body.appendChild(ta);
+}
+box.appendChild(body);
+const res = el("div", "res"); res.style.display = "none"; box.appendChild(res);
+return box;
+}
+function getAnswer(q) {
+const name = "q" + q.n;
+if (isSingle(q)) { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? +c.value : null; }
+if (q.type === "pgk") { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => +c.value); }
+if (q.type === "bs") { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value === "1" : null; }
+if (q.type === "jodoh") { return q.left.map((_, i) => { const v = document.querySelector(`select[name="${name}_${i}"]`).value; return v === "" ? null : +v; }); }
+return (document.querySelector(`[name="${name}"]`).value || "").trim();
+}
+function isAnswered(q, a) {
+if (a == null) return false;
+if (Array.isArray(a)) return q.type === "jodoh" ? a.every(x => x != null) : a.length > 0;
+return a !== "";
+}
+function answerText(q, a) {
+if (!isAnswered(q, a) && !(q.type === "jodoh" && a && a.some(x => x != null))) return L.not_answered;
+if (isSingle(q)) return shownLetter(q, a) + ". " + q.options[a];
+if (q.type === "pgk") return a.map(i => shownLetter(q, i)).sort().join("");
+if (q.type === "bs") return a ? L.true : L.false;
+if (q.type === "jodoh") return a.map((x, i) => (i + 1) + "–" + (x == null ? "?" : rightLetter(q, x))).join(", ");
+return a;
+}
+function updateProgress() {
+if (submitted || mode === "study") return;
+const done = D.questions.filter(q => isAnswered(q, getAnswer(q))).length;
+const p = document.getElementById("ptxt");
+p.innerHTML = "";
+p.appendChild(document.createTextNode(L.progress + " "));
+p.appendChild(el("b", null, done + " / " + D.questions.length));
+document.getElementById("pfill").style.width = (done / D.questions.length * 100) + "%";
+}
+function grade(q, a, k) {
+if (isSingle(q)) return a === k.answer ? q.pts : 0;
+if (q.type === "bs") return a === k.answer ? q.pts : 0;
+if (q.type === "isian") return a !== "" && k.accept.includes(norm(a)) ? q.pts : 0;
+if (q.type === "pgk") {
+if (!a.length || a.some(i => !k.answer.includes(i))) return 0;
+return a.length === k.answer.length ? q.pts : q.pts / 2;
+}
+if (q.type === "jodoh") return a.filter((x, i) => x === k.answer[i]).length * q.per;
+return 0;
+}
+function status(q, earned) {
+if (OPEN.includes(q.type)) return "rev";
+if (earned >= q.pts) return "ok";
+if (earned > 0) return "part";
+return "bad";
+}
+function onSubmit() {
+if (submitted) return;
+const empty = D.questions.filter(q => !isAnswered(q, getAnswer(q))).length;
+const warn = document.getElementById("warn");
+if (empty > 0 && !confirmPending) {
+confirmPending = true;
+warn.textContent = L.unanswered.replace(/\{n\}/g, empty);
+warn.scrollIntoView({block: "center", behavior: "smooth"});
+return;
+}
+warn.textContent = "";
+submitted = true;
+K = KEY;
+document.querySelectorAll("#app input, #app select, #app textarea").forEach(e => {
+if (!e.closest("#ai")) e.disabled = true;
+});
+document.querySelectorAll(".q").forEach(b => b.classList.add("locked"));
+document.querySelector(".bar").style.display = "none";
+document.getElementById("modes").style.display = "none";
+document.getElementById("submitBtn2").parentElement.style.display = "none";
+results = D.questions.map((q, i) => {
+const a = getAnswer(q), k = K[i];
+const earned = grade(q, a, k);
+return {q, a, k, earned, self: 0, st: status(q, earned)};
+});
+results.forEach(showResult);
+document.getElementById("ai").style.display = "block";
+fillAISelect();
+renderScore();
+if (window.openbotPage && openbotPage.setContext) {
+try { openbotPage.setContext(contextSummary()); } catch (e) {}
+}
+document.getElementById("score").scrollIntoView({block: "start", behavior: "smooth"});
+}
+function showResult(r) {
+const {q, a, k} = r;
+const box = document.getElementById("q" + q.n);
+box.classList.remove("ok", "bad", "part", "rev");
+box.classList.add(r.st);
+const res = box.querySelector(".res");
+res.style.display = "block"; res.innerHTML = "";
+const icon = {ok: "✓", bad: "✗", part: "◐", rev: "✎"}[r.st];
+const badgeText = {ok: L.correct, bad: L.wrong, part: L.partial, rev: L.review}[r.st];
+const head = el("div", "rhead");
+head.appendChild(el("span", "badge b-" + r.st, icon + " " + badgeText));
+const rp = el("span", "rpts", fmt(r.st === "rev" ? r.self : r.earned) + " / " + q.pts + " " + L.points_word);
+head.appendChild(rp);
+res.appendChild(head);
+if (isSingle(q) || q.type === "pgk" || q.type === "bs") {
+const correctSet = isSingle(q) ? [k.answer] : q.type === "pgk" ? k.answer : [k.answer ? 0 : 1];
+const chosen = isSingle(q) ? (a == null ? [] : [a]) : q.type === "pgk" ? a : (a == null ? [] : [a ? 0 : 1]);
+box.querySelectorAll(".opt").forEach((lab, i) => {
+const orig = q._perm ? q._perm[i] : i;
+if (correctSet.includes(orig)) lab.classList.add("right");
+else if (chosen.includes(orig)) lab.classList.add("chosen-wrong");
+});
+}
+if (q.type === "jodoh") {
+box.querySelectorAll(".mrow").forEach((row, i) => {
+const good = a[i] === k.answer[i];
+const m = row.querySelector(".mk");
+m.className = "mk " + (good ? "ok" : "bad");
+m.textContent = good ? "✓" : "✗ → " + rightLetter(q, k.answer[i]);
+});
+}
+const yours = el("div", "kv"); yours.appendChild(el("b", null, L.yours + ":")); yours.appendChild(document.createTextNode(answerText(q, a)));
+res.appendChild(yours);
+const isOpen = OPEN.includes(q.type);
+const key = el("div", "kv"); key.appendChild(el("b", null, (isOpen ? L.model : L.answer) + ":")); key.appendChild(document.createTextNode(keyText(q, k)));
+res.appendChild(key);
+if (k.keywords && k.keywords.length) {
+// For written answers, mark which keywords the student already wrote.
+const kws = el("div", "kws");
+kws.appendChild(el("b", null, L.keywords + ":"));
+const said = isOpen ? norm(a) : "";
+k.keywords.forEach(w => {
+const hit = isOpen && said && said.includes(norm(w));
+kws.appendChild(el("span", "kw" + (isOpen ? (hit ? " hit" : " miss") : ""), (isOpen ? (hit ? "✓ " : "○ ") : "") + w));
+});
+res.appendChild(kws);
+}
+if (isOpen && k.points && k.points.length) {
+const chks = el("div", "chks");
+chks.appendChild(el("div", "kv", L.selfcheck));
+k.points.forEach(p => {
+const lab = el("label", "chk");
+const c = el("input"); c.type = "checkbox";
+c.onchange = () => {
+const n = chks.querySelectorAll("input:checked").length;
+r.self = q.pts * n / k.points.length;
+rp.textContent = fmt(r.self) + " / " + q.pts + " " + L.points_word;
+renderScore();
+};
+lab.appendChild(c); lab.appendChild(el("span", null, p));
+chks.appendChild(lab);
+});
+res.appendChild(chks);
+}
+const ex = el("div", "exp"); ex.appendChild(el("b", null, L.explanation)); ex.appendChild(document.createTextNode(k.explanation));
+res.appendChild(ex);
+if (k.source) res.appendChild(el("div", "src", L.source + ": " + k.source));
+const ask = el("button", "qa", "✦ " + L.ask_ai);
+ask.onclick = () => {
+document.getElementById("aiSel").value = String(q.n);
+const t = document.getElementById("aiText");
+t.scrollIntoView({block: "center", behavior: "smooth"}); t.focus({preventScroll: true});
+};
+res.appendChild(ask);
+}
+function totals() {
+let earned = 0, max = 0;
+const bySec = D.sections.map(s => ({title: s.title, n: 0, ok: 0, e: 0, m: 0, open: OPEN.includes(s.type)}));
+for (const r of results) {
+const e = r.st === "rev" ? r.self : r.earned;
+earned += e; max += r.q.pts;
+const s = bySec[r.q.sec];
+s.n++; s.e += e; s.m += r.q.pts; if (r.st === "ok") s.ok++;
+}
+return {earned, max, bySec};
+}
+function renderScore() {
+const t = totals();
+saveHistory(t);
+const pct = Math.round(t.earned / t.max * 100);
+const g = pct >= 85 ? ["grade_a", "var(--ok)"] : pct >= 70 ? ["grade_b", "var(--pri)"] : pct >= 60 ? ["grade_c", "var(--warn)"] : ["grade_d", "var(--bad)"];
+const box = document.getElementById("score");
+box.style.display = "block"; box.innerHTML = "";
+box.appendChild(el("div", "band"));
+const sin = el("div", "sin");
+const sc = el("div", "sc");
+const ring = el("div", "ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", g[1]);
+const inner = el("div");
+inner.appendChild(el("div", "num", String(pct)));
+inner.appendChild(el("div", "of", "/ 100"));
+ring.appendChild(inner);
+sc.appendChild(ring);
+const info = el("div", "sinfo");
+info.appendChild(el("div", "eyebrow", L.score_title));
+const gr = el("div", "grade", L[g[0]]); gr.style.color = g[1];
+info.appendChild(gr);
+info.appendChild(el("div", "praw", fmt(t.earned) + " / " + t.max + " " + L.points_word));
+sc.appendChild(info);
+sin.appendChild(sc);
+const secs = el("div", "secs");
+t.bySec.forEach(s => {
+const row = el("div", "srow");
+row.appendChild(el("span", null, s.title));
+row.appendChild(el("span", "v", (s.open ? "✎ " : "✓ " + s.ok + "/" + s.n + "  ·  ") + fmt(s.e) + " / " + s.m));
+const b = el("div", "sbar"); const i = el("i"); i.style.width = (s.m ? s.e / s.m * 100 : 0) + "%"; b.appendChild(i);
+row.appendChild(b);
+secs.appendChild(row);
+});
+sin.appendChild(secs);
+const acts = el("div", "actions");
+if (results.some(r => r.st === "rev")) {
+const gb = el("button", "pri", "✦ " + L.grade_open); gb.onclick = askGradeOpen; acts.appendChild(gb);
+}
+const ai = el("button", null, L.ai_title); ai.onclick = () => document.getElementById("aiText").scrollIntoView({block: "center", behavior: "smooth"});
+const rt = el("button", null, "↻ " + L.retry); rt.onclick = () => { render(); window.scrollTo(0, 0); };
+acts.appendChild(ai); acts.appendChild(rt);
+sin.appendChild(acts);
+const note = el("div", "note"); note.id = "gradeNote"; sin.appendChild(note);
+box.appendChild(sin);
+}
+function contextSummary() {
+const t = totals();
+const wrong = results.filter(r => r.st === "bad" || r.st === "part").map(r => r.q.n);
+const s = `[Kuis: ${D.title}] Nilai ${Math.round(t.earned / t.max * 100)}/100 (${fmt(t.earned)}/${t.max}). ` +
+`Salah/sebagian: ${wrong.join(", ") || "-"}.`;
+return s.slice(0, 1900);
+}
+function deliver(text, noteEl) {
+if (window.openbotPage && openbotPage.sendMessage) {
+openbotPage.sendMessage(text);
+noteEl.textContent = L.ai_sent;
+return;
+}
+const manual = () => {
+noteEl.textContent = L.ai_manual;
+const ta = el("textarea"); ta.rows = 6; ta.value = text; ta.readOnly = true;
+noteEl.appendChild(ta); ta.select();
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => { noteEl.textContent = L.ai_copied; }, manual);
+} else manual();
+}
+function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+function askGradeOpen() {
+const parts = results.filter(r => r.st === "rev").map(r =>
+`Soal ${r.q.n} (${r.q.pts} poin): ${cut(r.q.question, 300)}\n` +
+`Poin penilaian: ${(r.k.points || []).join("; ") || "-"}\n` +
+`Jawabanku: ${cut(r.a, 700) || "(kosong)"}`);
+const text = `[Kuis: ${D.title}] Tolong nilai jawaban uraianku. Beri skor per soal dan masukan singkat (中文 + Bahasa Indonesia).\n\n` + parts.join("\n\n");
+deliver(text, document.getElementById("gradeNote"));
+}
+function renderAI() {
+const box = el("div"); box.id = "ai";
+const h = el("div", "aih");
+h.appendChild(el("span", "aii", "✦"));
+h.appendChild(el("span", null, L.ai_title));
+box.appendChild(h);
+const b = el("div", "aib");
+const sel = el("select"); sel.id = "aiSel";
+b.appendChild(sel);
+const ta = el("textarea"); ta.id = "aiText"; ta.rows = 3; ta.placeholder = L.ai_placeholder;
+b.appendChild(ta);
+const acts = el("div", "actions");
+const send = el("button", "pri", L.ai_send);
+const note = el("div", "note"); note.id = "aiNote";
+send.onclick = () => {
+const question = ta.value.trim();
+if (!question) { ta.focus(); return; }
+const n = sel.value;
+let text = `[Kuis: ${D.title}] ${contextSummary().replace(/^\[Kuis: [^\]]*\] /, "")}\n`;
+if (n) {
+const r = results.find(x => String(x.q.n) === n);
+text += `Soal ${n}: ${cut(r.q.question, 400)}\n`;
+if (r.q.options) text += r.q._perm.map((o, i) => LETTERS[i] + ". " + r.q.options[o]).join(" | ") + "\n";
+if (r.q.left) text += "Kiri: " + r.q.left.map((x, i) => (i + 1) + ". " + x).join(" | ") + "\nKanan: " + r.q._rperm.map((o, i) => LETTERS[i] + ". " + r.q.right[o]).join(" | ") + "\n";
+text += `Jawabanku: ${cut(answerText(r.q, r.a), 500)}\nKunci: ${cut(keyText(r.q, r.k), 400)}\n`;
+if (r.k.keywords) text += `Kata kunci: ${r.k.keywords.join(", ")}\n`;
+}
+text += `Pertanyaanku: ${question}`;
+deliver(text, note);
+};
+acts.appendChild(send);
+b.appendChild(acts);
+b.appendChild(note);
+box.appendChild(b);
+return box;
+}
+function fillAISelect() {
+const sel = document.getElementById("aiSel");
+sel.innerHTML = "";
+const g = el("option", null, L.ai_general); g.value = ""; sel.appendChild(g);
+for (const r of results) {
+const o = el("option", null, (r.st === "ok" ? "✓ " : r.st === "rev" ? "✎ " : "✗ ") + r.q.n + ". " + cut(r.q.question, 34));
+o.value = String(r.q.n); sel.appendChild(o);
+}
+}
+render();
+</script>
+</body>
+</html>
