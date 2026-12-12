@@ -36,7 +36,16 @@ h2{margin:6px 0 0;font-size:22px;color:#a3154b}
 .para{margin:0 0 14px}
 .para .c{font-size:18px;color:#4a2a7a;font-weight:600;background:#f6f0ff;border-radius:10px;padding:6px 10px;margin-bottom:4px}
 .para .i{padding:0 4px}
-.zhonly .para .i{display:none}
+.zhonly .para .i,.zhonly .say .i{display:none}
+.nar{margin:0 0 14px;padding:0 2px}
+.say{margin:0 0 14px;display:flex;gap:10px;align-items:flex-start}
+.who{flex:none;min-width:58px;max-width:84px;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#c2185b;border-radius:12px;padding:6px 6px;line-height:1.3}
+.say.eri .who{background:#e53935}
+.bub{flex:1;background:#f6f0ff;border-radius:4px 16px 16px 16px;padding:8px 12px}
+.say.eri .bub{background:#ffecec}
+.bub .c{font-size:18px;color:#3d2270;font-weight:600}
+.bub .i{font-size:15px;color:#6b5a5a;margin-top:2px}
+.yj li{margin:6px 0;color:#4a2a7a}
 .terms{display:flex;flex-wrap:wrap;gap:8px}
 .term{background:#f3ebff;border-radius:12px;padding:6px 10px;font-size:14px}
 .term b{font-size:18px;color:#5a2a9a}
@@ -64,6 +73,7 @@ ul.sum li{margin:6px 0}
 <header><button id="back" onclick="history.back()">‹</button><h1 id="title">血液循环</h1></header>
 <main id="app"></main>
 <script src="data.js"></script>
+<script src="stories.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var KEY="b4_";
@@ -114,8 +124,9 @@ function story(i){
   $("title").textContent=pg.zh;
   $("app").innerHTML='<div class="split"><div class="pic" id="pic"><img src="'+pg.img+'" alt=""><div class="pictool"><span>'+(i+1)+' / '+N+'</span><button onclick="$(\'pic\').classList.toggle(\'mini\')">⇕ 图片大小</button></div></div>'+
   '<div class="'+(zhOnly?"zhonly":"")+'" id="txt"><p class="zh">'+pg.zh+'</p><h2>'+pg.t+'</h2>'+
-  '<p><button class="toggle" onclick="toggleZh()">'+(zhOnly?"显示印尼语解释":"只看中文 (sembunyikan Indonesia)")+'</button></p>'+
-  '<div class="card">'+pg.story.map(function(s){return '<div class="para"><div class="c">'+s[0]+'</div><div class="i">'+s[1]+'</div></div>'}).join("")+'</div>'+
+  '<p><button class="toggle" onclick="toggleZh()">'+(zhOnly?"显示翻译 (tampilkan terjemahan)":"只看中文 (sembunyikan terjemahan)")+'</button></p>'+
+  '<div class="card">'+pg.story.map(function(s){if(typeof s=="string")return '<p class="nar">'+s+'</p>';return '<div class="say'+(s[0]=="Eri"?" eri":"")+'"><span class="who">'+s[0]+'</span><div class="bub"><div class="c">'+s[1]+'</div><div class="i">'+s[2]+'</div></div></div>'}).join("")+'</div>'+
+  '<div class="card"><b>📘 课本原句 · Kalimat buku</b><ul class="yj">'+pg.yuanju.map(function(y){return '<li>'+y+'</li>'}).join("")+'</ul></div>'+
   '<div class="card"><b>📌 术语 Istilah</b><div class="terms" style="margin-top:8px">'+pg.terms.map(function(t){return '<div class="term"><b>'+t[0]+'</b><br>'+t[1]+'<br><i>'+t[2]+'</i></div>'}).join("")+'</div></div>'+
   '<div class="hafal"><b>🧠 速记 · Jembatan keledai</b><br>'+pg.hafal+'</div>'+
   '<button class="big b4" style="margin-top:16px" onclick="go(\'mini/'+i+'\')">✏️ 小测验(3 题)</button>'+
