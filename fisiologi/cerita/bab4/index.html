@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>血液循环</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans","Noto Sans CJK SC",sans-serif;background:#fff5ef;color:#3b2323;font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:#c2185b;color:#fff;height:56px;padding:0 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0002}
+header button{background:#fff3;border:0;color:#fff;font-size:20px;border-radius:10px;width:40px;height:40px;flex:none}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:12px;max-width:1100px;margin:0 auto 60px}
+.narrow{max-width:720px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #c2185b14}
+.hero img{width:100%;border-radius:18px;display:block}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;margin:10px 0;color:#fff;background:#c2185b;text-align:left}
+.big small{display:block;font-weight:400;opacity:.92;font-size:14px}
+.b2{background:#7b3fd1}.b3{background:#18a058}.b4{background:#f08a24}.b5{background:#a0522d}
+.chap{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px;margin:8px 0;border:0;width:100%;text-align:left;font-size:16px;color:#3b2323;box-shadow:0 1px 6px #0001}
+.chap img{width:72px;height:54px;object-fit:cover;border-radius:10px;background:#fde;flex:none}
+.chap .s{margin-left:auto;font-size:14px;white-space:nowrap}
+/* gambar menempel */
+.split{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:18px;align-items:start}
+.pic{position:sticky;top:68px}
+.pic img{width:100%;border-radius:16px;display:block;background:#fde;box-shadow:0 4px 14px #0002}
+@media (max-width:760px){
+ .split{display:block}
+ .pic{top:56px;z-index:5;background:#fff5ef;margin:0 -12px;padding:6px 12px 8px}
+ .pic img{max-height:34vh;width:100%;object-fit:contain;box-shadow:none}
+ .pic.mini img{max-height:14vh}
+}
+.pictool{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8a6a6a;margin-top:4px}
+.pictool button{border:0;background:#f3ebff;color:#5a2a9a;border-radius:10px;padding:4px 10px;font-size:13px}
+h2{margin:6px 0 0;font-size:22px;color:#a3154b}
+.zh{color:#7b3fd1;font-size:20px;margin:0 0 6px;font-weight:700}
+.para{margin:0 0 14px}
+.para .c{font-size:18px;color:#4a2a7a;font-weight:600;background:#f6f0ff;border-radius:10px;padding:6px 10px;margin-bottom:4px}
+.para .i{padding:0 4px}
+.zhonly .para .i{display:none}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.term{background:#f3ebff;border-radius:12px;padding:6px 10px;font-size:14px}
+.term b{font-size:18px;color:#5a2a9a}
+.hafal{background:#fff7d6;border-left:6px solid #f0b400;border-radius:12px;padding:12px 14px}
+.nav{display:flex;gap:10px}.nav button{flex:1}
+.btn{border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:#c2185b;color:#fff}
+.btn.ghost{background:#fff;color:#c2185b;border:2px solid #c2185b}
+.toggle{border:0;background:#7b3fd1;color:#fff;border-radius:12px;padding:6px 12px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;border:2px solid #eed;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:17px;color:#3b2323}
+.opt.sel{border-color:#7b3fd1;background:#f3ebff}
+.opt.ok{border-color:#18a058;background:#e6f8ee}
+.opt.no{border-color:#e23a50;background:#ffe9ec}
+.qtext{font-size:19px}
+.exp{background:#eef6ff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px}
+.bar{height:10px;background:#f4dcd6;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#c2185b}
+.score{font-size:48px;font-weight:800;text-align:center;color:#c2185b;margin:6px 0}
+.center{text-align:center}
+.rev{border-left:5px solid #18a058;padding:6px 10px;margin:10px 0;background:#fafafa;border-radius:8px;font-size:15px}
+.rev.wrong{border-color:#e23a50}
+ul.sum li{margin:6px 0}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer}
+.muted{color:#8a6a6a;font-size:14px}
+</style>
+</head><body>
+<header><button id="back" onclick="history.back()">‹</button><h1 id="title">血液循环</h1></header>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var KEY="b4_";
+var store={get:function(k,d){try{var v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function prepQ(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}
+function stars(n){return n>=3?"⭐⭐⭐":n==2?"⭐⭐☆":n==1?"⭐☆☆":"☆☆☆"}
+function go(h){location.hash=h}
+var N=PAGES.length, BIGN=30, Q=null;
+
+function render(){
+  var h=location.hash.replace("#","")||"home";var p=h.split("/");
+  $("back").style.visibility=(p[0]=="home")?"hidden":"visible";
+  window.scrollTo(0,0);
+  if(p[0]=="list")list();
+  else if(p[0]=="story")story(+p[1]);
+  else if(p[0]=="mini")startMini(+p[1]);
+  else if(p[0]=="big")startBig();
+  else if(p[0]=="flash")flash();
+  else if(p[0]=="sum")summary();
+  else home();
+}
+window.addEventListener("hashchange",render);
+
+function home(){
+  $("title").textContent=CH.zh;
+  var mini=store.get("mini",{}),done=0;PAGES.forEach(function(_,i){if(mini[i]>=2)done++});
+  var best=store.get("best",null),last=store.get("last",0);
+  $("app").innerHTML='<div class="narrow"><div class="hero"><img src="'+CH.hero+'" alt=""></div>'+
+  '<div class="card"><b>Petualangan Eri · '+CH.zh+'</b><br><span class="muted">'+CH.id+' — '+N+' 节故事,每节有小测验;题目全部中文。完全离线。</span>'+
+  '<div class="bar" style="margin-top:10px"><i style="width:'+(done/N*100)+'%"></i></div><span class="muted">已通过 '+done+'/'+N+' 节小测验</span></div>'+
+  '<button class="big" onclick="go(\'story/'+last+'\')">📖 '+(last?"继续阅读":"开始故事")+'<small>'+PAGES[last].zh+' · '+PAGES[last].t+'</small></button>'+
+  '<button class="big b2" onclick="go(\'list\')">🗺️ 目录与小测验<small>Daftar bagian & bintangmu</small></button>'+
+  '<button class="big b4" onclick="go(\'big\')">🏆 大测验<small>'+BIGN+' 道随机题 · 全章'+(best!=null?' · 最高分 '+best:'')+'</small></button>'+
+  '<button class="big b3" onclick="go(\'flash\')">🧠 术语卡片<small>中文 ↔ 拼音 ↔ arti</small></button>'+
+  '<button class="big b5" onclick="go(\'sum\')">📝 本章速记总结</button>'+
+  '<button class="big" style="background:#555" onclick="location.href=\'../index.html\'">📚 全部章节 · Semua bab</button></div>';
+}
+function list(){
+  $("title").textContent="目录 · Daftar";
+  var mini=store.get("mini",{});
+  $("app").innerHTML='<div class="narrow">'+PAGES.map(function(pg,i){return '<button class="chap" onclick="go(\'story/'+i+'\')"><img src="'+pg.img+'"><div><b>'+pg.zh+'</b><br><span class="muted">'+pg.t+'</span></div><span class="s">'+stars(mini[i]||0)+'</span></button>'}).join("")+'</div>';
+}
+function story(i){
+  var pg=PAGES[i];if(!pg){go("home");return}
+  store.set("last",i);
+  var zhOnly=store.get("zhonly",false);
+  $("title").textContent=pg.zh;
+  $("app").innerHTML='<div class="split"><div class="pic" id="pic"><img src="'+pg.img+'" alt=""><div class="pictool"><span>'+(i+1)+' / '+N+'</span><button onclick="$(\'pic\').classList.toggle(\'mini\')">⇕ 图片大小</button></div></div>'+
+  '<div class="'+(zhOnly?"zhonly":"")+'" id="txt"><p class="zh">'+pg.zh+'</p><h2>'+pg.t+'</h2>'+
+  '<p><button class="toggle" onclick="toggleZh()">'+(zhOnly?"显示印尼语解释":"只看中文 (sembunyikan Indonesia)")+'</button></p>'+
+  '<div class="card">'+pg.story.map(function(s){return '<div class="para"><div class="c">'+s[0]+'</div><div class="i">'+s[1]+'</div></div>'}).join("")+'</div>'+
+  '<div class="card"><b>📌 术语 Istilah</b><div class="terms" style="margin-top:8px">'+pg.terms.map(function(t){return '<div class="term"><b>'+t[0]+'</b><br>'+t[1]+'<br><i>'+t[2]+'</i></div>'}).join("")+'</div></div>'+
+  '<div class="hafal"><b>🧠 速记 · Jembatan keledai</b><br>'+pg.hafal+'</div>'+
+  '<button class="big b4" style="margin-top:16px" onclick="go(\'mini/'+i+'\')">✏️ 小测验(3 题)</button>'+
+  '<div class="nav">'+(i>0?'<button class="btn ghost" onclick="go(\'story/'+(i-1)+'\')">‹ 上一节</button>':'')+
+  (i<N-1?'<button class="btn" onclick="go(\'story/'+(i+1)+'\')">下一节 ›</button>':'<button class="btn" onclick="go(\'big\')">🏆 大测验</button>')+'</div></div></div>';
+}
+function toggleZh(){store.set("zhonly",!store.get("zhonly",false));var y=window.scrollY;story(+location.hash.split("/")[1]);window.scrollTo(0,y)}
+
+/* 小测验 */
+function startMini(i){
+  var pg=PAGES[i];if(!pg){go("home");return}
+  Q={page:i,qs:shuffle(pg.quiz).map(prepQ),k:0,right:0,ans:null};
+  $("title").textContent="小测验 · "+pg.zh;
+  drawMini();
+}
+function drawMini(){
+  var q=Q.qs[Q.k];
+  var h='<div class="narrow"><div class="bar"><i style="width:'+(Q.k/Q.qs.length*100)+'%"></i></div><p class="muted">第 '+(Q.k+1)+' 题 / 共 '+Q.qs.length+' 题</p><div class="card qtext"><b>'+q.q+'</b></div>';
+  h+=q.o.map(function(o,j){var c="";if(Q.ans!=null){if(j==q.a)c="ok";else if(j==Q.ans)c="no"}return '<button class="opt '+c+'" onclick="pickMini('+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>'}).join("");
+  if(Q.ans!=null){h+='<div class="exp">'+(Q.ans==q.a?"✅ 正确!":"❌ 错误。正确答案:"+String.fromCharCode(65+q.a)+"。")+'<br><b>解析:</b>'+q.e+'</div><button class="btn" style="width:100%;margin-top:12px" onclick="nextMini()">'+(Q.k<Q.qs.length-1?"下一题 ›":"查看结果")+'</button>'}
+  $("app").innerHTML=h+'</div>';
+}
+function pickMini(j){if(Q.ans!=null)return;Q.ans=j;if(j==Q.qs[Q.k].a)Q.right++;drawMini()}
+function nextMini(){
+  if(Q.k<Q.qs.length-1){Q.k++;Q.ans=null;drawMini();return}
+  var i=Q.page,mini=store.get("mini",{});if((mini[i]||0)<Q.right){mini[i]=Q.right;store.set("mini",mini)}
+  var msg=Q.right==3?"太棒了!全对 🎉 (Sempurna!)":Q.right==2?"不错!再加油 💪 (Bagus!)":"再读一遍故事吧 📖 (Baca lagi ya)";
+  $("app").innerHTML='<div class="narrow"><div class="card center"><p>小测验结果</p><div class="score">'+Q.right+'/3</div><p>'+stars(Q.right)+'</p><p>'+msg+'</p></div>'+
+  '<div class="nav"><button class="btn ghost" onclick="startMini('+i+')">↻ 再做一次</button>'+
+  (i<N-1?'<button class="btn" onclick="go(\'story/'+(i+1)+'\')">下一节 ›</button>':'<button class="btn" onclick="go(\'big\')">🏆 大测验</button>')+'</div>'+
+  '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="go(\'story/'+i+'\')">📖 重读本节</button></div>';
+}
+
+/* 大测验 */
+function startBig(){
+  var pool=BIG.slice();PAGES.forEach(function(pg){pool=pool.concat(pg.quiz)});
+  Q={qs:shuffle(pool).slice(0,BIGN).map(prepQ),k:0,picks:[],t0:Date.now()};
+  $("title").textContent="大测验";
+  drawBig();
+}
+function drawBig(){
+  var q=Q.qs[Q.k],p=Q.picks[Q.k];
+  var answered=Q.picks.filter(function(x){return x!=null}).length;
+  var h='<div class="narrow"><div class="bar"><i style="width:'+(answered/Q.qs.length*100)+'%"></i></div><p class="muted">第 '+(Q.k+1)+' / '+Q.qs.length+' 题 · 已答 '+answered+' · 交卷后出分</p><div class="card qtext"><b>'+q.q+'</b></div>';
+  h+=q.o.map(function(o,j){return '<button class="opt '+(p===j?"sel":"")+'" onclick="pickBig('+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>'}).join("");
+  h+='<div class="nav" style="margin-top:12px">'+(Q.k>0?'<button class="btn ghost" onclick="Q.k--;drawBig()">‹ 上一题</button>':'')+
+  (Q.k<Q.qs.length-1?'<button class="btn" onclick="Q.k++;drawBig()">下一题 ›</button>':'<button class="btn" style="background:#18a058" onclick="finishBig()">交卷 ✔</button>')+'</div></div>';
+  $("app").innerHTML=h;window.scrollTo(0,0);
+}
+function pickBig(j){Q.picks[Q.k]=j;if(Q.k<Q.qs.length-1){Q.k++;}drawBig()}
+function finishBig(){
+  var empty=0;for(var i=0;i<Q.qs.length;i++)if(Q.picks[i]==null)empty++;
+  if(empty&&!confirm("还有 "+empty+" 题未作答,确定交卷吗?"))return;
+  var right=0;Q.qs.forEach(function(q,i){if(Q.picks[i]===q.a)right++});
+  var score=Math.round(right/Q.qs.length*100),best=store.get("best",null);
+  if(best==null||score>best)store.set("best",score);
+  var sec=Math.round((Date.now()-Q.t0)/1000);
+  var msg=score>=90?"优秀!你已掌握本章 🏆":score>=75?"良好!再复习一下错题 👍":score>=60?"及格!看看下面的解析 🙂":"别灰心,再读一遍故事 💪";
+  var h='<div class="narrow"><div class="card center"><p>大测验成绩</p><div class="score">'+score+'</div><p>答对 '+right+' / '+Q.qs.length+' · 用时 '+Math.floor(sec/60)+' 分 '+(sec%60)+' 秒</p><p>'+msg+'</p></div>'+
+  '<div class="nav"><button class="btn ghost" onclick="go(\'home\')">🏠 首页</button><button class="btn" onclick="startBig()">↻ 再来一套</button></div><h2 style="font-size:19px">答案解析</h2>';
+  h+=Q.qs.map(function(q,i){var p=Q.picks[i],ok=p===q.a;return '<div class="rev '+(ok?"":"wrong")+'"><b>'+(i+1)+'. '+q.q+'</b><br>'+(ok?"✅":"❌")+' 你的答案:'+(p==null?"(未作答)":q.o[p])+(ok?"":'<br>✔ 正确答案:<b>'+q.o[q.a]+'</b>')+'<br><span class="muted">'+q.e+'</span></div>'}).join("");
+  $("app").innerHTML=h+'</div>';window.scrollTo(0,0);
+}
+
+/* 术语卡片 */
+var FC=null;
+function flash(){
+  $("title").textContent="术语卡片";
+  var all=[];PAGES.forEach(function(pg){pg.terms.forEach(function(t){all.push(t)})});
+  FC={c:shuffle(all),k:0,open:false};drawFlash();
+}
+function drawFlash(){
+  var t=FC.c[FC.k];
+  $("app").innerHTML='<div class="narrow"><p class="muted center">第 '+(FC.k+1)+' / '+FC.c.length+' 张 · 点击卡片翻面</p>'+
+  '<div class="card flash" onclick="FC.open=!FC.open;drawFlash()">'+(FC.open?'<div><b style="font-size:28px;color:#5a2a9a">'+t[0]+'</b><br>'+t[1]+'<br><span style="color:#a3154b">'+t[2]+'</span></div>':'<b style="font-size:34px;color:#5a2a9a">'+t[0]+'</b>')+'</div>'+
+  '<div class="nav"><button class="btn ghost" onclick="if(FC.k>0){FC.k--;FC.open=false;drawFlash()}">‹</button><button class="btn" onclick="FC.k=(FC.k+1)%FC.c.length;FC.open=false;drawFlash()">›</button></div></div>';
+}
+function summary(){
+  $("title").textContent="本章速记总结";
+  $("app").innerHTML='<div class="narrow"><div class="card"><b>'+CH.zh+' · 速记总结</b><ul class="sum">'+SUMMARY.map(function(s){return '<li>'+s+'</li>'}).join("")+'</ul></div><button class="big b4" onclick="go(\'big\')">🏆 去做大测验</button></div>';
+}
+render();
+</script>
+</body></html>
