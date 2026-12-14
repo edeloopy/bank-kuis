@@ -49,6 +49,7 @@ textarea{width:100%;font:inherit;font-size:.8rem;border:1.5px solid #e2e8f0;bord
 <a class="card" href="fisiologi/"><span class="ic" style="background:linear-gradient(135deg,#4f46e5,#06b6d4)">生</span><span><div class="t">生理学</div><div class="d">Fisiologi</div></span></a>
 <a class="card" href="biokimia/"><span class="ic" style="background:linear-gradient(135deg,#0ea5e9,#22c55e)">化</span><span><div class="t">生物化学</div><div class="d">Biochemistry</div></span></a>
 <a class="card" href="materia-medica/"><span class="ic" style="background:linear-gradient(135deg,#16a34a,#ca8a04)">药</span><span><div class="t">中药学</div><div class="d">Materia Medica</div></span></a>
+<a class="card" href="zhongyao-xiaojie/"><span class="ic" style="background:linear-gradient(135deg,#0d9488,#84cc16)">结</span><span><div class="t">中药学 小结</div><div class="d">Kuis ringkasan per bab (12–23)</div></span></a>
 <a class="card" href="yiguwen/"><span class="ic" style="background:linear-gradient(135deg,#b45309,#dc2626)">文</span><span><div class="t">医古文</div><div class="d">Yiguwen</div></span></a>
 <a class="card" href="hsk5/"><span class="ic" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">学</span><span><div class="t">学中文 · HSK 5</div><div class="d">Aplikasi belajar Mandarin: kosakata, cerita, nada</div></span></a>
 </div>
@@ -56,7 +57,7 @@ textarea{width:100%;font:inherit;font-size:.8rem;border:1.5px solid #e2e8f0;bord
 </div>
 <script>
 const KEY = "bankKuisHistory";
-const SUBJ = {"fisiologi": "生理学 · Fisiologi", "biokimia": "生物化学 · Biochemistry", "materia-medica": "中药学 · Materia Medica", "yiguwen": "医古文 · Yiguwen"};
+const SUBJ = {"fisiologi": "生理学 · Fisiologi", "biokimia": "生物化学 · Biochemistry", "materia-medica": "中药学 · Materia Medica", "zhongyao-xiaojie": "中药学 小结 · Kuis Ringkasan","yiguwen": "医古文 · Yiguwen"};
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
 function dk(d) { const x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
