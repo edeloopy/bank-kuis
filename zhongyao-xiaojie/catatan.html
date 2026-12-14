@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f46e5">
+<title>📒 Catatan · 中药学 小结 · Catatan</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#4f46e5;--accbg:#eef2ff;--mark:#fef08a;--ok:#16a34a;--warnbg:#fff7ed;--warn:#c2410c}
+html.dark{--bg:#0b1020;--card:#141a2e;--ink:#e5e7eb;--mut:#94a3b8;--line:#263052;--acc:#a5b4fc;--accbg:#1e2547;--mark:#854d0e;--ok:#4ade80;--warnbg:#2a1a0e;--warn:#fdba74}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px 2px}
+.back{color:var(--acc);text-decoration:none;font-size:.88rem;font-weight:600}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.band{height:6px;background:linear-gradient(90deg,#f59e0b,#4f46e5)}
+.hin{padding:18px 20px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:1.45rem;margin:4px 0 6px}
+.meta{color:var(--mut);font-size:.88rem}
+.tonight{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accbg);font-size:.92rem}
+.tonight b{color:var(--acc)}
+.tonight a{color:var(--acc);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#4f46e5)}
+.search{width:100%;margin:14px 0 4px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+details.ch[open]{border-color:var(--acc)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.no{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--acc);background:var(--accbg)}
+.tt{font-weight:650;line-height:1.35}.ti{color:var(--mut);font-size:.82rem}
+.st{margin-left:auto;font-size:.75rem;color:var(--mut);text-align:right;white-space:nowrap}
+.st.ok{color:var(--ok);font-weight:700}
+.body{padding:0 16px 16px}
+.gist{margin:0 0 10px;padding:10px 12px;border-left:4px solid #f59e0b;background:var(--accbg);border-radius:0 10px 10px 0;font-weight:600}
+.sec h3{font-size:.98rem;margin:16px 0 6px;color:var(--acc)}
+ul{margin:0;padding-left:20px} li{margin:3px 0} li.d1{margin-left:18px;list-style:circle;font-size:.95em} li.d2{margin-left:36px;list-style:square;font-size:.92em}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+code{font-family:inherit;background:var(--accbg);padding:0 4px;border-radius:4px}
+.tw{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+.warn{margin:8px 0;padding:9px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:.92rem}
+.qas{display:grid;gap:8px}
+.qa{text-align:left;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.qa .q::before{content:"❓ "}
+.qa .a{display:block;margin-top:6px;color:var(--mut);filter:blur(6px);user-select:none;transition:filter .2s}
+.qa.show{border-style:solid;border-color:var(--acc)} .qa.show .a{filter:none;color:var(--ink);user-select:auto}
+.done{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html.dark .done{color:#0b1020}
+.done.ok{background:var(--ok)}
+.num{display:inline-block;min-width:1.6em;margin-right:6px;padding:0 5px;border-radius:6px;background:var(--acc);color:#fff;font-size:.75rem;font-weight:700;text-align:center;line-height:1.6}
+html.dark .num{color:#0b1020}
+.cnt{font-size:.75rem;font-weight:600;color:var(--mut);background:var(--accbg);border-radius:99px;padding:1px 8px;margin-left:4px}
+details.ch.todo summary{opacity:.6}
+.hint{color:var(--mut);font-size:.8rem;text-align:center;margin-top:18px}
+ol.num{margin:0;padding-left:26px} ol.num li{margin:5px 0;list-style:decimal;line-height:1.55} ol.num li::marker{font-weight:700;color:#0d9488}</style>
+<script>if(localStorage.getItem("notesDark")==="1"||(localStorage.getItem("notesDark")===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")</script>
+</head><body><div class="wrap">
+<div class="top"><a class="back" href="./">← 题库 · Kuis 中药学 小结 · Catatan</a><button class="tbtn" id="dark" type="button">🌙 Mode malam</button></div>
+<div class="hero"><div class="band"></div><div class="hin"><div class="eyebrow">笔记 · Catatan review malam</div>
+<h1>中药学 小结 · Catatan</h1><div class="meta">12 bab · ringkasan singkat untuk dibaca tiap malam</div>
+<div class="tonight" id="tonight"></div></div></div>
+<input class="search" id="q" type="search" placeholder="Cari istilah… (中文 / Indonesia)">
+<details class="ch" id="bab12" data-name="第12章 行气药"><summary><span class="no">12</span><span><div class="tt">第12章 行气药</div><div class="ti">Obat penggerak qi</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>理气药小结</h3><ol class="num"><li class="d0"><b>★陈皮</b>：理气健脾（善理肺脾气滞），燥湿化痰（为治湿痰、寒痰要药）。（成熟果皮，陈久者良）</li><li class="d0"><b>▲青皮</b>：疏肝破气（善理肝胆气滞），消积化滞。（幼果或未成熟果皮，其性峻烈，能破气散结）</li><li class="d0"><b>★枳实</b>：破气消积，化痰散痞（药性微寒）</li><li class="d0"><b>★香附</b>：疏肝解郁，调经止痛，理气宽中（气病之总司，女科之主帅。）</li><li class="d0"><b>★木香</b>：行气止痛，健脾消食（为行气止痛之要药，也是治疗湿热泻痢里急后重之要药，生用行气力强，煨用止泻效佳）。</li><li class="d0"><b>▲沉香</b>：行气止痛，温中止呕，纳气平喘（入煎剂后下）</li><li class="d0"><b>√佛手</b>：疏肝理气，和中止痛，燥湿化痰（温而不燥）</li><li class="d0"><b>▲薤白</b>：通阳散结，行气导滞（治胸痹之要药）</li><li class="d0"><b>√乌药</b>：行气止痛，温肾散寒</li><li class="d0"><b>▲川楝子</b>：疏肝泄热，行气止痛，杀虫（性寒，有毒，不宜过量或持续服用）</li><li class="d0"><b>√柿蒂</b>：降逆止呃（善降胃气，为止呃要药）</li><li class="d0"><b>√荔枝核</b>：行气散结，散寒止痛。</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab13" data-name="第13章 消食药"><summary><span class="no">13</span><span><div class="tt">第13章 消食药</div><div class="ti">Obat pencerna makanan</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>消食药小结</h3><ol class="num"><li class="d0"><b>★山楂</b>：消食健胃（善消油腻肉食积滞），行气散瘀，化浊降脂</li><li class="d0"><b>★六神曲</b>：消食和胃（略兼解表之功，外感食滞用之尤宜；丸剂中有金石、贝壳类药物，用以糊丸以助消化）</li><li class="d0"><b>▲鸡内金</b>：健胃消食（能消米面薯芋乳肉各种积滞），涩精止遗，通淋化石。</li><li class="d0"><b>★麦芽</b>：行气消食，健脾开胃（善消淀粉性食积，生用），回乳消胀（炒用）（兼能疏肝解郁）</li><li class="d0"><b>√稻芽</b>：消食和中，健脾开胃（似麦芽）</li><li class="d0"><b>▲莱菔子</b>：消食除胀，降气化痰（既能消食，又能行气、化痰；不宜与人参同用）</li><li class="d0"><b>焦三仙</b>：焦神曲、焦山楂、焦麦芽</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab14" data-name="第14章 泻下药"><summary><span class="no">14</span><span><div class="tt">第14章 泻下药</div><div class="ti">Obat pencahar</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>攻下药小结</h3><ol class="num"><li class="d0"><b>★大黄</b>：泻下攻积（治疗积滞便秘要药，生用，入汤剂后下，或用开水泡服），清热泻火，凉血止血（炒炭），解毒，逐瘀通经（酒制），利湿退黄。</li><li class="d0"><b>★芒硝</b>：泻下攻积，润燥软坚（善治燥屎坚结），清热消肿（冲服）</li><li class="d0"><b>√番泻叶</b>：泻下通便，利水消胀（后下）</li><li class="d0"><b>▲芦荟</b>：泻下通便，清肝泻火，杀虫疗疳。（入丸散服）</li></ol></section><section class="sec"><h3>润下药小结</h3><ol class="num"><li class="d0"><b>▲火麻仁</b>：润肠通便（又能滋养补虚）</li><li class="d0"><b>√郁李仁</b>：润肠通便，下气利水（又能行大肠气滞）</li></ol></section><section class="sec"><h3>峻下逐水药小结</h3><ol class="num"><li class="d0"><b>▲甘遂</b>：泻水逐饮，消肿散结（入丸散，每次0.5-1g；醋制用，减低毒性；反甘草）</li><li class="d0"><b>▲京大戟</b>：泻水逐饮，消肿散结（京大戟泻下逐水力强，红大戟消肿散结力强；煎服1.5-3克，入丸散每次1克；内服醋炙减毒；反甘草）</li><li class="d0"><b>√牵牛子</b>：泻下通便，消痰涤饮，杀虫攻积（黑丑，白丑，二丑；煎服3-6克，入丸散每次1.5-3克，炒用；孕妇禁用；反巴豆）</li><li class="d0"><b>√巴豆霜</b>：峻下冷积，逐水退肿，豁痰利咽；外用蚀疮（内服入丸散0.1-0.3克；反牵牛子）</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab15" data-name="第15章 止血药"><summary><span class="no">15</span><span><div class="tt">第15章 止血药</div><div class="ti">Obat penghenti perdarahan</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>凉血止血药小结</h3><ol class="num"><li class="d0"><b>▲大蓟</b>：凉血止血（尤宜于吐血、咯血及崩漏），散瘀解毒消痈</li><li class="d0"><b>★小蓟</b>：凉血止血（兼能利尿，尤宜于尿血、血淋），散瘀解毒消痈</li><li class="d0"><b>★地榆</b>：凉血止血（具酸味，既能凉血止血，又能收敛止血；尤宜于下焦血热所致的便血、痔血、血痢、崩漏），解毒敛疮（治烫伤要药）</li><li class="d0"><b>▲槐花</b>：凉血止血（尤宜于痔血、便血），清肝泻火。</li><li class="d0"><b>▲侧柏叶</b>：凉血止血（具涩味，既能凉血止血，又能收敛止血），化痰止咳，生发乌发</li><li class="d0"><b>▲白茅根</b>：凉血止血，清热利尿</li><li class="d0"><b>√苎麻根</b>：凉血止血，安胎（热盛胎动不安），清热解毒</li></ol></section><section class="sec"><h3>化瘀止血药小结</h3><ol class="num"><li class="d0"><b>★三七</b>：散瘀止血（各种内外出血证，尤宜于有瘀血者；止血而不留瘀，化瘀而不伤正），消肿定痛（为伤科要药）</li><li class="d0"><b>★茜草</b>：凉血化瘀止血（既能凉血、活血，又能止血），通经</li><li class="d0"><b>▲蒲黄</b>：化瘀止血，利尿通淋（血淋）。（药用花粉，包煎）</li></ol></section><section class="sec"><h3>收敛止血药小结</h3><ol class="num"><li class="d0"><b>★白及</b>：收敛止血（为收敛止血要药，可用于多种出血病证，尤宜于肺、胃出血），消肿生肌</li><li class="d0"><b>√仙鹤草</b>：收敛止血（性质平和，出血证无论属寒属热均可；又名脱力草），补虚，止痢，截疟，解毒。</li><li class="d0"><b>√棕榈炭</b>：收敛止血</li></ol></section><section class="sec"><h3>温经止血药小结</h3><ol class="num"><li class="d0"><b>★艾叶</b>：温经止血（治疗虚寒性出血，尤宜于崩漏），散寒止痛，调经安胎（下焦虚寒，胎漏下血，胎动不安）；外用祛湿止痒</li><li class="d0"><b>√炮姜</b>：温经止血（脾阳虚、脾不统血之出血证；炒炭用），温中止痛</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab16" data-name="第16章 活血化瘀药"><summary><span class="no">16</span><span><div class="tt">第16章 活血化瘀药</div><div class="ti">Obat pelancar darah</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>活血止痛药小结</h3><ol class="num"><li class="d0"><b>★川芎</b>：活血行气（为血中气药；能上行头目，下调经水，中开郁结；为妇科活血调经要药），祛风止痛（头痛不离川芎）</li><li class="d0"><b>★延胡索</b>：活血，行气，止痛（能行血中气滞，气中血滞，专治一身上下诸痛，多醋制后用）</li><li class="d0"><b>★郁金</b>：活血止痛，行气解郁，清心凉血，利胆退黄。</li><li class="d0"><b>▲姜黄</b>：活血行气，通经止痛（长于行肢臂而除痹痛）</li><li class="d0"><b>▲乳香</b>：活血（行气）定痛（为外伤科要药），消肿生肌</li><li class="d0"><b>√没药</b>：活血（行气）止痛，消肿生肌（乳香偏于行气，伸筋；没药偏于散血化瘀）</li></ol></section><section class="sec"><h3>活血调经药小结</h3><ol class="num"><li class="d0"><b>★丹参</b>：活血祛瘀，通经止痛（为妇科要药；“一味丹参散，功同四物汤”），凉血消痈，清心除烦</li><li class="d0"><b>★红花</b>：活血通经，散瘀止痛</li><li class="d0"><b>★桃仁</b>：活血祛瘀（活血作用强；又能治疗肺痈、肠痈），润肠通便，止咳平喘</li><li class="d0"><b>★益母草</b>：活血调经（为妇科经产要药），利尿消肿，清热解毒</li><li class="d0"><b>★牛膝</b>：逐瘀通经，补肝肾，强筋骨，利尿通淋，引血下行。（性善下行。怀牛膝偏于补肝肾，强筋骨，川牛膝偏于活血祛瘀）</li><li class="d0"><b>▲鸡血藤</b>：活血补血，调经止痛，舒筋活络（既能活血，又能补血）</li><li class="d0"><b>√五灵脂</b>：活血止痛，化瘀止血。（包煎）</li></ol></section><section class="sec"><h3>活血疗伤药小结</h3><ol class="num"><li class="d0"><b>√土鳖虫</b>：破血逐瘀，续筋接骨</li><li class="d0"><b>√自然铜</b>：散瘀止痛，续筋接骨（尤长于促进骨折的愈合，为伤科续筋接骨要药）</li><li class="d0"><b>√苏木</b>：活血祛瘀，消肿止痛</li><li class="d0"><b>√血竭</b>：活血定痛，化瘀止血，生肌敛疮</li><li class="d0"><b>√骨碎补</b>：活血疗伤止痛，补肾强骨；外用消风祛斑</li></ol></section><section class="sec"><h3>破血消癥药小结</h3><ol class="num"><li class="d0"><b>★水蛭</b>：破血通经，逐瘀消癥</li><li class="d0"><b>★莪术</b>：破血行气，消积止痛</li><li class="d0"><b>√三棱</b>：破血行气，消积止痛（三棱偏于破血，莪术偏于破气）</li><li class="d0"><b>√穿山甲</b>：破血消癥，通经下乳，消肿排脓，搜风通络</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab17" data-name="第17章 化痰药"><summary><span class="no">17</span><span><div class="tt">第17章 化痰药</div><div class="ti">Obat peluruh dahak</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>功效归纳</h3><ol class="num"><li class="d0"><b>祛风痰</b>：天南星，白附子</li><li class="d0"><b>降肺气，降胃气</b>：旋覆花</li><li class="d0"><b>止呕</b>：半夏、旋覆花、竹茹</li><li class="d0"><b>软坚散结</b>：海藻、昆布</li><li class="d0"><b>善祛“皮里膜外之痰”</b>：芥子</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab18" data-name="第18章 止咳平喘药"><summary><span class="no">18</span><span><div class="tt">第18章 止咳平喘药</div><div class="ti">Obat batuk &amp; sesak</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>功效归纳</h3><ol class="num"><li class="d0"><b>降气化痰</b>：紫苏子、紫菀、款冬花</li><li class="d0"><b>润肠通便</b>：苦杏仁、紫苏子</li><li class="d0"><b>润肺</b>：川贝母、瓜蒌、百部、紫菀、款冬花</li><li class="d0"><b>止呕</b>：竹茹、枇杷叶</li><li class="d0"><b>泻肺平喘</b>：桑白皮、葶苈子</li><li class="d0"><b>敛肺定喘</b>：白果</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab19" data-name="第19章 安神药"><summary><span class="no">19</span><span><div class="tt">第19章 安神药</div><div class="ti">Obat penenang</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>要点</h3><ol class="num"><li class="d0"><b>重镇清心</b>：朱砂</li><li class="d0"><b>镇惊安神，平肝潜阳</b>：磁石、龙骨</li><li class="d0"><b>不入煎剂</b>：朱砂</li><li class="d0"><b>先煎</b>：生龙骨、生磁石</li><li class="d0"><b>有毒</b>：朱砂0.1-0.5g，入丸散</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab20" data-name="第20章 平肝息风药"><summary><span class="no">20</span><span><div class="tt">第20章 平肝息风药</div><div class="ti">Obat penenang hati &amp; angin</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>本节要点</h3><ol class="num"><li class="d0"><b>眩晕要药</b>：天麻</li><li class="d0"><b>平肝疏肝</b>：蒺藜</li><li class="d0"><b>明目</b>：石决明、蒺藜、羚羊角</li><li class="d0"><b>清热解毒</b>：羚羊角、牛黄</li><li class="d0"><b>平肝</b>：石决明、牡蛎、赭石、羚羊角、钩藤、天麻</li><li class="d0"><b>息风</b>：牛黄、地龙、全蝎、蜈蚣、僵蚕、羚羊角、钩藤、天麻</li><li class="d0"><b>既可平肝又可息风</b>：羚羊角、钩藤、天麻</li><li class="d0">注意其他章节有平肝、息风作用的药物。</li><li class="d0"><b>牛黄</b>：0.15-0.35g，入丸散</li><li class="d0"><b>钩藤</b>：不宜久煎</li><li class="d0"><b>羚羊角</b>：0.3-0.6g，研粉</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab21" data-name="第21章 开窍药"><summary><span class="no">21</span><span><div class="tt">第21章 开窍药</div><div class="ti">Obat pembuka kesadaran</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>重点（PDF 无小结，摘自本章笔记）</h3><ol class="num"><li class="d0"><b>定义</b>：以开窍醒神为主要功效，治疗闭证神昏的药物。</li><li class="d0"><b>使用注意</b>：只宜闭证，脱证不宜；中病即止，不可久用；不入煎剂，多入丸散；大多孕妇慎用或忌用。</li><li class="d0"><b>★麝香</b>：开窍醒神（醒神回苏要药，热闭寒闭均可），活血通经，消肿止痛；入丸散0.03–0.1g；孕妇忌用。</li><li class="d0"><b>▲冰片</b>：开窍醒神（凉开，宜热闭，常与麝香同用），清热止痛（五官科、皮肤科常用，多外用）；0.15–0.3g。</li><li class="d0"><b>√苏合香</b>：开窍醒神（温开，寒闭神昏），辟秽，止痛；0.3–1g。</li><li class="d0"><b>★石菖蒲</b>：开窍豁痰（痰浊蒙蔽清窍），醒神益智，化湿和胃；开窍药中可煎服，3–10g。</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab22" data-name="第22章 补虚药"><summary><span class="no">22</span><span><div class="tt">第22章 补虚药</div><div class="ti">Obat tonik</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>补气药小结</h3><ol class="num"><li class="d0">多味甘；多归脾、肺经。</li><li class="d0"><b>大补元气，挽救虚脱</b>：人参</li><li class="d0"><b>补气升阳</b>：黄芪</li><li class="d0"><b>补脾肺肾</b>：山药</li><li class="d0"><b>补气安胎</b>：白术</li><li class="d0"><b>气阴双补</b>：西洋参、山药</li><li class="d0"><b>养血安神，治脏躁证</b>：大枣</li><li class="d0"><b>补益心气，治心动悸，脉结代</b>：甘草</li><li class="d0"><b>用量用法</b>：人参大补元气，15~30g；煎服，宜文火另煎兑服</li><li class="d0"><b>使用注意</b>：参类药与藜芦相反。甘草易助湿生满，湿盛胀满、浮肿者忌用。不宜与藻、戟、遂、芫同用。</li></ol></section><section class="sec"><h3>补阴药 本节要点</h3><ol class="num"><li class="d0"><b>清心安神</b>：麦冬、百合</li><li class="d0"><b>补脾肺肾、气阴双补</b>：黄精（山药）</li><li class="d0"><b>补肝肾、明目</b>：枸杞子、女贞子</li><li class="d0"><b>滋阴潜阳</b>：龟甲、鳖甲</li><li class="d0"><b>治阴虚外感</b>：玉竹</li><li class="d0"><b>别名</b>：玉竹（葳蕤）</li><li class="d0"><b>用法</b>：生龟甲、生鳖甲（先煎）</li></ol></section><section class="sec"><h3>补阳药 本节要点</h3><ol class="num"><li class="d0"><b>血肉有情之品</b>：鹿茸，紫河车、蛤蚧、冬虫夏草</li><li class="d0"><b>平补阴阳，明目</b>：菟丝子、沙苑子</li><li class="d0"><b>摄唾要药</b>：益智</li><li class="d0"><b>补肾阳、润肠燥</b>：肉苁蓉</li><li class="d0"><b>补肝肾安胎</b>：杜仲、续断（止血）、菟丝子</li><li class="d0"><b>肾虚腰痛要药</b>：杜仲</li><li class="d0"><b>治肾虚喘促</b>：补骨脂、冬虫夏草、紫河车、蛤蚧</li><li class="d0"><b>止泻</b>：补骨脂、益智、菟丝子</li><li class="d0"><b>不入煎剂</b>：鹿茸</li><li class="d0"><b>别名</b>：淫羊藿（仙灵脾）；补骨脂（破故纸）；沙苑子（沙苑蒺藜、潼蒺藜）</li></ol></section><button class="done" type="button"></button></div></details><details class="ch" id="bab23" data-name="第23章 收涩药"><summary><span class="no">23</span><span><div class="tt">第23章 收涩药</div><div class="ti">Obat pengikat</div></span><span class="st"></span></summary><div class="body"><section class="sec"><h3>要点</h3><ol class="num"><li class="d0"><b>主治证</b>：大汗不止：山茱萸20～30g；蛔厥腹痛：乌梅</li><li class="d0"><b>功效</b>：温中行气：肉豆蔻；平补阴阳：山茱萸</li><li class="d0"><b>入药部位</b>：卵鞘：桑螵蛸；虫瘿：五倍子</li><li class="d0"><b>别名</b>：山茱萸：枣皮；诃子：诃黎勒；海螵蛸：乌贼骨</li></ol></section><button class="done" type="button"></button></div></details>
+<div class="hint">Ketuk ❓ untuk melihat jawaban · progres review tersimpan di perangkat ini</div>
+</div>
+<script>
+const KEY="bankKuisNotes", SUBJ="zhongyao-xiaojie";
+const today=()=>new Date().toLocaleDateString("sv");
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}};
+const save=s=>localStorage.setItem(KEY,JSON.stringify(s));
+function days(d){return Math.round((new Date(today())-new Date(d))/864e5)}
+function paint(){
+  const s=load(), mine=s[SUBJ]||{};
+  const all=[...document.querySelectorAll("details.ch")], chs=all.filter(c=>!c.classList.contains("todo"));
+  all.filter(c=>c.classList.contains("todo")).forEach(c=>{const st=c.querySelector(".st");st.textContent="🔒 belum dipelajari";st.className="st";});
+  chs.forEach(c=>{
+    const d=mine[c.id], st=c.querySelector(".st"), b=c.querySelector(".done");
+    if(!d){st.textContent="belum direview";st.className="st";}
+    else if(d===today()){st.textContent="✓ malam ini";st.className="st ok";}
+    else{const n=days(d);st.textContent=n+" hari lalu";st.className="st";}
+    b.textContent=d===today()?"✓ Sudah direview malam ini":"Tandai sudah direview malam ini";
+    b.classList.toggle("ok",d===today());
+  });
+  const doneToday=chs.filter(c=>mine[c.id]===today()).length;
+  const order=chs.slice().sort((a,b)=>(mine[a.id]||"0000").localeCompare(mine[b.id]||"0000"));
+  const pick=order.filter(c=>mine[c.id]!==today()).slice(0,2);
+  const reviewed=chs.filter(c=>mine[c.id]).length;
+  const t=document.getElementById("tonight");
+  t.innerHTML=(pick.length?"🌙 <b>Saran malam ini:</b> "+pick.map(c=>'<a href="#'+c.id+'" data-go="'+c.id+'">'+c.dataset.name+'</a>').join(" · "):"🎉 <b>Semua bab sudah direview malam ini.</b>")+
+   "<br>"+(all.length>chs.length?"Sudah dipelajari di kelas: "+chs.length+"/"+all.length+" bab · ":"")+"Malam ini: "+doneToday+" bab · Pernah direview: "+reviewed+"/"+chs.length+' bab<div class="bar"><i style="width:'+Math.round(reviewed/Math.max(chs.length,1)*100)+'%"></i></div>';
+  t.querySelectorAll("a[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const c=document.getElementById(a.dataset.go);c.open=true;c.scrollIntoView({behavior:"smooth"})});
+}
+document.querySelectorAll(".done").forEach(b=>b.onclick=()=>{
+  const c=b.closest("details"), s=load(), m=s[SUBJ]=s[SUBJ]||{}, p=c.id+"_prev";
+  if(m[c.id]===today()){if(m[p])m[c.id]=m[p];else delete m[c.id];delete m[p];}
+  else{if(m[c.id])m[p]=m[c.id];m[c.id]=today();}
+  save(s);paint();
+});
+document.querySelectorAll(".qa").forEach(b=>b.onclick=()=>b.classList.toggle("show"));
+document.getElementById("dark").onclick=()=>{const on=document.documentElement.classList.toggle("dark");localStorage.setItem("notesDark",on?"1":"0")};
+document.getElementById("q").oninput=e=>{
+  const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll("details.ch").forEach(c=>{
+    const hit=!v||c.textContent.toLowerCase().includes(v);
+    c.style.display=hit?"":"none"; if(v&&hit)c.open=true;
+  });
+};
+if(location.hash){const c=document.querySelector(location.hash);if(c&&c.tagName==="DETAILS")c.open=true}
+paint();
+</script>
+<script>const CARDS={"bab12": [], "bab13": [], "bab14": [], "bab15": [], "bab16": [], "bab17": [], "bab18": [], "bab19": [], "bab20": [], "bab21": [], "bab22": [], "bab23": []};</script>
+<style>
+.drill{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.drill+.done{margin-top:8px}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dbar button{flex:1 1 180px;padding:10px 12px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html.dark .dbar button{color:#0b1020}
+.dbar button.alt{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+#dov{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px}
+#dov.on{display:flex}
+.dcard{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:.82rem;gap:8px}
+.dhead button{border:0;background:transparent;color:var(--mut);font-size:1.3rem;cursor:pointer}
+.dprog{height:6px;border-radius:99px;background:var(--line);margin:8px 0 14px;overflow:hidden}.dprog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.dfront{font-size:1.35rem;font-weight:700;line-height:1.45;text-align:center;padding:18px 6px;min-height:90px;display:grid;place-items:center}
+.dback{border-top:1px dashed var(--line);padding-top:12px;font-size:1rem;line-height:1.6;display:none}
+.dback.on{display:block}
+.dbtns{display:flex;gap:10px;margin-top:16px}
+.dbtns button{flex:1;padding:13px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.b-show{background:var(--acc);color:#fff}.b-bad{background:#fee2e2;color:#b91c1c}.b-ok{background:#dcfce7;color:#15803d}
+html.dark .b-show{color:#0b1020}html.dark .b-bad{background:#450a0a;color:#fca5a5}html.dark .b-ok{background:#052e16;color:#86efac}
+.dsum{text-align:center;padding:10px 0}.dsum b{font-size:2rem;display:block}
+.dkey{color:var(--mut);font-size:.75rem;text-align:center;margin-top:10px}
+ol.num{margin:0;padding-left:26px} ol.num li{margin:5px 0;list-style:decimal;line-height:1.55} ol.num li::marker{font-weight:700;color:#0d9488}</style>
+<div id="dov"><div class="dcard"><div class="dhead"><span id="dlbl"></span><span id="dcnt"></span><button id="dx" type="button" aria-label="Tutup">✕</button></div>
+<div class="dprog"><i id="dpi"></i></div><div id="dbody"></div></div></div>
+<script>
+const DK="bankKuisDrill";
+const dload=()=>{try{return JSON.parse(localStorage.getItem(DK)||"{}")}catch(e){return {}}};
+const learnedIds=()=>[...document.querySelectorAll("details.ch:not(.todo)")].map(c=>c.id);
+function allCards(ids){return ids.flatMap(id=>(CARDS[id]||[]).map((c,i)=>({id:id+":"+i,ch:id,f:c[0],b:c[1]})))}
+function isWeak(st){return st&&st.w>0&&(st.s||0)<2}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let Q=[],cur=null,S0={},total=0;
+function startDrill(list,label,chId){
+  if(!list.length){alert("Tidak ada kartu di sini 🎉");return}
+  Q=shuffle(list.slice());total=Q.length;S0={ok:0,bad:0,label,chId,seen:new Set()};
+  document.getElementById("dlbl").textContent=label;document.getElementById("dov").classList.add("on");show();
+}
+function show(){
+  const pi=document.getElementById("dpi"),cnt=document.getElementById("dcnt"),body=document.getElementById("dbody");
+  pi.style.width=Math.round(S0.seen.size/total*100)+"%";cnt.textContent=S0.seen.size+"/"+total;
+  if(!Q.length){return finish()}
+  cur=Q.shift();
+  body.innerHTML='<div class="dfront">'+cur.f+'</div><div class="dback" id="dbk">'+cur.b+'</div><div class="dbtns" id="dbt"><button class="b-show" type="button">Lihat jawaban</button></div><div class="dkey">Ingat dulu jawabannya di kepala, baru buka.</div>';
+  body.querySelector(".b-show").onclick=reveal;
+}
+function reveal(){
+  document.getElementById("dbk").classList.add("on");
+  const bt=document.getElementById("dbt");
+  bt.innerHTML='<button class="b-bad" type="button">😕 Lupa</button><button class="b-ok" type="button">🙂 Ingat</button>';
+  bt.querySelector(".b-bad").onclick=()=>grade(false);bt.querySelector(".b-ok").onclick=()=>grade(true);
+}
+function grade(ok){
+  const all=dload(),m=all[SUBJ]=all[SUBJ]||{},st=m[cur.id]=m[cur.id]||{w:0,r:0,s:0};
+  if(ok){st.r++;st.s=(st.s||0)+1;S0.ok++;S0.seen.add(cur.id)}
+  else{st.w++;st.s=0;S0.bad++;Q.splice(Math.min(3,Q.length),0,cur)}
+  st.t=today();localStorage.setItem(DK,JSON.stringify(all));show();
+}
+function finish(){
+  if(S0.chId){const s=load(),m=s[SUBJ]=s[SUBJ]||{};if(m[S0.chId]!==today()){if(m[S0.chId])m[S0.chId+"_prev"]=m[S0.chId];m[S0.chId]=today();save(s)}paint()}
+  const body=document.getElementById("dbody");
+  body.innerHTML='<div class="dsum"><b>🎉 Selesai!</b>'+total+' kartu · salah '+S0.bad+'× sebelum hafal'+(S0.chId?'<br>Bab ini otomatis ditandai sudah direview malam ini.':'')+'</div><div class="dbtns"><button class="b-show" type="button">Tutup</button></div>';
+  body.querySelector("button").onclick=closeDrill;drillBar();
+}
+function closeDrill(){document.getElementById("dov").classList.remove("on");drillBar()}
+document.getElementById("dx").onclick=closeDrill;
+document.addEventListener("keydown",e=>{if(!document.getElementById("dov").classList.contains("on"))return;
+  if(e.key==="Escape")closeDrill();else if(e.key===" "||e.key==="Enter"){const b=document.querySelector("#dbt .b-show");if(b){e.preventDefault();b.click()}}
+  else if(e.key==="1"){const b=document.querySelector("#dbt .b-bad");if(b)b.click()}else if(e.key==="2"){const b=document.querySelector("#dbt .b-ok");if(b)b.click()}});
+document.querySelectorAll("button.drill").forEach(b=>b.onclick=()=>{const c=b.closest("details");startDrill(allCards([c.id]),c.dataset.name,c.id)});
+function drillBar(){
+  const st=(dload()[SUBJ])||{},ids=learnedIds(),cards=allCards(ids),weak=cards.filter(c=>isWeak(st[c.id]));
+  let bar=document.getElementById("dbar");
+  if(!bar){bar=document.createElement("div");bar.id="dbar";bar.className="dbar";document.getElementById("tonight").after(bar)}
+  bar.innerHTML='<button type="button" id="dw">🃏 Kartu lemah ('+weak.length+')</button><button type="button" class="alt" id="dr">🎲 20 kartu acak</button>';
+  document.getElementById("dw").onclick=()=>startDrill(weak,"Kartu lemah");
+  document.getElementById("dr").onclick=()=>startDrill(shuffle(cards.slice()).slice(0,20),"20 kartu acak");
+}
+drillBar();
+</script></body></html>
