@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hafal 50 Obat Kunci 中药学</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2b2118;--muted:#7a6a58;--acc:#8b3a1e;--acc2:#c98a2b;--ok:#2e7d32;--bad:#c62828;--line:#e6d8c3;--soft:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.top{position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+header{background:#6b3a1f;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:17px}
+#hdrProg{font-size:13px;background:rgba(255,255,255,.15);padding:3px 10px;border-radius:20px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#f1e6d4}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:920px;margin:0 auto;padding:14px 14px 60px}
+h2{color:var(--acc);font-size:19px;margin:22px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{margin:6px 0;font-size:16px}
+.tip{background:var(--soft);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type=text],select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+input[type=text]{flex:1;min-width:200px}
+.btn{border:none;background:var(--acc);color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.mid{background:#b7791f}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.num{background:var(--acc);color:#fff;border-radius:6px;padding:0 7px;font-size:13px}
+.hz{font-size:24px;font-weight:700;color:var(--acc)}
+.py{color:var(--muted);font-size:14px}
+.spk{border:none;background:none;cursor:pointer;font-size:17px;padding:0 4px}
+.lvl{margin-left:auto;font-size:13px;color:var(--acc2);white-space:nowrap}
+.fld{display:flex;gap:8px;margin:4px 0;align-items:flex-start}
+.lab{flex:0 0 42px;font-size:12px;font-weight:700;color:#fff;background:var(--acc2);border-radius:5px;text-align:center;padding:2px 0;margin-top:3px}
+.lab.z{background:#6d8b3a}.lab.f{background:#777}
+.val{flex:1}
+.mn{background:#fffbea;border:1px dashed var(--acc2);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:15px}
+.hid .val,.hid .mn{filter:blur(7px);cursor:pointer;user-select:none}
+.hid .show .val,.hid .mn.show{filter:none}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px}
+.chain span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.fc{background:#fff;border:2px solid var(--acc2);border-radius:16px;padding:22px 18px;min-height:220px;text-align:center}
+.fc .big{font-size:42px;font-weight:700;color:var(--acc)}
+.fc .q{font-size:20px;margin:10px 0}
+.fc .back{text-align:left;margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.boxes{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
+.boxes div{flex:1;min-width:52px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}
+.boxes b{display:block;font-size:18px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:7px 0;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--acc2)}
+.opt.sel{border-color:var(--acc);background:#fdf0e6}
+.opt.right{border-color:var(--ok);background:#e8f5e9}
+.opt.wrong{border-color:var(--bad);background:#ffebee}
+.opt .L{display:inline-block;width:24px;font-weight:700;color:var(--muted)}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.qmeta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.qtext{font-size:18px;margin:8px 0 6px}
+.qtext .big{font-size:30px;font-weight:700;color:var(--acc)}
+.exp{margin-top:12px;background:#f7f3ec;border-radius:10px;padding:10px 12px;font-size:15px}
+.exp .good{color:var(--ok);font-weight:700}.exp .no{color:var(--bad);font-weight:700}
+.bar{height:10px;background:#eee;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--ok))}
+.prow{display:grid;grid-template-columns:150px 1fr 50px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#f1e6d4}
+.small{font-size:13px;color:var(--muted)}
+.ans{display:none;margin-top:8px}
+.ans.on{display:block}
+.chk label{display:inline-block;margin:4px 12px 4px 0;font-size:15px}
+.tag{display:inline-block;background:#f1e6d4;border-radius:5px;padding:0 6px;font-size:13px;margin-right:4px}
+@media(max-width:560px){.fc .big{font-size:36px}.prow{grid-template-columns:110px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="top">
+<header><h1><a href="../" style="color:#fff;text-decoration:none;opacity:.85;margin-right:6px">←</a>🌿 Hafal 50 Obat Kunci 中药学</h1><span id="hdrProg"></span></header>
+<nav id="nav">
+<button data-t="learn" class="on">📖 Pelajari</button>
+<button data-t="fc">🃏 Flashcard</button>
+<button data-t="quiz">✅ Kuis</button>
+<button data-t="pair">🔀 Obat Mirip</button>
+<button data-t="big">🎯 Soal Besar</button>
+<button data-t="prog">📊 Progres</button>
+</nav>
+</div>
+<main id="view"></main>
+
+<script>
+/* ===== DATA: isi 功效/主治/⚑ mengikuti PDF "50味重点药_功效主治_知源中医" ===== */
+const CATS=['理气药','消食药','止血药','活血化瘀药','化痰止咳平喘药','安神药','平肝息风药','开窍药','补虚药','收涩药'];
+const CATID={'理气药':'Qi','消食药':'Makan','止血药':'Darah stop','活血化瘀药':'Darah jalan','化痰止咳平喘药':'Dahak','安神药':'Tidur','平肝息风药':'Angin','开窍药':'Sadar','补虚药':'Isi (tonik)','收涩药':'Tahan'};
+const D=[
+{c:'理气药',h:'香附',p:'xiāng fù',g:['疏肝解郁','理气宽中','调经止痛'],z:'肝郁气滞胁痛、腹痛；月经不调，痛经，乳房胀痛；气滞腹痛',f:'6–10 g；醋制增强疏肝止痛',k:'肝郁气滞，乳房胀痛，月经不调',
+ m:"香附 = “panglima obat wanita” (女科主帅). Urutan 3 lantai: HATI lega (疏肝解郁) → PERUT longgar (理气宽中) → HAID lancar (调经止痛). Bayangkan wanita galau, payudara kencang, haid nyeri → 香附. Pakai cuka (醋制) → nyeri cepat hilang."},
+{c:'理气药',h:'枳实',p:'zhǐ shí',g:['破气消积','化痰散痞'],z:'胃肠积滞，湿热泻痢；胸痹，结胸；气滞胸胁疼痛；产后腹痛',f:'3–10 g；孕妇慎用',k:'胃肠积滞，湿热泻痢；产后腹痛',
+ m:"枳实 = jeruk muda yang keras, “buldoser qi”. Kata kunci 破 (menghancurkan): 破气消积 untuk tumpukan di USUS (积滞, 湿热泻痢), 化痰散痞 untuk sumbatan di DADA (胸痹, 结胸). Terlalu keras → hamil hati-hati (慎)."},
+{c:'理气药',h:'木香',p:'mù xiāng',g:['行气止痛','健脾消食'],z:'胸胁胀满，脘腹胀痛；呕吐泄泻，泻痢里急后重',f:'3–6 g；煨木香止泻',k:'泻痢里急后重',
+ m:"木香 = “kayu wangi” penjaga perut: 行气止痛 + 健脾消食. Gambaran khas: perut melilit, ingin BAB terus tapi tak tuntas (泻痢里急后重). Dipanggang (煨木香) → khusus 止泻."},
+{c:'消食药',h:'山楂',p:'shān zhā',g:['消食健胃','行气散瘀','化浊降脂'],z:'肉食积滞，泻痢腹痛，疝气痛；瘀阻胸腹痛，痛经',f:'9–12 g；焦山楂：肉食积滞、泻痢不爽',k:'肉食积滞，疝气痛',
+ m:"山楂 = buah merah asam, pencuci mulut setelah makan sate. Rumus 3D: DAGING (肉食积滞) – DARAH (行气散瘀: 痛经, nyeri dada-perut) – lemak (化浊降脂). Disangrai (焦山楂) → daging & diare tak tuntas."},
+{c:'消食药',h:'神曲',p:'shén qū',a:'六神曲',g:['健脾和胃','消食调中'],z:'脾胃虚弱，饮食停滞，胸痞腹胀，小儿食积',f:'甘辛温；哺乳期慎用 (situs tidak mencantumkan dosis)',k:'脾胃虚弱，饮食停滞，小儿食积',
+ m:"神曲 = “ragi ajaib” (曲 = ragi fermentasi). Ragi membuat perut lemah kuat lagi: 健脾和胃 + 消食调中. Kunci: anak kekenyangan (小儿食积). Beda: 山楂 = daging & darah; 神曲 = perut lemah."},
+{c:'止血药',h:'大蓟',p:'dà jì',g:['凉血止血','散瘀解毒消痈'],z:'血热出血（吐、衄、尿血、崩漏）；肠痈、肺痈、痈肿疮毒',f:'9–15 g',k:'血热出血 + 肠痈、肺痈',
+ m:"Kembar 大蓟–小蓟: 功效 SAMA PERSIS (凉血止血，散瘀解毒消痈). 大 = BESAR → bisul besar di organ dalam: 肠痈, 肺痈."},
+{c:'止血药',h:'小蓟',p:'xiǎo jì',g:['凉血止血','散瘀解毒消痈'],z:'血热吐衄、尿血、崩漏；痈肿疮毒',f:'5–12 g，鲜品 30–60 g',k:'血热尿血（鲜品可用 30–60 g）',
+ m:"小 = KECIL → 小便! 小蓟 khas untuk kencing berdarah (尿血). Segar boleh dosis besar: 30–60 g."},
+{c:'止血药',h:'三七',p:'sān qī',g:['散瘀止血','消肿定痛'],z:'各种内外出血；跌打损伤，瘀血肿痛',f:'3–9 g；研粉吞服 1–3 g；孕妇慎用',k:'各种内外出血，跌打损伤瘀血肿痛',
+ m:"三七 = “plester ajaib” para pendekar: menghentikan darah TANPA meninggalkan bekuan (散瘀止血). Jatuh, memar, bengkak → 三七 (消肿定痛). Bubuk 1–3 g ditelan. Hamil hati-hati."},
+{c:'止血药',h:'茜草',p:'qiàn cǎo',g:['凉血','祛瘀','止血','通经'],z:'血热出血；血瘀经闭；跌打损伤；风湿痹痛',f:'6–10 g',k:'血热出血 + 血瘀经闭',
+ m:"茜草 = akar pewarna MERAH → urusannya darah. 4 kata berurutan: 凉 – 祛瘀 – 止 – 通经 = “dingin, bersih, stop, lancar”. Bisa menghentikan perdarahan panas sekaligus melancarkan haid macet."},
+{c:'止血药',h:'白及',p:'bái jí',g:['收敛止血','消肿生肌'],z:'出血证（肺胃出血）；痈肿疮疡，手足皲裂，水火烫伤',f:'反乌头',k:'肺胃出血；手足皲裂，水火烫伤',
+ m:"白及 = “lem putih”. Lengket → menutup luka: 收敛止血 (paru & lambung berdarah) + 消肿生肌 (tumbuh daging baru): kulit tangan-kaki pecah, luka bakar. 十八反: 白及 反乌头."},
+{c:'止血药',h:'艾叶',p:'ài yè',g:['温经止血','散寒止痛','调经','安胎','祛湿止痒'],gt:'温经止血，散寒止痛，调经，安胎；外用祛湿止痒',z:'吐衄、咯血、便血、崩漏，妊娠下血；月经不调，痛经，胎动不安；心腹冷痛；泄泻久痢；带下，湿疹，疥癣',f:'3–9 g；有小毒；温经止血宜炒炭',k:'妊娠下血，胎动不安，心腹冷痛',
+ m:"艾叶 = daun moxa (dibakar untuk menghangatkan). Rumus 4H: Hangat-stop-darah (温经止血) – Hangat-usir-dingin (散寒止痛) – Haid (调经) – Hamil (安胎). Dibakar jadi arang (炒炭) untuk stop darah. Ada 小毒."},
+{c:'活血化瘀药',h:'川芎',p:'chuān xiōng',g:['活血行气','祛风止痛'],z:'胸痹心痛，胁痛，跌仆肿痛；月经不调，经闭痛经，产后瘀痛；头痛；风湿痹痛',f:'3–10 g；孕妇忌用',k:'头痛 + 经闭痛经 + 胸痹心痛',
+ m:"川芎 = “obat darah yang bisa terbang” (血中气药): 活血行气, naik ke KEPALA → 祛风止痛. Hafalan wajib: 头痛不离川芎 (sakit kepala, jangan lupa 川芎). Hamil 忌用."},
+{c:'活血化瘀药',h:'延胡索',p:'yán hú suǒ',g:['活血','行气','止痛'],z:'气血瘀滞诸痛（胸胁脘腹、经痛、跌扑）',f:'3–10 g；研末 1.5–3 g；醋制',k:'气血瘀滞诸痛',
+ m:"延胡索 = “pereda nyeri serba bisa”. Fungsinya cuma 3 kata: 活血，行气，止痛 → semua nyeri (诸痛): dada, perut, haid, memar. Diolah cuka, bubuk 1.5–3 g."},
+{c:'活血化瘀药',h:'郁金',p:'yù jīn',g:['活血止痛','行气解郁','清心凉血','利胆退黄'],z:'气滞血瘀痛证；热病神昏，癫痫痰闭；吐衄、倒经、尿血；黄疸、胆石',f:'3–10 g；畏丁香',k:'黄疸、胆石；倒经；热病神昏',
+ m:"郁金 = “emas pelepas murung”. 4 stasiun: DARAH (活血止痛) – QI (行气解郁) – JANTUNG (清心凉血 → 热病神昏, 癫痫) – EMPEDU (利胆退黄 → 黄疸, batu empedu). 十九畏: 郁金 畏丁香."},
+{c:'活血化瘀药',h:'丹参',p:'dān shēn',g:['活血祛瘀','通经止痛','清心除烦','凉血消痈'],z:'月经不调，经闭痛经，产后瘀痛；血瘀心痛，癥瘕；跌打；疮痈；热病烦躁，心悸失眠',f:'10–15 g；反藜芦',k:'血瘀心痛 + 热病烦躁，心悸失眠',
+ m:"丹 = merah → JANTUNG. Pepatah: 一味丹参，功同四物. 活血祛瘀，通经止痛 (haid) + 清心除烦 (gelisah, berdebar, susah tidur) + 凉血消痈. 反藜芦."},
+{c:'活血化瘀药',h:'牛膝',p:'niú xī',g:['逐瘀通经','补肝肾','强筋骨','利尿通淋','引血下行'],z:'经闭痛经，胞衣不下；跌打；腰膝酸痛；淋证，水肿；头痛眩晕、齿痛口疮、吐衄',f:'5–15 g；孕妇禁用',k:'胞衣不下；腰膝酸痛；齿痛口疮',
+ m:"牛膝 = “lutut sapi” → semuanya ke BAWAH: 引血下行 (sakit kepala, sakit gigi, mimisan karena api naik), 补肝肾强筋骨 (lutut lemas), 利尿通淋 (kencing), 逐瘀通经 (haid). Mendorong ke bawah → hamil DILARANG (禁用)."},
+{c:'化痰止咳平喘药',h:'半夏',p:'bàn xià',g:['燥湿化痰','降逆止呕','消痞散结'],z:'湿痰、寒痰咳喘；痰饮眩悸，风痰眩晕；呕吐反胃；胸脘痞闷，梅核气；外治痈肿痰核',f:'3–9 g；有毒；不宜与乌头类同用',k:'梅核气；呕吐反胃；湿痰、寒痰咳喘',
+ m:"半夏 = “raja dahak & muntah”. 燥湿化痰 (dahak lembap/dingin) + 降逆止呕 (obat muntah utama) + 消痞散结 (benjolan di tenggorokan = 梅核气). Beracun, tidak boleh dengan 乌头."},
+{c:'化痰止咳平喘药',h:'芥子',p:'jiè zǐ',g:['温肺豁痰利气','散结通络止痛'],z:'咳喘痰多；风湿痹痛，肢体麻木；痈肿，瘰疬',f:'肺虚咳嗽、阴虚火旺禁服；外敷 ≤10–15 min；生用通络止痛，炒用顺气豁痰',k:'寒痰咳喘痰多 + 肢体麻木',
+ m:"芥子 = biji mustard, PEDAS PANAS. 温肺豁痰利气 (dahak dingin banyak) + 散结通络止痛 (sendi kebas, benjolan). Ditempel di kulit maks. 10–15 menit (bisa melepuh). 生 → 通络止痛, 炒 → 顺气豁痰."},
+{c:'化痰止咳平喘药',h:'川贝母',p:'chuān bèi mǔ',g:['清热润肺','化痰止咳','散结消痈'],z:'虚劳咳嗽，肺热燥咳；瘰疬，乳痈，肺痈',f:'3–10 g；研粉 1–2 g；反乌头',k:'虚劳咳嗽，肺热燥咳',
+ m:"川贝 = lembut & manis. Kata kunci 润肺: batuk KERING, batuk lama orang lemah (虚劳咳嗽, 肺热燥咳). Rumus: 川 = 润, 浙 = 清. 反乌头."},
+{c:'化痰止咳平喘药',h:'浙贝母',p:'zhè bèi mǔ',g:['清热化痰止咳','解毒散结消痈'],z:'风热、痰热咳嗽；瘰疬，瘿瘤，乳痈疮毒，肺痈',f:'5–10 g；反乌头',k:'风热、痰热咳嗽；瘿瘤',
+ m:"浙贝 = pahit & keras. Kata kunci 清热 + 解毒散结: batuk angin-panas, dahak kuning (风热、痰热), benjolan leher (瘰疬、瘿瘤). Rumus: 川 = 润, 浙 = 清. 反乌头."},
+{c:'化痰止咳平喘药',h:'瓜蒌',p:'guā lóu',g:['清热化痰','宽胸散结','润燥滑肠'],z:'肺热咳嗽；胸痹，结胸；消渴；便秘；痈肿',f:'9–20 g；反乌头',k:'肺热咳嗽 + 胸痹 + 便秘',
+ m:"瓜蒌 = labu untuk DADA: 清热化痰 + 宽胸散结 (胸痹, 结胸 = dada sesak nyeri) + 润燥滑肠 (BAB keras). Urutan: dahak → dada → usus. 反乌头."},
+{c:'化痰止咳平喘药',h:'桔梗',p:'jié gěng',g:['宣肺','祛痰','利咽','排脓'],z:'咳嗽痰多，胸闷；咽喉肿痛，失音；肺痈吐脓',f:'3–10 g',k:'咽喉肿痛，失音；肺痈吐脓',
+ m:"桔梗 = “perahu yang membawa obat ke atas” (舟楫之剂). 4 kata: 宣肺 – 祛痰 – 利咽 – 排脓 = “Buka – Buang – Tenggorokan – Nanah”. Kunci: tenggorokan sakit, suara hilang (失音), batuk nanah (肺痈吐脓)."},
+{c:'化痰止咳平喘药',h:'苦杏仁',p:'kǔ xìng rén',g:['降气止咳平喘','润肠通便'],z:'咳嗽气喘；肠燥便秘',f:'5–10 g；有小毒；生品后下；婴儿慎用',k:'咳嗽气喘，肠燥便秘（有小毒）',
+ m:"苦杏仁 = biji aprikot PAHIT. Pahit → turun: 降气止咳平喘. Biji berminyak → 润肠通便. Ada 小毒, mentah dimasukkan belakangan (后下)."},
+{c:'化痰止咳平喘药',h:'紫苏子',p:'zǐ sū zǐ',g:['降气化痰','止咳平喘','润肠通便'],z:'痰壅气逆，咳嗽气喘；肠燥便秘',f:'3–10 g',k:'痰壅气逆 + 肠燥便秘',
+ m:"紫苏子 = kembaran 苦杏仁 (sama-sama turun & melicinkan usus). Bedanya ada 化痰 → dahak menumpuk, napas naik (痰壅气逆). Aturan umum: obat bernama 子/仁 (biji) sering 润肠通便."},
+{c:'化痰止咳平喘药',h:'枇杷叶',p:'pí pa yè',g:['清肺止咳','降逆止呕'],z:'肺热咳嗽，气逆喘急；胃热呕吐，哕逆',f:'6–10 g；包煎；止咳蜜炙，止呕生用',k:'肺热咳嗽 + 胃热呕吐，哕逆',
+ m:"枇杷叶 = daun loquat, menurunkan DUA organ: paru (清肺止咳) & lambung (降逆止呕 → 胃热呕吐). Madu (蜜炙) → batuk; mentah (生) → muntah. Daunnya berbulu → 包煎."},
+{c:'化痰止咳平喘药',h:'桑白皮',p:'sāng bái pí',g:['泻肺平喘','利水消肿'],z:'肺热咳喘；水肿',f:'6–12 g',k:'肺热咳喘 + 水肿（较缓）',
+ m:"桑白皮 & 葶苈子 = kakak-adik “penguras paru”: 泻肺平喘 + 利/行水消肿. 桑白皮 = kakak yang LEMBUT: batuk-sesak panas + bengkak (水肿)."},
+{c:'化痰止咳平喘药',h:'葶苈子',p:'tíng lì zǐ',g:['泻肺平喘','行水消肿'],z:'痰涎壅盛，喘不得卧；水肿，悬饮，胸腹积水，小便不利',f:'3–10 g；包煎；大寒',k:'痰涎壅盛，喘不得卧；悬饮，胸腹积水',
+ m:"葶苈子 = adik yang GALAK (大寒): sesak sampai TIDAK BISA BERBARING (喘不得卧), cairan di dada (悬饮, 胸腹积水), kencing sedikit. Biji kecil → 包煎."},
+{c:'安神药',h:'酸枣仁',p:'suān zǎo rén',g:['养心补肝','宁心安神','敛汗','生津'],z:'血虚心悸怔忡，健忘，失眠多梦，眩晕；自汗盗汗；津伤口渴',f:'10–15 g',k:'血虚心悸怔忡，失眠多梦 + 自汗盗汗',
+ m:"酸枣仁 = biji kurma ASAM. Asam = menahan → 敛汗 (keringat) + 生津 (haus). Utama: 养心补肝，宁心安神 → susah tidur karena kurang darah (失眠多梦, 心悸)."},
+{c:'安神药',h:'远志',p:'yuǎn zhì',g:['安神益智','交通心肾','祛痰','消肿'],z:'失眠多梦，心悸健忘，癫痫惊狂；咳嗽痰多；痈疽疮毒，乳房肿痛，喉痹',f:'3–10 g',k:'心悸健忘，癫痫惊狂 + 咳嗽痰多',
+ m:"远志 = “cita-cita yang jauh” → membuat pintar: 安神益智 + 交通心肾 (jantung–ginjal tersambung). Bonus: 祛痰 (batuk berdahak) + 消肿 (bisul, payudara bengkak, 喉痹)."},
+{c:'平肝息风药',h:'天麻',p:'tiān má',g:['息风止痉','平抑肝阳','祛风通络'],z:'肝风内动，惊痫抽搐；眩晕头痛；肢体麻木，手足不遂；风湿痹痛',f:'3–10 g；研末 1–1.5 g',k:'眩晕头痛 + 惊痫抽搐 + 手足不遂',
+ m:"天麻 = “obat pusing dari langit”. 3 kata: 息风止痉 (kejang) – 平抑肝阳 (pusing & sakit kepala = kunci 眩晕头痛) – 祛风通络 (kebas, lumpuh, rematik). Bubuk 1–1.5 g."},
+{c:'平肝息风药',h:'牛黄',p:'niú huáng',g:['凉肝息风','清心豁痰','开窍醒神','清热解毒'],z:'热病神昏，小儿惊风，癫痫；口舌生疮，咽喉肿痛，牙痛；痈疽疔毒',f:'入丸散 0.15–0.35 g；孕妇慎用',k:'热病神昏，小儿惊风 + 咽喉肿痛，口舌生疮',
+ m:"牛黄 = batu empedu sapi, SANGAT dingin & mahal. 4 kata: 凉肝息风 – 清心豁痰 – 开窍醒神 – 清热解毒 = “Hati – Jantung – Sadar – Racun”. Kunci: demam sampai pingsan, tenggorokan bengkak. Dosis mini 0.15–0.35 g."},
+{c:'平肝息风药',h:'羚羊角',p:'líng yáng jiǎo',g:['平肝息风','清肝明目','清热解毒'],z:'肝风内动，惊痫抽搐；肝阳上亢，头晕目眩；肝火目赤头痛；温热病壮热神昏，热毒发斑；痈肿疮毒',f:'咸寒；脾虚慢惊忌用 (buku ajar: 单煎 2 h 以上，粉 0.3–0.6 g)',k:'肝火目赤头痛；热毒发斑',
+ m:"羚羊角 = tanduk antelop, raja obat HATI: 平肝息风 + 清肝明目 (MATA merah, sakit kepala) + 清热解毒 (buku ajar: 散血解毒). Keras → direbus terpisah > 2 jam."},
+{c:'平肝息风药',h:'僵蚕',p:'jiāng cán',g:['息风止痉','祛风止痛','化痰散结'],z:'惊风、癫痫、破伤风抽搐；口眼歪斜；风热头痛、目赤、咽痛，风疹瘙痒；瘰疬痰核',f:'5–10 g；研末 1–1.5 g',k:'口眼歪斜；风疹瘙痒',
+ m:"僵蚕 = ulat sutra yang mati KAKU — justru mengobati kaku & kejang. 息风止痉 + 祛风止痛 + 化痰散结. Kunci: wajah mencong (口眼歪斜), biduran gatal (风疹瘙痒), tenggorokan sakit."},
+{c:'平肝息风药',h:'全蝎',p:'quán xiē',g:['息风镇痉','通络止痛','攻毒散结'],z:'惊风痉挛抽搐；疮疡瘰疬；风湿顽痹；偏正头痛',f:'3–6 g；研末 0.6–1 g；有毒；孕妇禁用',k:'偏正头痛；风湿顽痹（研末 0.6–1 g）',
+ m:"全蝎 & 蜈蚣 = duo serangga beracun, 功效 SAMA PERSIS: 息风镇痉，通络止痛，攻毒散结. Kalajengking → 偏正头痛 (sakit kepala sebelah). Bubuk 0.6–1 g, hamil 禁用."},
+{c:'平肝息风药',h:'蜈蚣',p:'wú gōng',g:['息风镇痉','通络止痛','攻毒散结'],z:'同全蝎（惊风痉挛抽搐；疮疡瘰疬；风湿顽痹；偏正头痛），另加毒蛇咬伤',f:'3–5 g；有毒；孕妇忌用',k:'毒蛇咬伤',
+ m:"蜈蚣 = lipan: semua sama dengan 全蝎 + digigit ULAR berbisa (毒蛇咬伤). Ingat: “lipan melawan ular”. Hamil 忌用."},
+{c:'开窍药',h:'麝香',p:'shè xiāng',g:['开窍醒神','活血通经','消肿止痛'],z:'闭证神昏；疮疡肿毒，瘰疬，咽喉肿痛；血瘀经闭，癥瘕，心腹暴痛，跌打，痹痛；难产死胎',f:'入丸散 0.03–0.1 g；不入煎剂；孕妇禁用',k:'闭证神昏；难产死胎',
+ m:"麝香 = musk, wangi paling tajam yang menembus segalanya: 开窍醒神 (pingsan) + 活血通经 + 消肿止痛. Bisa mengeluarkan janin (难产死胎) → hamil 禁用. Dosis terkecil 0.03–0.1 g, tidak direbus."},
+{c:'开窍药',h:'石菖蒲',p:'shí chāng pú',g:['开窍豁痰','醒神益智','化湿和胃'],z:'痰蒙清窍，神昏；湿阻中焦，脘腹痞满；噤口痢；健忘失眠，耳鸣耳聋',f:'3–10 g',k:'痰蒙清窍；噤口痢；耳鸣耳聋',
+ m:"石菖蒲 = “pembuka kunci kepala yang berlendir”: 开窍豁痰 + 醒神益智 (pelupa, telinga berdenging) + 化湿和胃 (perut penuh; 噤口痢 = diare sampai tidak bisa makan)."},
+{c:'补虚药',h:'人参',p:'rén shēn',g:['大补元气','复脉固脱','补脾益肺','生津养血','安神益智'],z:'气虚欲脱，脉微欲绝；脾气不足，中气下陷；肺虚喘咳；津伤口渴，消渴；失眠健忘，心悸；血虚萎黄；阳痿宫冷',f:'3–9 g；救脱 15–30 g；另煎兑服；反藜芦',k:'气虚欲脱，脉微欲绝',
+ m:"人参 = RAJA. 5 tingkat dari atas: 元气 (大补元气) – 脉 (复脉固脱: hampir meninggal, nadi hilang) – 脾肺 – 津血 – 神智. Darurat 15–30 g, direbus terpisah (另煎兑服). 反藜芦."},
+{c:'补虚药',h:'党参',p:'dǎng shēn',g:['补脾益肺','养血生津'],z:'脾胃虚弱；肺虚喘咳；津伤口渴；血虚体弱',f:'9–30 g；反藜芦',k:'脾胃虚弱，血虚体弱（轻证）',
+ m:"党参 = “人参 versi hemat”: 补脾益肺，养血生津. TIDAK bisa 复脉固脱 → bukan untuk keadaan darurat. 反藜芦."},
+{c:'补虚药',h:'当归',p:'dāng guī',g:['补血活血','调经止痛','润肠通便'],z:'血虚萎黄；月经不调，经闭痛经；血虚、血滞、血寒诸痛；跌打；风湿痹痛；痈疽；肠燥便秘',f:'6–12 g；酒当归活血',k:'血虚、血滞、血寒诸痛',
+ m:"当归 = “sudah semestinya pulang” — darah pulang ke tempatnya. 补血活血 (obat utama wanita) + 调经止痛 + 润肠通便. Dengan arak (酒当归) → lebih 活血."},
+{c:'补虚药',h:'熟地黄',p:'shú dì huáng',g:['补血滋阴','益精填髓'],z:'血虚萎黄，月经不调，崩漏；肾阴不足，腰膝酸软，盗汗遗精；精血两亏，头晕目眩，须发早白',f:'9–15 g',k:'肾阴不足，腰膝酸软，盗汗遗精',
+ m:"熟地黄 = umbi HITAM yang dikukus, “pengisi tangki”: 补血滋阴 + 益精填髓 → pusing, pinggang lemas, rambut cepat UBAN (须发早白)."},
+{c:'补虚药',h:'何首乌',p:'hé shǒu wū',g:['补肝肾','益精血','乌须发','强筋骨','化浊降脂','解毒','消痈','截疟','润肠通便'],gt:'制：补肝肾，益精血，乌须发，强筋骨，化浊降脂 · 生：解毒，消痈，截疟，润肠通便',z:'制：血虚萎黄，精血亏虚，须发早白，腰膝酸软，头晕耳鸣 · 生：疮痈，瘰疬，风疹瘙痒，久疟体虚，肠燥便秘',f:'制 6–12 g，生 3–6 g；忌铁器',k:'久疟体虚；疮痈，瘰疬（生用）',
+ m:"Legenda Pak He (何) yang kepalanya (首) jadi hitam (乌). 制 (diolah) = MENGISI: 补肝肾，益精血，乌须发，强筋骨，化浊降脂. 生 (mentah) = MEMBERSIHKAN: 解毒，消痈，截疟，润肠通便. Jangan pakai panci besi (忌铁器)."},
+{c:'补虚药',h:'白芍',p:'bái sháo',g:['养血调经','敛阴止汗','柔肝止痛','平抑肝阳'],z:'肝血亏虚，月经不调；胸胁脘腹疼痛，四肢挛急疼痛；肝阳上亢头痛眩晕',f:'6–15 g；反藜芦',k:'四肢挛急疼痛',
+ m:"白芍 = putih & ASAM → menahan & melembutkan: 养血调经 + 敛阴止汗 + 柔肝止痛 (KRAM, tangan-kaki tegang = 四肢挛急) + 平抑肝阳 (pusing). 反藜芦."},
+{c:'补虚药',h:'阿胶',p:'ē jiāo',g:['补血','止血','滋阴润燥'],z:'血虚诸证；出血证；肺阴虚燥咳；热病伤阴，心烦失眠；阴虚风动，手足瘈疭',f:'3–9 g；烊化兑服',k:'阴虚风动，手足瘈疭',
+ m:"阿胶 = gelatin kulit keledai, LENGKET. 3 kata: 补血 – 止血 – 滋阴润燥 (batuk kering, gelisah tak bisa tidur). Dilelehkan (烊化兑服), tidak direbus bersama."},
+{c:'补虚药',h:'鹿茸',p:'lù róng',g:['补肾壮阳','益精血','强筋骨','调冲任','托疮毒'],z:'肾阳虚衰，精血不足；肾虚骨弱，腰膝无力，小儿五迟；冲任虚寒，崩漏带下；疮疡久溃不敛',f:'1–2 g 研末冲服；从小量开始',k:'小儿五迟；疮疡久溃不敛',
+ m:"鹿茸 = tanduk muda rusa, jaringan yang tumbuh paling cepat → “dorongan tumbuh”: 补肾壮阳, 益精血, 强筋骨 (anak telat tumbuh = 小儿五迟), 调冲任 (perdarahan/keputihan karena dingin), 托疮毒 (luka lama tak menutup). Bubuk 1–2 g, mulai sedikit."},
+{c:'补虚药',h:'麦冬',p:'mài dōng',g:['养阴润肺','益胃生津','清心除烦'],z:'肺燥干咳，阴虚痨嗽，喉痹咽痛；津伤口渴，消渴；心烦失眠；肠燥便秘',f:'6–12 g',k:'肺燥干咳，阴虚痨嗽，喉痹咽痛',
+ m:"麦冬 = umbi kecil berair untuk 3 organ: PARU (养阴润肺: batuk kering, tenggorokan sakit) – LAMBUNG (益胃生津: haus) – JANTUNG (清心除烦: gelisah tak bisa tidur)."},
+{c:'收涩药',h:'五味子',p:'wǔ wèi zǐ',g:['收敛固涩','益气生津','补肾宁心'],z:'久咳虚喘；自汗盗汗；遗精滑精；久泻不止；津伤口渴，消渴；心悸失眠多梦',f:'2–6 g；研末 1–3 g',k:'久咳虚喘 + 遗精滑精 + 久泻不止',
+ m:"五味子 = biji 5 rasa → “pintu yang ditutup rapat”. 收敛固涩: semua yang BOCOR dihentikan — batuk lama, keringat, sperma, diare. + 益气生津 + 补肾宁心."},
+{c:'收涩药',h:'乌梅',p:'wū méi',g:['敛肺止咳','涩肠止泻','安蛔止痛','生津止渴'],z:'肺虚久咳；久泻久痢；蛔厥腹痛呕吐；虚热消渴',f:'6–12 g；止泻宜炒炭',k:'蛔厥腹痛呕吐',
+ m:"乌梅 = plum HITAM asam (air liur langsung keluar!). 4 kata: 敛肺 (batuk lama) – 涩肠 (diare lama) – 安蛔 (cacing gelang → 蛔厥) – 生津 (haus). Arang (炒炭) → 止泻."},
+{c:'收涩药',h:'莲子',p:'lián zǐ',g:['补脾止泻','止带','益肾涩精','养心安神'],z:'脾虚久泻；遗精滑精，白浊；带下；虚烦失眠',f:'6–15 g',k:'脾虚久泻 + 虚烦失眠',
+ m:"莲子 & 芡实 = kembar dari kolam: 补脾止泻 + 涩精 + 止带. 莲子 = biji teratai, bunga yang tenang → plus 养心安神 (gelisah, tak bisa tidur)."},
+{c:'收涩药',h:'芡实',p:'qiàn shí',g:['益肾固精','补脾止泻','除湿止带'],z:'遗精滑精，小便不禁，小儿遗尿；脾虚便溏，久泻久痢；带下',f:'9–15 g',k:'小儿遗尿，小便不禁',
+ m:"芡实 = “kepala ayam” dari kolam (鸡头米): kembaran 莲子 + 除湿 (keputihan banyak) + anak ngompol (小儿遗尿). Rumus: 莲 = hati tenang, 芡 = buang lembap."}
+];
+// obat yang TIDAK boleh jadi pengecoh untuk soal 主治→药 (karena petunjuknya juga cocok)
+const EXK={'全蝎':['蜈蚣'],'苦杏仁':['紫苏子'],'紫苏子':['苦杏仁'],'桑白皮':['葶苈子'],'小蓟':['大蓟'],'麦冬':['川贝母','阿胶'],'川贝母':['麦冬','阿胶'],'天麻':['羚羊角'],'熟地黄':['五味子'],'酸枣仁':['五味子'],'牛黄':['羚羊角'],'川芎':['当归','丹参']};
+
+/* Kelompok untuk soal 多选 & poin khusus */
+const GROUPS=[
+ {q:'Obat mana yang dipakai untuk 安胎 / 胎动不安 / 胎漏?',m:['艾叶','阿胶'],n:'艾叶: 温经止血、安胎 → 虚寒胎动不安、妊娠下血 · 阿胶: 补血止血 → 血虚出血（胎漏）'},
+ {q:'Obat mana yang dipakai untuk 泻痢 / 久泻?',m:['木香','枳实','山楂','艾叶','五味子','乌梅','莲子','芡实','石菖蒲'],n:'木香 里急后重 · 枳实 湿热泻痢 · 焦山楂 泻痢腹痛 · 艾叶 泄泻久痢 · 五味子/乌梅 涩肠 · 莲子/芡实 补脾止泻 · 石菖蒲 噤口痢'},
+ {q:'Obat mana yang dipakai untuk 水肿?',m:['桑白皮','葶苈子','牛膝'],n:'桑白皮 利水消肿 · 葶苈子 行水消肿 · 牛膝 利尿通淋'},
+ {q:'Obat mana yang dipakai untuk 咽喉肿痛 / 喉痹 (利咽喉)?',m:['桔梗','牛黄','僵蚕','麦冬','麝香','远志'],n:'桔梗 宣肺利咽 · 牛黄 清热解毒 · 僵蚕 风热咽痛 · 麦冬 喉痹咽痛 · 麝香 消肿止痛 · 远志 喉痹'},
+ {q:'咳喘 karena dahak DINGIN/LEMBAP (寒痰、湿痰) → obat mana?',m:['半夏','芥子'],n:'半夏 燥湿化痰 · 芥子 温肺豁痰'},
+ {q:'咳喘 karena dahak PANAS (痰热、肺热) → obat mana?',m:['浙贝母','瓜蒌','枇杷叶','桑白皮','葶苈子'],n:'浙贝母、瓜蒌 清热化痰 · 枇杷叶 清肺止咳 · 桑白皮、葶苈子 泻肺平喘'},
+ {q:'Batuk KERING / paru kering-lemah (燥咳、虚劳咳) → obat mana?',m:['川贝母','麦冬','阿胶'],n:'川贝母 清热润肺 · 麦冬 养阴润肺 · 阿胶 滋阴润燥'},
+ {q:'Batuk lama & sesak karena LEMAH (久咳虚喘) → obat mana?',m:['五味子','乌梅','人参','党参'],n:'五味子、乌梅 敛肺 · 人参、党参 补肺'},
+ {q:'Obat mana yang 功效-nya 降气 止咳平喘 + 润肠通便?',m:['苦杏仁','紫苏子'],n:'Dua biji pahit-berminyak: 苦杏仁, 紫苏子'},
+ {q:'Obat mana yang 反乌头 (十八反)?',m:['白及','半夏','川贝母','浙贝母','瓜蒌'],n:'Ingat “白-半-贝-蒌”: 白及、半夏、川/浙贝母、瓜蒌 反乌头'},
+ {q:'Obat mana yang 反藜芦 (十八反)?',m:['人参','党参','丹参','白芍'],n:'Ingat “3 参 + 芍”: 人参、党参、丹参、白芍 反藜芦'},
+ {q:'Obat mana yang 孕妇禁用 (dilarang keras saat hamil)?',m:['牛膝','全蝎','麝香'],n:'禁: 牛膝、全蝎、麝香 · 忌: 川芎、蜈蚣 · 慎: 三七、枳实、牛黄'},
+ {q:'Obat mana yang dilarang/hati-hati untuk ibu hamil (禁、忌、慎 semua)?',m:['牛膝','全蝎','麝香','川芎','蜈蚣','三七','枳实','牛黄'],n:'禁: 牛膝、全蝎、麝香 · 忌: 川芎、蜈蚣 · 慎: 三七、枳实、牛黄'},
+ {q:'Obat mana yang 有毒 atau 有小毒?',m:['半夏','全蝎','蜈蚣','艾叶','苦杏仁'],n:'有毒: 半夏、全蝎、蜈蚣 · 有小毒: 艾叶、苦杏仁'},
+ {q:'Obat mana yang harus 包煎?',m:['枇杷叶','葶苈子'],n:'枇杷叶 (daun berbulu) & 葶苈子 (biji kecil)'},
+ {q:'Obat mana yang diolah 醋制 untuk memperkuat 止痛?',m:['香附','延胡索'],n:'香附、延胡索: 醋制 → 止痛 lebih kuat'},
+ {q:'Obat mana yang dipakai 炒炭 (arang)?',m:['艾叶','乌梅'],n:'艾叶 炒炭 → 温经止血 · 乌梅 炒炭 → 止泻'},
+ {q:'Obat mana yang 功效-nya ada 润肠通便 / 润燥滑肠?',m:['瓜蒌','苦杏仁','紫苏子','当归','何首乌'],n:'瓜蒌 润燥滑肠 · 苦杏仁、紫苏子 润肠通便 · 当归 润肠通便 · 生何首乌 润肠通便'},
+ {q:'Obat mana yang ada fungsi 息风 (angin dalam / kejang)?',m:['天麻','牛黄','羚羊角','僵蚕','全蝎','蜈蚣'],n:'Seluruh 平肝息风药: 天麻、牛黄、羚羊角、僵蚕、全蝎、蜈蚣'},
+ {q:'Obat mana yang ada fungsi 开窍 (membangunkan kesadaran)?',m:['牛黄','麝香','石菖蒲'],n:'麝香 开窍醒神 · 石菖蒲 开窍豁痰 · 牛黄 开窍醒神'},
+ {q:'Obat mana yang 功效-nya ada 凉血?',m:['大蓟','小蓟','茜草','郁金','丹参'],n:'大蓟、小蓟 凉血止血 · 茜草 凉血 · 郁金 清心凉血 · 丹参 凉血消痈'},
+ {q:'Obat mana yang 主治-nya ada 遗精滑精 / 盗汗遗精?',m:['五味子','莲子','芡实','熟地黄'],n:'五味子 收敛固涩 · 莲子 益肾涩精 · 芡实 益肾固精 · 熟地黄 盗汗遗精'},
+ {q:'Obat mana yang dipakai dalam bentuk 研末/研粉 吞服 atau 冲服?',m:['三七','鹿茸'],n:'三七 研粉吞服 1–3 g · 鹿茸 1–2 g 研末冲服'},
+ {q:'Obat mana yang hanya 入丸散 (tidak direbus biasa) dengan dosis sangat kecil?',m:['麝香','牛黄'],n:'麝香 0.03–0.1 g (不入煎剂) · 牛黄 0.15–0.35 g'}
+];
+/* Poin khusus: satu jawaban */
+const FACTS=[
+ ['入丸散 0.03–0.1 g，不入煎剂，孕妇禁用','麝香'],['入丸散 0.15–0.35 g','牛黄'],['研末 0.6–1 g，有毒，孕妇禁用','全蝎'],
+ ['1–2 g 研末冲服，从小量开始','鹿茸'],['研粉吞服 1–3 g，止血不留瘀','三七'],['救脱 15–30 g，另煎兑服','人参'],
+ ['鲜品 30–60 g','小蓟'],['烊化兑服','阿胶'],['包煎；止咳蜜炙，止呕生用','枇杷叶'],['包煎；大寒','葶苈子'],
+ ['生品后下；有小毒；婴儿慎用','苦杏仁'],['煨用止泻','木香'],['焦用：肉食积滞、泻痢不爽','山楂'],['温经止血宜炒炭','艾叶'],
+ ['止泻宜炒炭','乌梅'],['酒制活血','当归'],['外敷 ≤10–15 min；生用通络止痛，炒用顺气豁痰','芥子'],['忌铁器；生、制功效完全不同','何首乌'],
+ ['畏丁香 (十九畏)','郁金'],['研末 1.5–3 g；醋制止痛','延胡索'],['哺乳期慎用','神曲'],['脾虚慢惊忌用；单煎 2 小时以上','羚羊角']
+];
+
+/* Obat mirip */
+const PAIRS=[
+ {t:'大蓟 vs 小蓟',s:'功效 sama: 凉血止血，散瘀解毒消痈',r:[['大蓟','肠痈、肺痈 (散瘀消痈 lebih kuat)'],['小蓟','尿血 (kencing berdarah); 鲜品 30–60 g']],i:'大 = bisul BESAR di organ dalam · 小 = 小便'},
+ {t:'川贝母 vs 浙贝母',s:'Sama: 化痰止咳，散结消痈，反乌头',r:[['川贝母','清热润肺 → 虚劳咳嗽、肺热燥咳 (kering, lemah)'],['浙贝母','清热化痰 + 解毒散结 → 风热/痰热咳嗽、瘿瘤']],i:'川 = 润 (lembut) · 浙 = 清 (keras)'},
+ {t:'桑白皮 vs 葶苈子',s:'Sama: 泻肺平喘 + 利/行水消肿',r:[['桑白皮','Lembut: 肺热咳喘 + 水肿; 6–12 g'],['葶苈子','Galak, 大寒: 喘不得卧, 悬饮, 胸腹积水; 包煎']],i:'Kakak lembut vs adik galak'},
+ {t:'全蝎 vs 蜈蚣',s:'功效 sama: 息风镇痉，通络止痛，攻毒散结; keduanya 有毒',r:[['全蝎','偏正头痛; 3–6 g, 研末 0.6–1 g; 孕妇禁用'],['蜈蚣','+ 毒蛇咬伤; 3–5 g; 孕妇忌用']],i:'Lipan melawan ular'},
+ {t:'莲子 vs 芡实',s:'Sama: 补脾止泻 + 涩/固精 + 止带',r:[['莲子','+ 养心安神 → 虚烦失眠'],['芡实','+ 除湿止带; 小儿遗尿, 小便不禁']],i:'莲 = hati tenang · 芡 = buang lembap'},
+ {t:'人参 vs 党参',s:'Sama: 补脾益肺, 生津养血; 反藜芦',r:[['人参','大补元气，复脉固脱 (darurat 15–30 g, 另煎), 安神益智'],['党参','Lebih lemah; tidak untuk 虚脱; 9–30 g']],i:'Raja vs versi hemat'},
+ {t:'苦杏仁 vs 紫苏子',s:'Sama: 降气止咳平喘 + 润肠通便',r:[['苦杏仁','有小毒, 生品后下'],['紫苏子','+ 化痰 → 痰壅气逆']],i:'苏子 = ada “dahak”'},
+ {t:'酸枣仁 vs 远志',s:'Sama: 安神 (susah tidur, berdebar)',r:[['酸枣仁','养心补肝 (kurang darah) + 敛汗, 生津'],['远志','安神益智, 交通心肾 + 祛痰, 消肿']],i:'Asam = menahan · Cita-cita = pintar'},
+ {t:'五味子 vs 乌梅',s:'Sama: asam, 敛肺 (batuk lama) + 涩肠 (diare lama) + 生津',r:[['五味子','+ 固精, 止汗, 补肾宁心 (semua yang bocor)'],['乌梅','+ 安蛔止痛 (蛔厥); 炒炭 止泻']],i:'5 rasa menutup semua pintu · plum mengusir cacing'},
+ {t:'天麻 vs 羚羊角 vs 牛黄',s:'Semua 息风 (kejang)',r:[['天麻','Netral, “obat pusing”: 眩晕头痛, kebas'],['羚羊角','Dingin, HATI & MATA: 目赤头痛, 壮热神昏, 发斑'],['牛黄','Dingin, JANTUNG: 神昏, dahak, 咽喉肿痛, racun; 0.15–0.35 g']],i:'Pusing – Mata – Pingsan'},
+ {t:'麝香 vs 石菖蒲 vs 牛黄 (开窍)',s:'Semua membangunkan kesadaran',r:[['麝香','Terkuat + 活血通经; 难产死胎; 孕妇禁用'],['石菖蒲','+ 豁痰, 益智, 化湿和胃 (噤口痢, 耳鸣)'],['牛黄','Dingin + 息风 + 解毒']],i:'Tembus – Lendir – Panas'},
+ {t:'当归 vs 熟地黄 vs 白芍 vs 阿胶 (补血)',s:'Semua menambah darah',r:[['当归','补血 + 活血 (darah JALAN), 润肠'],['熟地黄','补血 + 滋阴填精 (ISI tangki), uban'],['白芍','养血 + 敛阴柔肝 (TAHAN, kram)'],['阿胶','补血 + 止血 (LEM), 烊化']],i:'Jalan – Isi – Tahan – Lem'},
+ {t:'川芎 vs 延胡索 vs 郁金 vs 丹参 (活血)',s:'Semua 活血',r:[['川芎','→ KEPALA: 头痛, 祛风; 孕妇忌'],['延胡索','→ NYERI apa saja: 止痛; 醋制'],['郁金','→ EMPEDU & jantung: 退黄, 神昏; 畏丁香'],['丹参','→ JANTUNG & haid: 清心除烦; 反藜芦']],i:'Kepala – Nyeri – Empedu – Jantung'},
+ {t:'4 jenis 止血',s:'Bab 止血药',r:[['凉血止血 (dingin)','大蓟、小蓟、茜草'],['化瘀止血','三七 (茜草 juga 祛瘀)'],['收敛止血 (lem)','白及'],['温经止血 (hangat)','艾叶']],i:'Dingin – Bersih – Lem – Hangat'},
+ {t:'香附 vs 木香 vs 枳实 (理气)',s:'Semua menggerakkan qi',r:[['香附','HATI & HAID: 疏肝解郁, 调经'],['木香','PERUT & diare melilit: 里急后重'],['枳实','MENGHANCURKAN tumpukan & dada: 破气消积, 化痰散痞']],i:'Haid – Perut – Buldoser'},
+ {t:'山楂 vs 神曲 (消食)',s:'Sama: 消食',r:[['山楂','Daging + darah (散瘀) + lemak'],['神曲','Perut lemah (健脾和胃), 小儿食积']],i:'Sate vs ragi'},
+ {t:'何首乌: 生 vs 制',s:'Satu obat, dua wajah',r:[['制 (diolah)','补肝肾，益精血，乌须发，强筋骨，化浊降脂'],['生 (mentah)','解毒，消痈，截疟，润肠通便']],i:'制 = mengisi · 生 = membersihkan'}
+];
+/* 5 soal besar */
+const BIG=[
+ {t:'安胎',h:'Hanya 2 obat: 艾 (hangat) & 胶 (darah) — “Ai-Jiao menjaga bayi”.',a:['艾叶：温经止血，安胎 → 下焦虚寒之胎动不安、妊娠下血','阿胶：补血止血 → 血虚出血（胎漏）','注意（孕妇）：牛膝、全蝎、麝香 禁用；川芎、蜈蚣 忌用；三七、枳实、牛黄 慎用']},
+ {t:'泻痢',h:'Cerita: kayu wangi (木香) & jeruk muda (枳实) mendorong → sate dicerna (山楂) → daun moxa menghangatkan (艾叶) → 2 yang asam menahan (五味子、乌梅) → 2 biji kolam menguatkan limpa (莲子、芡实) → 石菖蒲 untuk yang tidak bisa makan.',a:['木香：行气止痛 → 泻痢里急后重（煨木香止泻）','枳实：破气消积 → 湿热泻痢、胃肠积滞','焦山楂：消食 → 泻痢腹痛、肉食积滞','艾叶：温经散寒 → 虚寒泄泻久痢','五味子、乌梅：涩肠止泻 → 久泻久痢','莲子、芡实：补脾止泻 → 脾虚久泻','石菖蒲：化湿和胃 → 噤口痢']},
+ {t:'水肿',h:'2 penguras paru + lutut sapi: 桑白皮、葶苈子、牛膝.',a:['桑白皮：泻肺平喘，利水消肿 → 肺热咳喘兼水肿','葶苈子：泻肺平喘，行水消肿 → 水肿、悬饮、胸腹积水、小便不利','牛膝：利尿通淋 → 淋证、水肿','（泻下药：甘遂、京大戟、芫花、牵牛子 → 实证水肿）']},
+ {t:'咳喘',h:'6 laci: Dingin – Panas – Kering – Naik – Lemah – Dahak banyak.',a:['寒痰、湿痰：半夏（燥湿化痰）、芥子（温肺豁痰）','痰热、肺热：浙贝母、瓜蒌（清热化痰）、枇杷叶（清肺止咳）、桑白皮、葶苈子（泻肺平喘）','燥咳、虚劳咳：川贝母（清热润肺）、麦冬（养阴润肺）、阿胶（滋阴润燥）','气逆咳喘：苦杏仁、紫苏子（降气止咳平喘）','久咳虚喘：五味子、乌梅（敛肺）；人参、党参（补肺）','咳嗽痰多：桔梗（宣肺祛痰）、远志（祛痰）']},
+ {t:'利咽喉',h:'桔梗 pemimpin; lalu panas-racun (牛黄), angin (僵蚕), kering (麦冬), bengkak (麝香), bonus (远志). Hafal bunyinya: “Jie–Niu–Jiang–Mai–She–Yuan”.',a:['桔梗：宣肺利咽 → 咽喉肿痛、失音','牛黄：清热解毒 → 咽喉肿痛、口舌生疮','僵蚕：祛风止痛 → 风热咽痛','麦冬：养阴润肺 → 喉痹咽痛','麝香：消肿止痛 → 咽喉肿痛','远志：消肿 → 喉痹','（芒硝 → 西瓜霜）']}
+];
+
+/* ===== UTIL ===== */
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+D.forEach((d,i)=>{d.i=i;d.n=i+1;d.gt=d.gt||d.g.join('，')});
+const byH=Object.fromEntries(D.map(d=>[d.h,d]));
+const KEY='tcm50-hafal-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.box=S.box||{};S.last=S.last||{};S.wrong=S.wrong||{};S.right=S.right||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const box=d=>S.box[d.h]||0;
+const setBox=(d,v)=>{S.box[d.h]=Math.max(0,Math.min(5,v));S.last[d.h]=Date.now();save();hdr()};
+const stars=d=>{const b=box(d);return '★'.repeat(b)+'☆'.repeat(5-b)};
+function hdr(){const n=D.filter(d=>box(d)>=3).length;$('#hdrProg').textContent=`Hafal: ${n}/50 (★3+)`}
+function speak(t){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function catSelect(id,withAll=true){return `<select id="${id}">${withAll?'<option value="all">Semua bab (50 obat)</option>':''}${CATS.map(c=>`<option value="${c}">${c} · ${CATID[c]} (${D.filter(d=>d.c===c).length})</option>`).join('')}</select>`}
+function cardHTML(d,hide){return `<div class="card ${hide?'hid':''}"><div class="ch"><span class="num">${d.n}</span><span class="hz">${d.h}</span>${d.a?`<span class="py">(${d.a})</span>`:''}<span class="py">${d.p}</span><button class="spk" data-say="${d.h}" title="Dengar">🔊</button><span class="lvl" title="Tingkat hafal">${stars(d)}</span></div>
+<div class="fld"><span class="lab">功效</span><span class="val">${d.gt}</span></div>
+<div class="fld"><span class="lab z">主治</span><span class="val">${d.z}</span></div>
+<div class="fld"><span class="lab f">⚑</span><span class="val">${d.f}</span></div>
+<div class="mn">💡 <b>Cara ingat:</b> ${d.m}</div></div>`}
+view.addEventListener('click',e=>{const s=e.target.closest('.spk');if(s){speak(s.dataset.say);return}
+ const f=e.target.closest('.hid .fld, .hid .mn');if(f)f.classList.toggle('show')});
+
+/* ===== TAB: PELAJARI ===== */
+function tLearn(){
+ view.innerHTML=`<div class="tip"><b>Cara pakai (±20 menit/hari):</b><br>1) 📖 Baca 1–2 bab + “cara ingat”. 2) 🃏 Flashcard sampai bintang ★3+. 3) ✅ Kuis campur. 4) 🔀 Obat mirip &amp; 🎯 soal besar menjelang ujian. Progres tersimpan otomatis di browser ini.</div>
+ <div class="tip"><b>Urutan 10 bab (hafal seperti cerita):</b><div class="chain">${CATS.map((c,i)=>`<span>${i+1}. ${c} = <b>${CATID[c]}</b></span>`).join('→')}</div><span class="small">“Qi jalan → Makanan dicerna → Darah berhenti → Darah jalan → Dahak keluar → Tidur → Angin tenang → Sadar → Diisi → Ditahan.”</span></div>
+ <div class="row"><input type="text" id="q" placeholder="Cari obat / 功效 / 主治 / pinyin…">${catSelect('lc')}<label><input type="checkbox" id="hide"> Mode tutup (ketuk untuk buka)</label></div><div id="list"></div>`;
+ const draw=()=>{const q=$('#q').value.trim().toLowerCase(),c=$('#lc').value,h=$('#hide').checked;let out='';
+  CATS.forEach(cat=>{if(c!=='all'&&c!==cat)return;const ds=D.filter(d=>d.c===cat&&(!q||(d.h+d.p+d.gt+d.z+d.f+d.m+(d.a||'')).toLowerCase().includes(q)));if(!ds.length)return;
+   out+=`<h2>${CATS.indexOf(cat)+1}. ${cat} <span class="small">· ${CATID[cat]} (${ds.length})</span></h2>`+ds.map(d=>cardHTML(d,h)).join('')});
+  $('#list').innerHTML=out||'<p>Tidak ditemukan.</p>'};
+ ['q','lc','hide'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+}
+
+/* ===== TAB: FLASHCARD ===== */
+let FC={dir:'h2g',cat:'all',cur:null,open:false,n:0};
+function tFC(){
+ view.innerHTML=`<div class="row"><select id="fdir"><option value="h2g">Nama obat → sebutkan 功效 &amp; 主治</option><option value="g2h">功效 → obat apa?</option><option value="k2h">主治 kunci → obat apa?</option><option value="mix">Campur</option></select>${catSelect('fcat')}</div>
+ <div class="boxes" id="fbox"></div><div id="fcard"></div>
+ <p class="small">Tombol: <b>Spasi</b> = buka jawaban · <b>1</b> Lupa · <b>2</b> Ragu · <b>3</b> Hafal. Kartu yang “Lupa” akan muncul lebih sering (sistem Leitner).</p>`;
+ $('#fdir').value=FC.dir;$('#fcat').value=FC.cat;
+ $('#fdir').onchange=e=>{FC.dir=e.target.value;nextFC()};$('#fcat').onchange=e=>{FC.cat=e.target.value;nextFC()};
+ nextFC();
+}
+function fcPool(){return D.filter(d=>FC.cat==='all'||d.c===FC.cat)}
+function drawBoxes(){const p=fcPool(),c=[0,0,0,0,0,0];p.forEach(d=>c[box(d)]++);
+ $('#fbox').innerHTML=c.map((n,i)=>`<div><b>${n}</b>${i===0?'Baru/lupa':'★'+i}</div>`).join('')}
+function nextFC(){const p=fcPool();
+ const sorted=p.slice().sort((a,b)=>(box(a)-box(b))||((S.last[a.h]||0)-(S.last[b.h]||0)));
+ let cand=sorted.slice(0,Math.min(5,sorted.length)).filter(d=>d!==FC.cur);if(!cand.length)cand=sorted;
+ FC.cur=pick(cand);FC.open=false;FC.mode=FC.dir==='mix'?pick(['h2g','g2h','k2h']):FC.dir;drawFC()}
+function drawFC(){const d=FC.cur;drawBoxes();let front='';
+ if(FC.mode==='h2g')front=`<div class="big">${d.h}</div><div class="py">${d.p} <button class="spk" data-say="${d.h}">🔊</button></div><div class="q">Sebutkan <b>功效</b> &amp; <b>主治</b>-nya</div>`;
+ else if(FC.mode==='g2h')front=`<div class="small">功效</div><div class="q"><b>${d.gt}</b></div><div class="q">→ Obat apa?</div>${(d.h==='大蓟'||d.h==='小蓟'||d.h==='全蝎'||d.h==='蜈蚣')?'<div class="small">(功效 ini dimiliki 2 obat kembar — sebut keduanya &amp; bedanya!)</div>':''}`;
+ else front=`<div class="small">主治 kunci</div><div class="q"><b>${d.k}</b></div><div class="q">→ Obat apa?</div>`;
+ $('#fcard').innerHTML=`<div class="fc"><div class="small">${d.c} · ${stars(d)}</div>${front}
+ ${FC.open?`<div class="back">${cardHTML(d,false)}</div><div class="btns"><button class="btn bad" data-r="0">❌ Lupa</button><button class="btn mid" data-r="1">🤔 Ragu</button><button class="btn ok" data-r="2">✅ Hafal</button></div>`:`<div class="btns"><button class="btn" id="fopen">Lihat jawaban</button></div>`}</div>`;
+ const o=$('#fopen');if(o)o.onclick=()=>{FC.open=true;drawFC()};
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rateFC(+b.dataset.r));
+}
+function rateFC(r){const d=FC.cur;if(r===0)setBox(d,0);else if(r===1)setBox(d,Math.max(1,box(d)));else setBox(d,box(d)+1);nextFC()}
+document.addEventListener('keydown',e=>{if(TAB!=='fc'||!FC.cur||['INPUT','SELECT'].includes(document.activeElement.tagName))return;
+ if(e.code==='Space'){e.preventDefault();if(!FC.open){FC.open=true;drawFC()}}
+ else if(FC.open&&['Digit1','Digit2','Digit3'].includes(e.code))rateFC(+e.code.slice(-1)-1)});
+
+/* ===== TAB: KUIS ===== */
+const QT={h2g:'Obat → 功效',g2h:'功效 → obat',k2h:'主治 → obat',clz:'Isi kata 功效 yang hilang',fact:'Poin khusus (dosis, cara pakai, 十八反…)',multi:'多选 kelompok (seperti ujian)'};
+let QZ=null;
+function tQuiz(){
+ if(QZ&&QZ.i<QZ.list.length){drawQ();return}
+ view.innerHTML=`<div class="qbox"><h3>Atur kuis</h3><div class="chk">${Object.entries(QT).map(([k,v])=>`<label><input type="checkbox" name="qt" value="${k}" checked> ${v}</label>`).join('')}</div>
+ <div class="row">${catSelect('qcat')}<select id="qn"><option>10</option><option selected>20</option><option>30</option><option>50</option></select><span class="small">soal</span></div>
+ <div class="row"><button class="btn" id="qgo">Mulai kuis</button>${weakList().length?`<button class="btn ghost" id="qweak">Latih obat yang sering salah (${weakList().length})</button>`:''}</div>
+ <p class="small">Bab hanya membatasi soal per-obat. Pengecoh dipilih dari obat yang mirip/sebab agar kamu belajar membedakan.</p></div>`;
+ $('#qgo').onclick=()=>{const t=[...document.querySelectorAll('[name=qt]:checked')].map(x=>x.value);if(!t.length)return alert('Pilih minimal 1 jenis soal');startQuiz(t,$('#qcat').value,+$('#qn').value)};
+ const w=$('#qweak');if(w)w.onclick=()=>startQuiz(['h2g','g2h','k2h','clz'],'all',Math.min(30,weakList().length*3),weakList());
+}
+function weakList(){return D.filter(d=>(S.wrong[d.h]||0)>(S.right[d.h]||0)/2&&(S.wrong[d.h]||0)>0)}
+function weightedPick(pool){const w=pool.map(d=>6-box(d)+(S.wrong[d.h]||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+function distract(d,n,ok){// pilih n obat lain, separuh dari bab yang sama bila bisa; 功效 tidak boleh kembar
+ const same=shuffle(D.filter(x=>x!==d&&x.c===d.c&&ok(x))),other=shuffle(D.filter(x=>x!==d&&x.c!==d.c&&ok(x)));
+ const out=[],seen=new Set([d.gt]);while(out.length<n&&(same.length||other.length)){const s=(out.length%2===0&&same.length)||!other.length?same:other;const x=s.shift();if(seen.has(x.gt))continue;seen.add(x.gt);out.push(x)}return out}
+const ALLPH=[...new Set(D.flatMap(d=>d.g))];
+function mkQ(type,pool,cat){
+ if(type==='fact'){const f=pick(FACTS),d=byH[f[1]];const ds=distract(d,3,x=>true);
+  return {type,drug:d,text:`Obat mana yang punya ciri: <b>${f[0]}</b>?`,opts:shuffle([{t:d.h,ok:1,d},...ds.map(x=>({t:x.h,d:x}))])}}
+ if(type==='multi'){const g=pick(GROUPS),k=Math.min(g.m.length,2+(Math.random()*3|0));const cor=shuffle(g.m).slice(0,k).map(h=>byH[h]);
+  const wr=shuffle(D.filter(x=>!g.m.includes(x.h))).slice(0,5-k);
+  return {type,multi:1,group:g,text:`${g.q} <span class="small">(pilih SEMUA yang benar)</span>`,opts:shuffle([...cor.map(x=>({t:x.h,ok:1,d:x})),...wr.map(x=>({t:x.h,d:x}))])}}
+ const d=weightedPick(pool);
+ if(type==='h2g'){const ds=distract(d,3,x=>x.gt!==d.gt);return {type,drug:d,text:`<span class="big">${d.h}</span> <span class="py">${d.p}</span><br>功效-nya yang benar?`,opts:shuffle([{t:d.gt,ok:1,d},...ds.map(x=>({t:x.gt,d:x}))])}}
+ if(type==='g2h'){const ds=distract(d,3,x=>x.gt!==d.gt);return {type,drug:d,text:`功效: <b>${d.gt}</b><br>→ Obat apa?`,opts:shuffle([{t:d.h,ok:1,d},...ds.map(x=>({t:x.h,d:x}))])}}
+ if(type==='k2h'){const ex=EXK[d.h]||[];const ds=distract(d,3,x=>!ex.includes(x.h));return {type,drug:d,text:`主治: <b>${d.k}</b><br>→ Obat apa?`,opts:shuffle([{t:d.h,ok:1,d},...ds.map(x=>({t:x.h,d:x}))])}}
+ if(type==='clz'){const ph=pick(d.g);const blank=d.gt.replace(ph,'<u>&nbsp;？？？&nbsp;</u>');
+  const sameCat=shuffle([...new Set(D.filter(x=>x.c===d.c&&x!==d).flatMap(x=>x.g))].filter(p=>!d.g.includes(p)));
+  const rest=shuffle(ALLPH.filter(p=>!d.g.includes(p)&&!sameCat.includes(p)));
+  const wr=[...sameCat.slice(0,2),...rest].slice(0,3);
+  return {type,drug:d,text:`<span class="big">${d.h}</span><br>功效: ${blank}`,opts:shuffle([{t:ph,ok:1},...wr.map(p=>({t:p,d:D.find(x=>x.g.includes(p))}))])}}
+}
+function startQuiz(types,cat,n,onlyPool){const pool=onlyPool||D.filter(d=>cat==='all'||d.c===cat);
+ const list=[];for(let i=0;i<n;i++){const t=types[i%types.length];list.push(mkQ(t,pool,cat))}
+ QZ={list:shuffle(list),i:0,score:0,wrong:[],types,cat};drawQ()}
+function drawQ(){const q=QZ.list[QZ.i];
+ view.innerHTML=`<div class="qbox"><div class="qmeta"><span>Soal ${QZ.i+1}/${QZ.list.length} · ${QT[q.type]}</span><span>Skor: ${QZ.score}</span></div>
+ <div class="bar" style="margin:6px 0"><i style="width:${QZ.i/QZ.list.length*100}%"></i></div>
+ <div class="qtext">${q.text}</div><div id="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${'ABCDE'[i]}</span>${o.t}</button>`).join('')}</div>
+ <div class="row">${q.multi?'<button class="btn" id="chk">Periksa</button>':''}<button class="btn ghost" id="qstop">Selesai</button></div><div id="exp"></div></div>`;
+ q.done=false;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(q.done)return;const i=+b.dataset.i;
+  if(q.multi){b.classList.toggle('sel')}else{answer(q,[i])}});
+ const c=$('#chk');if(c)c.onclick=()=>{if(q.done)return;answer(q,[...document.querySelectorAll('.opt.sel')].map(b=>+b.dataset.i))};
+ $('#qstop').onclick=()=>{QZ.list=QZ.list.slice(0,QZ.i);endQuiz()};
+}
+function answer(q,sel){q.done=true;const btns=document.querySelectorAll('.opt');
+ q.opts.forEach((o,i)=>{if(o.ok)btns[i].classList.add('right');else if(sel.includes(i))btns[i].classList.add('wrong')});
+ const ok=q.opts.every((o,i)=>!!o.ok===sel.includes(i));
+ if(ok)QZ.score++;else QZ.wrong.push(q);
+ if(q.drug){const d=q.drug;if(ok){S.right[d.h]=(S.right[d.h]||0)+1;setBox(d,box(d)+1)}else{S.wrong[d.h]=(S.wrong[d.h]||0)+1;setBox(d,box(d)-2)}}
+ let ex=`<div class="exp">${ok?'<span class="good">✔ Benar!</span>':'<span class="no">✘ Belum tepat.</span>'}`;
+ if(q.type==='multi'){ex+=`<p><b>Jawaban:</b> ${q.group.m.join('、')}</p><p>${q.group.n}</p>`}
+ else{const d=q.drug;ex+=cardHTML(d,false);
+  if(!ok){const w=sel.map(i=>q.opts[i]).filter(o=>o&&o.d&&o.d!==d)[0];if(w)ex+=`<p class="small">Yang kamu pilih terkait <b>${w.d.h}</b>: ${w.d.gt}</p>`}}
+ ex+=`<div class="row"><button class="btn" id="qnext">${QZ.i+1<QZ.list.length?'Soal berikutnya →':'Lihat hasil'}</button></div></div>`;
+ $('#exp').innerHTML=ex;const c=$('#chk');if(c)c.disabled=true;
+ $('#qnext').onclick=()=>{QZ.i++;QZ.i<QZ.list.length?drawQ():endQuiz()};$('#qnext').focus();
+}
+function endQuiz(){const n=QZ.list.length,s=QZ.score,pct=n?Math.round(s/n*100):0;
+ const wd=[...new Set(QZ.wrong.filter(q=>q.drug).map(q=>q.drug.h))];
+ view.innerHTML=`<div class="qbox"><h3>Hasil: ${s}/${n} (${pct}%)</h3><div class="bar"><i style="width:${pct}%"></i></div>
+ <p>${pct>=90?'🔥 Luar biasa! Naikkan jumlah soal atau pilih bab lain.':pct>=70?'👍 Bagus. Ulangi yang salah sampai 100%.':'💪 Tidak apa-apa — baca lagi kartu obat yang salah di bawah, lalu ulangi.'}</p>
+ ${wd.length?`<h3>Obat yang perlu diulang</h3>${wd.map(h=>cardHTML(byH[h],false)).join('')}`:''}
+ ${QZ.wrong.some(q=>q.type==='multi')?`<h3>Kelompok yang salah</h3>${QZ.wrong.filter(q=>q.type==='multi').map(q=>`<div class="card"><b>${q.group.q}</b><br>${q.group.m.join('、')}<br><span class="small">${q.group.n}</span></div>`).join('')}`:''}
+ <div class="row">${QZ.wrong.length?'<button class="btn" id="qre">Ulangi soal yang salah</button>':''}<button class="btn ghost" id="qnew">Kuis baru</button></div></div>`;
+ const r=$('#qre');if(r)r.onclick=()=>{const L=shuffle(QZ.wrong.map(q=>({...q,opts:shuffle(q.opts)})));QZ={...QZ,list:L,i:0,score:0,wrong:[]};drawQ()};
+ $('#qnew').onclick=()=>{QZ=null;tQuiz()};
+}
+
+/* ===== TAB: OBAT MIRIP ===== */
+function tPair(){view.innerHTML=`<div class="tip">Soal pilihan ganda sering menjebak dengan obat yang mirip. Hafalkan <b>persamaan</b> dulu, lalu <b>satu ciri pembeda</b> tiap obat.</div>`+
+ PAIRS.map(p=>`<div class="card"><h3>${p.t}</h3><p class="small">${p.s}</p><table><tr><th style="width:28%">Obat</th><th>Ciri pembeda</th></tr>${p.r.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table><div class="mn">💡 ${p.i}</div></div>`).join('')}
+
+/* ===== TAB: SOAL BESAR ===== */
+function tBig(){view.innerHTML=`<div class="tip"><b>Kerangka jawaban 同类病症选药:</b> 药 → 功效 → 证型. Latihan: tulis dulu jawabanmu di kertas, baru buka kunci.</div>`+
+ BIG.map((b,i)=>`<div class="card"><h3>🎯 ${b.t} 可选用哪些药？请说明其功效与适应证。</h3><div class="mn">💡 ${b.h}</div><div class="row"><button class="btn ghost" data-b="${i}">Buka / tutup kunci</button><span class="small">${b.a.filter(x=>!x.startsWith('（')&&!x.startsWith('注意')).length} baris inti</span></div><div class="ans" id="ans${i}"><ol>${b.a.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`).join('')+
+ `<div class="row"><button class="btn" id="bigq">Latihan 多选 dari kelompok ini →</button></div>`;
+ document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>$('#ans'+x.dataset.b).classList.toggle('on'));
+ $('#bigq').onclick=()=>{go('quiz');startQuiz(['multi'],'all',15)};
+}
+
+/* ===== TAB: PROGRES ===== */
+function tProg(){const tot=D.filter(d=>box(d)>=3).length;
+ view.innerHTML=`<h2>Progres hafalan</h2><p>Obat dianggap <b>hafal</b> bila ★3 ke atas. Total: <b>${tot}/50</b></p><div class="bar"><i style="width:${tot*2}%"></i></div>
+ ${CATS.map(c=>{const ds=D.filter(d=>d.c===c),h=ds.filter(d=>box(d)>=3).length;return `<div class="prow"><span>${c}</span><div class="bar"><i style="width:${h/ds.length*100}%"></i></div><span>${h}/${ds.length}</span></div>`}).join('')}
+ <h2>Paling sering salah</h2>${(()=>{const w=D.filter(d=>S.wrong[d.h]).sort((a,b)=>S.wrong[b.h]-S.wrong[a.h]).slice(0,8);return w.length?`<table><tr><th>Obat</th><th>Salah</th><th>Benar</th><th>Tingkat</th></tr>${w.map(d=>`<tr><td><b>${d.h}</b></td><td>${S.wrong[d.h]}</td><td>${S.right[d.h]||0}</td><td>${stars(d)}</td></tr>`).join('')}</table>`:'<p class="small">Belum ada data. Kerjakan kuis dulu.</p>'})()}
+ <h2>Semua obat</h2><div style="display:flex;flex-wrap:wrap;gap:6px">${D.map(d=>`<span class="tag" title="${d.gt}">${d.h} ${'★'.repeat(box(d))}</span>`).join('')}</div>
+ <div class="row" style="margin-top:20px"><button class="btn ghost" id="reset">Hapus semua progres</button></div>`;
+ $('#reset').onclick=()=>{if(confirm('Hapus semua progres hafalan?')){S={box:{},last:{},wrong:{},right:{}};save();hdr();tProg()}}}
+
+/* ===== NAV ===== */
+let TAB='learn';const TABS={learn:tLearn,fc:tFC,quiz:tQuiz,pair:tPair,big:tBig,prog:tProg};
+function go(t){TAB=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));TABS[t]();window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+hdr();go('learn');
+</script>
+</body>
+</html>
